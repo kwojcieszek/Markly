@@ -18,7 +18,6 @@ export interface AppSettings
     syncScroll: boolean;
     previewEditing: boolean;
     showRecent: boolean;
-    plantUmlServer: string;
     undoLimit: number;
     disabledPlugins: string[];
 }

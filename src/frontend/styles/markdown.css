@@ -271,11 +271,10 @@
   outline-offset: 2px;
 }
 
-/* Plugin errors (Chart.js, PlantUML) */
+/* Plugin errors (Chart.js) */
 
 .markdown-body .plugin-block.error .chart-block,
-.markdown-body .chart-block.error,
-.markdown-body .plantuml-block.error
+.markdown-body .chart-block.error
 {
   border-color: var(--danger);
   background: var(--danger-soft);
@@ -322,25 +321,6 @@
   border-radius: 8px;
 }
 
-/* PlantUML */
-
-.markdown-body .plantuml-block
-{
-  display: flex;
-  justify-content: center;
-  margin: 0 0 1em;
-  padding: 12px;
-  overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.markdown-body .plantuml-block img
-{
-  max-width: 100%;
-}
-
 /* Shiki: every token has the light color inline and the dark one in --shiki-dark */
 
 :root[data-theme="dark"] .markdown-body .shiki-code span
@@ -348,13 +328,15 @@
   color: var(--shiki-dark) !important;
 }
 
-/* PDF export / print: only the rendered document, light colors, sensible page breaks */
+/* Print: only the rendered document, light colors, sensible page breaks */
 
 @media print
 {
+  /* Zero page margins leave no room for the browser header and footer (address, date, title). */
   @page
   {
     size: A4;
+    margin: 0;
   }
 
   .toolbar,
@@ -384,7 +366,9 @@
   .markdown-body
   {
     max-width: none;
-    padding: 0;
+    padding: 15mm;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .markdown-body table.table-active

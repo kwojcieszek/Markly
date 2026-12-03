@@ -6,7 +6,7 @@ export interface PluginRenderContext
     /** Theme currently applied to the preview. */
     theme: ResolvedTheme;
 
-    /** Current application settings (e.g. the PlantUML server address). */
+    /** Current application settings. */
     settings: AppSettings;
 
     /** Returns false when a newer render has started and this one should stop. */

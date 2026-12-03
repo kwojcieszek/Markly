@@ -1,7 +1,6 @@
 import { ChartPlugin } from "./ChartPlugin";
 import { KatexPlugin } from "./KatexPlugin";
 import { MermaidPlugin } from "./MermaidPlugin";
-import { PlantUmlPlugin } from "./PlantUmlPlugin";
 import { PluginRegistry } from "./PluginRegistry";
 import { ShikiPlugin } from "./ShikiPlugin";
 
@@ -16,7 +15,6 @@ export class PluginCatalog
         const registry = new PluginRegistry();
 
         registry.register(new MermaidPlugin());
-        registry.register(new PlantUmlPlugin());
         registry.register(new KatexPlugin());
         registry.register(new ChartPlugin());
         registry.register(new ShikiPlugin());

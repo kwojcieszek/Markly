@@ -11,7 +11,7 @@ export const es: Translations =
     "toolbar.open": "Abrir archivo (Ctrl+O)",
     "toolbar.openFolder": "Abrir carpeta (Ctrl+Mayús+O)",
     "toolbar.save": "Guardar (Ctrl+S)",
-    "toolbar.exportPdf": "Exportar a PDF (Ctrl+P)",
+    "toolbar.print": "Imprimir (Ctrl+P)",
     "toolbar.addFavorite": "Añadir a favoritos",
     "toolbar.removeFavorite": "Quitar de favoritos",
     "toolbar.previewFont": "Fuente de la vista previa",
@@ -85,8 +85,6 @@ export const es: Translations =
     "status.modified": "Modificado",
     "status.saved": "Guardado",
     "status.info": "{words} palabras · {lines} líneas · {state}",
-    "status.exporting": "Exportando PDF...",
-    "status.exported": "Exportado a {path}",
 
     "dialog.linkAddress": "Dirección del enlace",
     "dialog.cancel": "Cancelar",
@@ -98,7 +96,6 @@ export const es: Translations =
     "filter.markdown": "Markdown",
     "filter.allFiles": "Todos los archivos",
     "filter.images": "Imágenes",
-    "filter.pdf": "PDF",
 
     "start.newFile": "Nuevo archivo",
     "start.openFile": "Abrir archivo",
@@ -112,19 +109,14 @@ export const es: Translations =
     "start.notFound": "{path} (no encontrado)",
 
     "plugin.mermaid.description": "Muestra los bloques ```mermaid como diagramas: flujo, secuencia, clases, estados, ER, Gantt, circulares y más.",
-    "plugin.plantuml.description": "Diagramas UML de bloques ```plantuml, generados por el servidor PlantUML indicado abajo (el texto del diagrama se envía a ese servidor).",
     "plugin.katex.description": "Fórmulas matemáticas: $en línea$, bloques $$destacados$$ y bloques de código ```math.",
     "plugin.chartjs.description": "Gráficos de bloques ```chart con una configuración de Chart.js en JSON (barras, líneas, circular, anillo, radar ...).",
     "plugin.shiki.description": "Resaltado de sintaxis de bloques de código (```js, ```csharp, ```rust ...) con gramáticas de VS Code.",
     "snippet.mermaid-diagram": "Insertar diagrama Mermaid",
-    "snippet.plantuml-sequence": "Insertar diagrama PlantUML",
     "snippet.katex-formula": "Insertar fórmula matemática",
     "snippet.chart-bar": "Insertar gráfico",
     "plugin.mermaidError": "Error de Mermaid",
     "plugin.chartError": "Error del gráfico",
-    "plugin.plantUmlError": "Error de PlantUML",
-    "plugin.plantUmlLoadError": "No se pudo cargar el diagrama desde {server}.",
-    "plugin.plantUmlAlt": "Diagrama PlantUML",
 
     "settings.title": "Markly - Configuración",
     "settings.appearance": "Apariencia",
@@ -152,7 +144,6 @@ export const es: Translations =
     "settings.showRecent": "Mostrar archivos y carpetas recientes en la página de inicio",
     "settings.showAllFiles": "Mostrar todos los archivos en el panel lateral (no solo Markdown)",
     "settings.plugins": "Complementos",
-    "settings.plantUmlServer": "Servidor PlantUML",
     "settings.reset": "Restablecer valores predeterminados",
     "settings.close": "Cerrar"
 };

@@ -110,7 +110,6 @@ cargo clean</NMakeCleanCommandLine>
     <None Include="backend\icons\Square89x89Logo.png" />
     <None Include="backend\icons\StoreLogo.png" />
     <None Include="backend\rustfmt.toml" />
-    <None Include="backend\src\commands\export_commands.rs" />
     <None Include="backend\src\commands\file_commands.rs" />
     <None Include="backend\src\commands\library_commands.rs" />
     <None Include="backend\src\commands\mod.rs" />
@@ -129,7 +128,6 @@ cargo clean</NMakeCleanCommandLine>
     <None Include="backend\src\services\file_service.rs" />
     <None Include="backend\src\services\library_service.rs" />
     <None Include="backend\src\services\mod.rs" />
-    <None Include="backend\src\services\pdf_service.rs" />
     <None Include="backend\src\services\settings_service.rs" />
     <None Include="backend\src\services\startup_service.rs" />
     <None Include="backend\src\services\window_state_service.rs" />
@@ -177,7 +175,6 @@ cargo clean</NMakeCleanCommandLine>
     <None Include="frontend\ts\plugins\KatexPlugin.ts" />
     <None Include="frontend\ts\plugins\MarkdownPlugin.ts" />
     <None Include="frontend\ts\plugins\MermaidPlugin.ts" />
-    <None Include="frontend\ts\plugins\PlantUmlPlugin.ts" />
     <None Include="frontend\ts\plugins\PluginCatalog.ts" />
     <None Include="frontend\ts\plugins\PluginRegistry.ts" />
     <None Include="frontend\ts\plugins\PluginRenderContext.ts" />

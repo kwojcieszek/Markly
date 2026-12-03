@@ -12,7 +12,6 @@ const MAX_UNDO_LIMIT: u32 = 1000;
 const DEFAULT_UNDO_LIMIT: u32 = 50;
 const SYSTEM_LANGUAGE: &str = "system";
 const SUPPORTED_LANGUAGES: [&str; 7] = [SYSTEM_LANGUAGE, "en", "pl", "de", "es", "fr", "it"];
-const DEFAULT_PLANT_UML_SERVER: &str = "https://www.plantuml.com/plantuml";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -31,7 +30,6 @@ pub struct AppSettings
     pub sync_scroll: bool,
     pub preview_editing: bool,
     pub show_recent: bool,
-    pub plant_uml_server: String,
     pub undo_limit: u32,
     pub disabled_plugins: Vec<String>,
 }
@@ -53,13 +51,6 @@ impl AppSettings
         if self.font_family.trim().is_empty()
         {
             self.font_family = Self::default().font_family;
-        }
-
-        self.plant_uml_server = self.plant_uml_server.trim().trim_end_matches('/').to_string();
-
-        if self.plant_uml_server.is_empty()
-        {
-            self.plant_uml_server = DEFAULT_PLANT_UML_SERVER.to_string();
         }
 
         if self.editor_font_family.trim().is_empty()
@@ -90,7 +81,6 @@ impl Default for AppSettings
             sync_scroll: true,
             preview_editing: true,
             show_recent: true,
-            plant_uml_server: DEFAULT_PLANT_UML_SERVER.to_string(),
             undo_limit: DEFAULT_UNDO_LIMIT,
             disabled_plugins: Vec::new(),
         }

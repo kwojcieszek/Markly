@@ -26,13 +26,9 @@ Each plugin can be turned off in the settings.
 | Plugin | Syntax | Notes |
 | --- | --- | --- |
 | **Mermaid** | ` ```mermaid ` | Flowcharts, sequence, class, Gantt and other diagrams |
-| **PlantUML** | ` ```plantuml `, ` ```puml ` | Rendered as SVG by a PlantUML server (see below) |
 | **KaTeX** | `$inline$`, `$$display$$`, ` ```math ` | Prices like `$5 and $10` are not treated as math |
 | **Chart.js** | ` ```chart ` | Chart.js configuration in JSON (bar, line, pie, radar ...) |
 | **Shiki** | ` ```js `, ` ```csharp `, ` ```rust ` ... | Syntax highlighting with VS Code grammars, light and dark colors |
-
-> **PlantUML and privacy:** the diagram text is sent to the configured server, by default the public
-> `https://www.plantuml.com/plantuml`. For private documents set a local PlantUML server in the settings.
 
 ### Files
 
@@ -41,7 +37,7 @@ Each plugin can be turned off in the settings.
 - Star files and folders in the sidebar, on the start page or in the toolbar to keep them as favorites.
 - Drag and drop of files; a file passed on the command line is opened (`markly.exe file.md`).
 - Relative links to other Markdown files open in Markly; local images are displayed.
-- Export to PDF (Ctrl+P): the rendered document in light colors, A4, written directly by WebView2.
+- Print (Ctrl+P): the rendered document in light colors, A4, through the system print dialog (also allows saving as PDF).
 
 ### Interface
 
@@ -59,7 +55,7 @@ Each plugin can be turned off in the settings.
 | --- | --- |
 | Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Shift+S | New / Open / Save / Save as |
 | Ctrl+Shift+O | Open folder |
-| Ctrl+P | Export to PDF |
+| Ctrl+P | Print |
 | Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z) | Undo / Redo |
 | Ctrl+B / Ctrl+I / Ctrl+K | Bold / Italic / Link |
 | Ctrl+E | Cycle view mode (source, split, preview) |
@@ -85,7 +81,6 @@ in `library.json` and the last window size and position in `window-state.json` i
 | Show recently opened files on the start page | On |
 | Show all files in the sidebar (not only Markdown) | Off |
 | Plugins | All on |
-| PlantUML server | `https://www.plantuml.com/plantuml` |
 
 ## Requirements
 
@@ -145,7 +140,7 @@ src/
       i18n/                    Translations: I18n class, one dictionary per language in locales/
       core/                    Backend API, Markdown <-> HTML conversion, plugin markup, theme, paths, fonts
       models/                  Shared types (settings, library, view mode, theme)
-      plugins/                 Plugin interface, registry; Mermaid, PlantUML, KaTeX, Chart.js, Shiki
+      plugins/                 Plugin interface, registry; Mermaid, KaTeX, Chart.js, Shiki
       settings/                Settings window controller
       types/                   Type declarations for untyped packages
       ui/
@@ -158,9 +153,9 @@ src/
     icons/                     Application icon: app-icon.svg and the generated .ico / .png / .icns
     src/
       main.rs                  Application entry point
-      commands/                Tauri commands (files, settings, library, windows, PDF export)
+      commands/                Tauri commands (files, settings, library, windows)
       models/                  Settings, library and directory entry models
-      services/                File, settings, library, PDF and startup services
+      services/                File, settings, library and startup services
 ```
 
 ## Visual Studio project

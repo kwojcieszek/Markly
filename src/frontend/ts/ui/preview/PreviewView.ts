@@ -101,7 +101,7 @@ export class PreviewView
         this.tableEditor.update();
     }
 
-    /** Settings handed to plugins (e.g. the PlantUML server). */
+    /** Settings handed to plugins. */
     public setSettings(settings: AppSettings): void
     {
         this.settings = settings;

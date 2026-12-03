@@ -27,12 +27,6 @@ export class BackendApi
         return invoke<DirEntry[]>("list_directory", { path, showAllFiles });
     }
 
-    /** Saves the current main window page as PDF (WebView2 PrintToPdf). */
-    public static exportPdf(path: string): Promise<void>
-    {
-        return invoke<void>("export_pdf", { path });
-    }
-
     public static getStartupFile(): Promise<string | null>
     {
         return invoke<string | null>("get_startup_file");

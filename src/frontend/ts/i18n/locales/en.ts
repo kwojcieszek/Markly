@@ -12,7 +12,7 @@ export const en =
     "toolbar.open": "Open file (Ctrl+O)",
     "toolbar.openFolder": "Open folder (Ctrl+Shift+O)",
     "toolbar.save": "Save (Ctrl+S)",
-    "toolbar.exportPdf": "Export to PDF (Ctrl+P)",
+    "toolbar.print": "Print (Ctrl+P)",
     "toolbar.addFavorite": "Add to favorites",
     "toolbar.removeFavorite": "Remove from favorites",
     "toolbar.previewFont": "Preview font",
@@ -86,8 +86,6 @@ export const en =
     "status.modified": "Modified",
     "status.saved": "Saved",
     "status.info": "{words} words · {lines} lines · {state}",
-    "status.exporting": "Exporting PDF...",
-    "status.exported": "Exported to {path}",
 
     "dialog.linkAddress": "Link address",
     "dialog.cancel": "Cancel",
@@ -99,7 +97,6 @@ export const en =
     "filter.markdown": "Markdown",
     "filter.allFiles": "All files",
     "filter.images": "Images",
-    "filter.pdf": "PDF",
 
     "start.newFile": "New file",
     "start.openFile": "Open file",
@@ -113,19 +110,14 @@ export const en =
     "start.notFound": "{path} (not found)",
 
     "plugin.mermaid.description": "Renders ```mermaid code blocks as diagrams: flowcharts, sequence, class, state, ER, Gantt, pie and more.",
-    "plugin.plantuml.description": "UML diagrams from ```plantuml code blocks, rendered by the PlantUML server set below (the diagram text is sent to that server).",
     "plugin.katex.description": "Math formulas: $inline$, $$display$$ blocks and ```math code blocks.",
     "plugin.chartjs.description": "Charts from ```chart code blocks with a Chart.js configuration in JSON (bar, line, pie, doughnut, radar ...).",
     "plugin.shiki.description": "Syntax highlighting of code blocks (```js, ```csharp, ```rust ...) using VS Code grammars.",
     "snippet.mermaid-diagram": "Insert Mermaid diagram",
-    "snippet.plantuml-sequence": "Insert PlantUML diagram",
     "snippet.katex-formula": "Insert math formula",
     "snippet.chart-bar": "Insert chart",
     "plugin.mermaidError": "Mermaid error",
     "plugin.chartError": "Chart error",
-    "plugin.plantUmlError": "PlantUML error",
-    "plugin.plantUmlLoadError": "The diagram could not be loaded from {server}.",
-    "plugin.plantUmlAlt": "PlantUML diagram",
 
     "settings.title": "Markly - Settings",
     "settings.appearance": "Appearance",
@@ -153,7 +145,6 @@ export const en =
     "settings.showRecent": "Show recently opened files and folders on the start page",
     "settings.showAllFiles": "Show all files in the sidebar (not only Markdown)",
     "settings.plugins": "Plugins",
-    "settings.plantUmlServer": "PlantUML server",
     "settings.reset": "Reset to defaults",
     "settings.close": "Close"
 };

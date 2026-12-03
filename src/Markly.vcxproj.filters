@@ -141,9 +141,6 @@
     <None Include="backend\rustfmt.toml">
       <Filter>backend</Filter>
     </None>
-    <None Include="backend\src\commands\export_commands.rs">
-      <Filter>backend\src\commands</Filter>
-    </None>
     <None Include="backend\src\commands\file_commands.rs">
       <Filter>backend\src\commands</Filter>
     </None>
@@ -196,9 +193,6 @@
       <Filter>backend\src\services</Filter>
     </None>
     <None Include="backend\src\services\mod.rs">
-      <Filter>backend\src\services</Filter>
-    </None>
-    <None Include="backend\src\services\pdf_service.rs">
       <Filter>backend\src\services</Filter>
     </None>
     <None Include="backend\src\services\settings_service.rs">
@@ -340,9 +334,6 @@
       <Filter>frontend\ts\plugins</Filter>
     </None>
     <None Include="frontend\ts\plugins\MermaidPlugin.ts">
-      <Filter>frontend\ts\plugins</Filter>
-    </None>
-    <None Include="frontend\ts\plugins\PlantUmlPlugin.ts">
       <Filter>frontend\ts\plugins</Filter>
     </None>
     <None Include="frontend\ts\plugins\PluginCatalog.ts">

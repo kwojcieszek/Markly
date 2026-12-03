@@ -11,7 +11,7 @@ export const de: Translations =
     "toolbar.open": "Datei öffnen (Strg+O)",
     "toolbar.openFolder": "Ordner öffnen (Strg+Umschalt+O)",
     "toolbar.save": "Speichern (Strg+S)",
-    "toolbar.exportPdf": "Als PDF exportieren (Strg+P)",
+    "toolbar.print": "Drucken (Strg+P)",
     "toolbar.addFavorite": "Zu Favoriten hinzufügen",
     "toolbar.removeFavorite": "Aus Favoriten entfernen",
     "toolbar.previewFont": "Schriftart der Vorschau",
@@ -85,8 +85,6 @@ export const de: Translations =
     "status.modified": "Geändert",
     "status.saved": "Gespeichert",
     "status.info": "{words} Wörter · {lines} Zeilen · {state}",
-    "status.exporting": "PDF wird exportiert...",
-    "status.exported": "Exportiert nach {path}",
 
     "dialog.linkAddress": "Linkadresse",
     "dialog.cancel": "Abbrechen",
@@ -98,7 +96,6 @@ export const de: Translations =
     "filter.markdown": "Markdown",
     "filter.allFiles": "Alle Dateien",
     "filter.images": "Bilder",
-    "filter.pdf": "PDF",
 
     "start.newFile": "Neue Datei",
     "start.openFile": "Datei öffnen",
@@ -112,19 +109,14 @@ export const de: Translations =
     "start.notFound": "{path} (nicht gefunden)",
 
     "plugin.mermaid.description": "Stellt ```mermaid-Codeblöcke als Diagramme dar: Fluss-, Sequenz-, Klassen-, Zustands-, ER-, Gantt-, Kreisdiagramme und mehr.",
-    "plugin.plantuml.description": "UML-Diagramme aus ```plantuml-Codeblöcken, gerendert vom unten eingestellten PlantUML-Server (der Diagrammtext wird an diesen Server gesendet).",
     "plugin.katex.description": "Mathematische Formeln: $im Text$, $$abgesetzte$$ Blöcke und ```math-Codeblöcke.",
     "plugin.chartjs.description": "Diagramme aus ```chart-Codeblöcken mit einer Chart.js-Konfiguration in JSON (Balken, Linien, Kreis, Ring, Radar ...).",
     "plugin.shiki.description": "Syntaxhervorhebung von Codeblöcken (```js, ```csharp, ```rust ...) mit VS-Code-Grammatiken.",
     "snippet.mermaid-diagram": "Mermaid-Diagramm einfügen",
-    "snippet.plantuml-sequence": "PlantUML-Diagramm einfügen",
     "snippet.katex-formula": "Mathematische Formel einfügen",
     "snippet.chart-bar": "Diagramm einfügen",
     "plugin.mermaidError": "Mermaid-Fehler",
     "plugin.chartError": "Diagrammfehler",
-    "plugin.plantUmlError": "PlantUML-Fehler",
-    "plugin.plantUmlLoadError": "Das Diagramm konnte nicht von {server} geladen werden.",
-    "plugin.plantUmlAlt": "PlantUML-Diagramm",
 
     "settings.title": "Markly - Einstellungen",
     "settings.appearance": "Darstellung",
@@ -152,7 +144,6 @@ export const de: Translations =
     "settings.showRecent": "Zuletzt geöffnete Dateien und Ordner auf der Startseite anzeigen",
     "settings.showAllFiles": "Alle Dateien in der Seitenleiste anzeigen (nicht nur Markdown)",
     "settings.plugins": "Plugins",
-    "settings.plantUmlServer": "PlantUML-Server",
     "settings.reset": "Auf Standard zurücksetzen",
     "settings.close": "Schließen"
 };

@@ -11,7 +11,7 @@ export const pl: Translations =
     "toolbar.open": "Otwórz plik (Ctrl+O)",
     "toolbar.openFolder": "Otwórz folder (Ctrl+Shift+O)",
     "toolbar.save": "Zapisz (Ctrl+S)",
-    "toolbar.exportPdf": "Eksportuj do PDF (Ctrl+P)",
+    "toolbar.print": "Drukuj (Ctrl+P)",
     "toolbar.addFavorite": "Dodaj do ulubionych",
     "toolbar.removeFavorite": "Usuń z ulubionych",
     "toolbar.previewFont": "Czcionka podglądu",
@@ -85,8 +85,6 @@ export const pl: Translations =
     "status.modified": "Zmieniony",
     "status.saved": "Zapisany",
     "status.info": "Słowa: {words} · wiersze: {lines} · {state}",
-    "status.exporting": "Eksportowanie do PDF...",
-    "status.exported": "Wyeksportowano do {path}",
 
     "dialog.linkAddress": "Adres linku",
     "dialog.cancel": "Anuluj",
@@ -98,7 +96,6 @@ export const pl: Translations =
     "filter.markdown": "Markdown",
     "filter.allFiles": "Wszystkie pliki",
     "filter.images": "Obrazy",
-    "filter.pdf": "PDF",
 
     "start.newFile": "Nowy plik",
     "start.openFile": "Otwórz plik",
@@ -112,19 +109,14 @@ export const pl: Translations =
     "start.notFound": "{path} (nie znaleziono)",
 
     "plugin.mermaid.description": "Wyświetla bloki ```mermaid jako diagramy: schematy blokowe, sekwencji, klas, stanów, ER, Gantta, kołowe i inne.",
-    "plugin.plantuml.description": "Diagramy UML z bloków ```plantuml, renderowane przez serwer PlantUML ustawiony poniżej (treść diagramu jest wysyłana na ten serwer).",
     "plugin.katex.description": "Wzory matematyczne: $w tekście$, bloki $$wyświetlane$$ i bloki kodu ```math.",
     "plugin.chartjs.description": "Wykresy z bloków ```chart z konfiguracją Chart.js w JSON (słupkowe, liniowe, kołowe, pierścieniowe, radarowe ...).",
     "plugin.shiki.description": "Kolorowanie składni bloków kodu (```js, ```csharp, ```rust ...) z gramatykami VS Code.",
     "snippet.mermaid-diagram": "Wstaw diagram Mermaid",
-    "snippet.plantuml-sequence": "Wstaw diagram PlantUML",
     "snippet.katex-formula": "Wstaw wzór matematyczny",
     "snippet.chart-bar": "Wstaw wykres",
     "plugin.mermaidError": "Błąd Mermaid",
     "plugin.chartError": "Błąd wykresu",
-    "plugin.plantUmlError": "Błąd PlantUML",
-    "plugin.plantUmlLoadError": "Nie udało się pobrać diagramu z {server}.",
-    "plugin.plantUmlAlt": "Diagram PlantUML",
 
     "settings.title": "Markly - Ustawienia",
     "settings.appearance": "Wygląd",
@@ -152,7 +144,6 @@ export const pl: Translations =
     "settings.showRecent": "Pokazuj ostatnio otwierane pliki i foldery na stronie startowej",
     "settings.showAllFiles": "Pokazuj wszystkie pliki w panelu bocznym (nie tylko Markdown)",
     "settings.plugins": "Wtyczki",
-    "settings.plantUmlServer": "Serwer PlantUML",
     "settings.reset": "Przywróć domyślne",
     "settings.close": "Zamknij"
 };

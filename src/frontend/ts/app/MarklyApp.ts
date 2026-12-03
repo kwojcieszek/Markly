@@ -42,7 +42,7 @@ export class MarklyApp
     private static readonly renderDelayMs = 180;
     private static readonly previewSyncDelayMs = 250;
     private static readonly defaultUndoLimit = 50;
-    private static readonly pdfImageTimeoutMs = 8000;
+    private static readonly printImageTimeoutMs = 8000;
     private static readonly imageExtensions = ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"];
     private static readonly markdownExtensions = ["md", "markdown", "mdown", "mkd", "mdx"];
     private static readonly minFontSize = 8;
@@ -170,11 +170,6 @@ export class MarklyApp
         return [{ name: I18n.t("filter.images"), extensions: MarklyApp.imageExtensions }];
     }
 
-    private static pdfFilters(): DialogFilter[]
-    {
-        return [{ name: I18n.t("filter.pdf"), extensions: ["pdf"] }];
-    }
-
     private static element<T extends HTMLElement = HTMLElement>(id: string): T
     {
         const element = document.getElementById(id);
@@ -199,7 +194,7 @@ export class MarklyApp
             ["newFile", () => this.createFileInFolder()],
             ["openFolder", () => this.openFolder()],
             ["home", () => this.toggleStartView()],
-            ["exportPdf", () => this.exportPdf()],
+            ["print", () => this.print()],
             ["toggleFavorite", () => this.toggleCurrentFavorite()],
             ["favoriteFolder", () => this.toggleRootFavorite()],
             ["toggleSidebar", () => this.updateSettings({ sidebarVisible: !this.current.sidebarVisible })],
@@ -269,7 +264,7 @@ export class MarklyApp
             ["ctrl+shift+o", "openFolder"],
             ["ctrl+s", "save"],
             ["ctrl+shift+s", "saveAs"],
-            ["ctrl+p", "exportPdf"],
+            ["ctrl+p", "print"],
             ["ctrl+b", "bold"],
             ["ctrl+i", "italic"],
             ["ctrl+k", "link"],
@@ -794,38 +789,28 @@ export class MarklyApp
     }
 
     /**
-     * Exports the rendered document to PDF: the preview is rendered in the light theme,
-     * the print layout hides everything else, and WebView2 writes the PDF file.
+     * Prints the rendered document: the preview is rendered in the light theme,
+     * the print layout hides everything else, and the system print dialog is shown.
      */
-    private async exportPdf(): Promise<void>
+    private async print(): Promise<void>
     {
         this.syncFromPreview();
-
-        const directory = this.document.directory ?? this.sidebar.root;
-        const name = `${this.document.fileName.replace(/\.[^.]+$/, "")}.pdf`;
-        const selected = await save({
-            defaultPath: directory === null ? name : PathUtils.join(directory, name),
-            filters: MarklyApp.pdfFilters()
-        });
-
-        if (selected === null)
-        {
-            return;
-        }
-
-        const path = PathUtils.extension(selected) === "pdf" ? selected : `${selected}.pdf`;
-
-        this.statusBar.showMessage(I18n.t("status.exporting"));
         this.themeManager.setMode("light");
         window.clearTimeout(this.renderTimer);
 
         try
         {
             await this.preview.render(this.document.content, this.document.directory, "light");
-            await this.preview.waitForImages(MarklyApp.pdfImageTimeoutMs);
-            await BackendApi.exportPdf(path);
+            await this.preview.waitForImages(MarklyApp.printImageTimeoutMs);
 
-            this.statusBar.showMessage(I18n.t("status.exported", { path }));
+            const printed = new Promise<void>((resolve) =>
+            {
+                window.addEventListener("afterprint", () => resolve(), { once: true });
+            });
+
+            window.print();
+
+            await printed;
         }
         finally
         {
