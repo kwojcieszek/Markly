@@ -256,3 +256,17 @@
 {
   border-color: var(--accent);
 }
+
+/* Table editing in the preview */
+
+.markdown-body.editable th,
+.markdown-body.editable td
+{
+  min-width: 4em;
+}
+
+.markdown-body.editable table.table-active
+{
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}

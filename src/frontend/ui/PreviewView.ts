@@ -5,6 +5,7 @@ import { MarkdownRenderer } from "../core/MarkdownRenderer";
 import { PathUtils } from "../core/PathUtils";
 import type { ResolvedTheme } from "../models/ResolvedTheme";
 import type { PluginRegistry } from "../plugins/PluginRegistry";
+import { TableEditor } from "./TableEditor";
 
 /**
  * Renders the Markdown preview, resolves local images and hands link clicks to the application.
@@ -17,6 +18,7 @@ export class PreviewView
     private readonly renderer: MarkdownRenderer;
     private readonly registry: PluginRegistry;
     private readonly converter = new HtmlToMarkdown();
+    private readonly tableEditor: TableEditor;
     private renderVersion = 0;
     private editable = false;
     private baseDirectory: string | null = null;
@@ -40,6 +42,7 @@ export class PreviewView
         this.article = article;
         this.renderer = renderer;
         this.registry = registry;
+        this.tableEditor = new TableEditor(pane, article, () => this.editable);
 
         article.addEventListener("click", (event) =>
         {
@@ -91,6 +94,7 @@ export class PreviewView
         this.article.spellcheck = false;
         this.article.classList.toggle("editable", editable);
         this.prepareContent(this.article);
+        this.tableEditor.update();
     }
 
     public hasFocus(): boolean
@@ -107,6 +111,7 @@ export class PreviewView
         const version = this.renderVersion;
         const html = this.renderer.toHtml(markdown);
 
+        this.tableEditor.hide();
         this.article.innerHTML = html;
         this.prepareContent(this.article);
 

@@ -9,10 +9,13 @@
   <div class="app">
     <header class="toolbar" id="toolbar">
       <button class="tb" data-action="toggleSidebar" data-icon="sidebar" title="Toggle sidebar (Ctrl+\)"></button>
+      <button class="tb" data-action="home" data-icon="home" title="Start page: favorites and recent files"></button>
       <span class="separator"></span>
       <button class="tb" data-action="new" data-icon="newFile" title="New (Ctrl+N)"></button>
-      <button class="tb" data-action="open" data-icon="open" title="Open (Ctrl+O)"></button>
+      <button class="tb" data-action="open" data-icon="file" title="Open file (Ctrl+O)"></button>
+      <button class="tb" data-action="openFolder" data-icon="folder" title="Open folder (Ctrl+Shift+O)"></button>
       <button class="tb" data-action="save" data-icon="save" title="Save (Ctrl+S)"></button>
+      <button class="tb star" data-action="toggleFavorite" data-icon="star" title="Add to favorites"></button>
       <span class="separator"></span>
       <select class="select" id="font-family" title="Preview font"></select>
       <button class="tb text" data-action="fontDecrease" title="Smaller text (Ctrl+-)">A&minus;</button>
@@ -53,6 +56,7 @@
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
           <span class="sidebar-title" id="sidebar-title">Files</span>
+          <button class="tb star" data-sidebar="favoriteFolder" data-icon="star" title="Add this folder to favorites"></button>
           <button class="tb" data-sidebar="up" data-icon="up" title="Parent folder"></button>
           <button class="tb" data-sidebar="newFile" data-icon="newFile" title="New file in this folder"></button>
           <button class="tb" data-sidebar="openFolder" data-icon="folder" title="Open folder"></button>
@@ -62,6 +66,7 @@
       </aside>
 
       <main class="content" id="content" data-mode="preview">
+        <div class="start-view" id="start-view" hidden></div>
         <div class="editor-pane">
           <textarea class="editor" id="editor" spellcheck="false" placeholder="Start writing Markdown..."></textarea>
         </div>

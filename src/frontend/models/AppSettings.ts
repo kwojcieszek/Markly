@@ -13,5 +13,6 @@ export interface AppSettings
     showAllFiles: boolean;
     syncScroll: boolean;
     previewEditing: boolean;
+    showRecent: boolean;
     disabledPlugins: string[];
 }

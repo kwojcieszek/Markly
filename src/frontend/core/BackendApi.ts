@@ -3,6 +3,7 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 
 import type { AppSettings } from "../models/AppSettings";
 import type { DirEntry } from "../models/DirEntry";
+import type { Library } from "../models/Library";
 
 /**
  * Typed wrappers around the Rust commands exposed by the Tauri backend.
@@ -29,6 +30,31 @@ export class BackendApi
     public static getStartupFile(): Promise<string | null>
     {
         return invoke<string | null>("get_startup_file");
+    }
+
+    public static getLibrary(): Promise<Library>
+    {
+        return invoke<Library>("get_library");
+    }
+
+    public static addRecent(path: string, isDirectory: boolean): Promise<Library>
+    {
+        return invoke<Library>("add_recent", { path, isDirectory });
+    }
+
+    public static removeRecent(path: string): Promise<Library>
+    {
+        return invoke<Library>("remove_recent", { path });
+    }
+
+    public static clearRecent(): Promise<Library>
+    {
+        return invoke<Library>("clear_recent");
+    }
+
+    public static toggleFavorite(path: string, isDirectory: boolean): Promise<Library>
+    {
+        return invoke<Library>("toggle_favorite", { path, isDirectory });
     }
 
     public static getSettings(): Promise<AppSettings>

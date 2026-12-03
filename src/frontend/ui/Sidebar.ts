@@ -14,6 +14,8 @@ export class Sidebar
     private readonly expanded = new Set<string>();
     private readonly onFileSelected: (path: string) => void;
     private readonly onAction: (action: string) => void;
+    private readonly onToggleFavorite: (entry: DirEntry) => void;
+    private favorites: readonly string[] = [];
     private rootDirectory: string | null = null;
     private activeFile: string | null = null;
     private showAllFiles = false;
@@ -23,13 +25,18 @@ export class Sidebar
         return this.rootDirectory;
     }
 
-    constructor(element: HTMLElement, onFileSelected: (path: string) => void, onAction: (action: string) => void)
+    constructor(
+        element: HTMLElement,
+        onFileSelected: (path: string) => void,
+        onAction: (action: string) => void,
+        onToggleFavorite: (entry: DirEntry) => void)
     {
         this.element = element;
         this.titleElement = element.querySelector<HTMLElement>("#sidebar-title")!;
         this.treeElement = element.querySelector<HTMLElement>("#sidebar-tree")!;
         this.onFileSelected = onFileSelected;
         this.onAction = onAction;
+        this.onToggleFavorite = onToggleFavorite;
 
         element.querySelector(".sidebar-header")!.addEventListener("click", (event) =>
         {
@@ -47,6 +54,19 @@ export class Sidebar
     public setVisible(visible: boolean): void
     {
         this.element.classList.toggle("hidden", !visible);
+    }
+
+    /** Marks the rows of favorite files and folders with a filled star. */
+    public setFavorites(paths: readonly string[]): void
+    {
+        this.favorites = paths;
+
+        for (const row of Array.from(this.treeElement.querySelectorAll<HTMLElement>(".tree-row")))
+        {
+            row.querySelector(".star")?.classList.toggle("favorite", this.isFavorite(row.dataset.path ?? ""));
+        }
+
+        this.updateRootFavorite();
     }
 
     public async setShowAllFiles(showAllFiles: boolean): Promise<void>
@@ -95,6 +115,7 @@ export class Sidebar
 
         this.titleElement.textContent = name;
         this.titleElement.title = this.rootDirectory;
+        this.updateRootFavorite();
 
         const container = document.createElement("div");
 
@@ -187,7 +208,7 @@ export class Sidebar
         row.dataset.path = entry.path;
         row.title = entry.path;
         row.style.paddingLeft = `${8 + depth * 14}px`;
-        row.innerHTML = `<span class="chevron">${chevron}</span><span class="icon">${Icons.svg(entry.isDirectory ? "folder" : "file")}</span><span class="tree-name"></span>`;
+        row.innerHTML = `<span class="chevron">${chevron}</span><span class="icon">${Icons.svg(entry.isDirectory ? "folder" : "file")}</span><span class="tree-name"></span><button class="tb star" title="Add to / remove from favorites">${Icons.svg("star")}</button>`;
         row.querySelector(".tree-name")!.textContent = entry.name;
 
         if (entry.isDirectory && this.expanded.has(entry.path))
@@ -195,8 +216,17 @@ export class Sidebar
             row.classList.add("expanded");
         }
 
-        row.addEventListener("click", () =>
+        row.querySelector(".star")!.classList.toggle("favorite", this.isFavorite(entry.path));
+
+        row.addEventListener("click", (event) =>
         {
+            if ((event.target as HTMLElement).closest(".star") !== null)
+            {
+                this.onToggleFavorite(entry);
+
+                return;
+            }
+
             if (entry.isDirectory)
             {
                 void this.toggleDirectory(row, entry, depth);
@@ -271,6 +301,24 @@ export class Sidebar
         message.className = "tree-empty";
         message.textContent = text;
         this.treeElement.replaceChildren(message);
+    }
+
+    private updateRootFavorite(): void
+    {
+        const button = this.element.querySelector<HTMLButtonElement>("[data-sidebar='favoriteFolder']");
+
+        if (button === null)
+        {
+            return;
+        }
+
+        button.disabled = this.rootDirectory === null;
+        button.classList.toggle("favorite", this.rootDirectory !== null && this.isFavorite(this.rootDirectory));
+    }
+
+    private isFavorite(path: string): boolean
+    {
+        return this.favorites.some((favorite) => PathUtils.isSameFile(favorite, path));
     }
 
     private highlightActive(): void

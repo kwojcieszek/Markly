@@ -80,6 +80,21 @@ export class Toolbar
         }
     }
 
+    /** Shows whether the current document is a favorite; disabled for unsaved documents. */
+    public setFavorite(favorite: boolean, enabled: boolean): void
+    {
+        const button = this.element.querySelector<HTMLButtonElement>("[data-action='toggleFavorite']");
+
+        if (button === null)
+        {
+            return;
+        }
+
+        button.disabled = !enabled;
+        button.classList.toggle("favorite", favorite);
+        button.title = favorite ? "Remove from favorites" : "Add to favorites";
+    }
+
     public renderSnippets(snippets: readonly PluginSnippet[]): void
     {
         this.snippetGroup.replaceChildren();

@@ -9,6 +9,8 @@ import { MarkdownRenderer } from "../core/MarkdownRenderer";
 import { PathUtils } from "../core/PathUtils";
 import { ThemeManager } from "../core/ThemeManager";
 import type { AppSettings } from "../models/AppSettings";
+import type { Library } from "../models/Library";
+import type { LibraryItem } from "../models/LibraryItem";
 import type { ThemeMode } from "../models/ThemeMode";
 import type { ViewMode } from "../models/ViewMode";
 import { PluginCatalog } from "../plugins/PluginCatalog";
@@ -19,6 +21,7 @@ import { LinkDialog } from "../ui/LinkDialog";
 import { PreviewFormatter } from "../ui/PreviewFormatter";
 import { PreviewView } from "../ui/PreviewView";
 import { Sidebar } from "../ui/Sidebar";
+import { StartView } from "../ui/StartView";
 import { StatusBar } from "../ui/StatusBar";
 import { Toolbar } from "../ui/Toolbar";
 import { DocumentState } from "./DocumentState";
@@ -57,12 +60,14 @@ export class MarklyApp
     private readonly formatter: PreviewFormatter;
     private readonly linkDialog: LinkDialog;
     private readonly sidebar: Sidebar;
+    private readonly startView: StartView;
     private readonly toolbar: Toolbar;
     private readonly statusBar: StatusBar;
     private readonly shortcuts: KeyboardShortcuts;
     private readonly content: HTMLElement;
     private readonly actions: Map<string, Action>;
     private settings: AppSettings | null = null;
+    private library: Library = { favorites: [], recent: [] };
     private renderTimer: number | undefined;
     private previewSyncTimer: number | undefined;
     private previewChanged = false;
@@ -94,7 +99,15 @@ export class MarklyApp
         this.sidebar = new Sidebar(
             MarklyApp.element("sidebar"),
             (path) => void this.openFile(path),
-            (action) => this.runAction(action));
+            (action) => this.runAction(action),
+            (entry) => void this.toggleFavorite(entry.path, entry.isDirectory));
+        this.startView = new StartView(MarklyApp.element("start-view"), {
+            openItem: (item) => void this.openLibraryItem(item),
+            toggleFavorite: (item) => void this.toggleFavorite(item.path, item.isDirectory),
+            removeRecent: (item) => void this.updateLibrary(BackendApi.removeRecent(item.path)),
+            clearRecent: () => void this.updateLibrary(BackendApi.clearRecent()),
+            runAction: (action) => this.runAction(action)
+        });
         this.toolbar = new Toolbar(
             MarklyApp.element("toolbar"),
             (action) => this.runAction(action),
@@ -119,8 +132,11 @@ export class MarklyApp
 
         await BackendApi.onSettingsChanged((changed) => this.applySettings(changed));
         await this.bindWindowEvents();
+        await this.updateLibrary(BackendApi.getLibrary());
 
         const startupFile = await BackendApi.getStartupFile();
+
+        this.showDocument();
 
         if (startupFile !== null)
         {
@@ -128,7 +144,7 @@ export class MarklyApp
         }
         else
         {
-            this.showDocument();
+            this.startView.show();
         }
     }
 
@@ -153,6 +169,9 @@ export class MarklyApp
             ["saveAs", () => this.saveDocumentAs()],
             ["newFile", () => this.createFileInFolder()],
             ["openFolder", () => this.openFolder()],
+            ["home", () => this.toggleStartView()],
+            ["toggleFavorite", () => this.toggleCurrentFavorite()],
+            ["favoriteFolder", () => this.toggleRootFavorite()],
             ["toggleSidebar", () => this.updateSettings({ sidebarVisible: !this.current.sidebarVisible })],
             ["openSettings", () => BackendApi.openSettingsWindow()],
             ["cycleTheme", () => this.cycleTheme()],
@@ -214,6 +233,7 @@ export class MarklyApp
         const bindings: Array<[string, string]> = [
             ["ctrl+n", "new"],
             ["ctrl+o", "open"],
+            ["ctrl+shift+o", "openFolder"],
             ["ctrl+s", "save"],
             ["ctrl+shift+s", "saveAs"],
             ["ctrl+b", "bold"],
@@ -359,6 +379,7 @@ export class MarklyApp
         this.preview.setEditable(settings.previewEditing && settings.viewMode !== "edit");
         this.editor.setWordWrap(settings.wordWrap);
         this.sidebar.setVisible(settings.sidebarVisible);
+        this.startView.setShowRecent(settings.showRecent);
         this.toolbar.update(settings);
         this.toolbar.renderSnippets(this.registry.snippets());
 
@@ -414,6 +435,8 @@ export class MarklyApp
      */
     private async format(editorEdit: () => void, previewEdit: () => unknown): Promise<void>
     {
+        this.startView.hide();
+
         if (this.isPreviewEditTarget())
         {
             await previewEdit();
@@ -515,6 +538,7 @@ export class MarklyApp
 
         this.document.createNew();
         this.showDocument();
+        this.startView.hide();
 
         if (this.current.viewMode === "preview")
         {
@@ -543,6 +567,8 @@ export class MarklyApp
     {
         if (PathUtils.isSameFile(path, this.document.path))
         {
+            this.startView.hide();
+
             return;
         }
 
@@ -565,8 +591,10 @@ export class MarklyApp
         }
 
         this.showDocument();
+        this.startView.hide();
 
         await this.sidebar.setActiveFile(path);
+        await this.updateLibrary(BackendApi.addRecent(path, false));
     }
 
     private async openFolder(): Promise<void>
@@ -579,13 +607,97 @@ export class MarklyApp
 
         if (typeof selected === "string")
         {
-            await this.sidebar.setRoot(selected);
-
-            if (!this.current.sidebarVisible)
-            {
-                await this.updateSettings({ sidebarVisible: true });
-            }
+            await this.openFolderPath(selected);
         }
+    }
+
+    /** Shows the folder's files in the sidebar and remembers it in the recent list. */
+    private async openFolderPath(path: string): Promise<void>
+    {
+        await this.sidebar.setRoot(path);
+
+        if (!this.current.sidebarVisible)
+        {
+            await this.updateSettings({ sidebarVisible: true });
+        }
+
+        await this.updateLibrary(BackendApi.addRecent(path, true));
+    }
+
+    private async openLibraryItem(item: LibraryItem): Promise<void>
+    {
+        if (!item.exists)
+        {
+            await message(`"${item.path}" was not found.`, { title: "Markly", kind: "warning" });
+
+            return;
+        }
+
+        if (item.isDirectory)
+        {
+            await this.openFolderPath(item.path);
+
+            return;
+        }
+
+        await this.openFile(item.path);
+    }
+
+    private toggleStartView(): void
+    {
+        if (this.startView.isVisible)
+        {
+            this.startView.hide();
+
+            return;
+        }
+
+        this.syncFromPreview();
+        this.startView.show();
+
+        void this.updateLibrary(BackendApi.getLibrary());
+    }
+
+    private async toggleFavorite(path: string, isDirectory: boolean): Promise<void>
+    {
+        await this.updateLibrary(BackendApi.toggleFavorite(path, isDirectory));
+    }
+
+    private async toggleCurrentFavorite(): Promise<void>
+    {
+        const path = this.document.path;
+
+        if (path !== null)
+        {
+            await this.toggleFavorite(path, false);
+        }
+    }
+
+    private async toggleRootFavorite(): Promise<void>
+    {
+        const root = this.sidebar.root;
+
+        if (root !== null)
+        {
+            await this.toggleFavorite(root, true);
+        }
+    }
+
+    private async updateLibrary(request: Promise<Library>): Promise<void>
+    {
+        this.library = await request;
+
+        this.startView.setLibrary(this.library);
+        this.sidebar.setFavorites(this.library.favorites.map((item) => item.path));
+        this.updateFavoriteButton();
+    }
+
+    private updateFavoriteButton(): void
+    {
+        const path = this.document.path;
+        const favorite = path !== null && this.library.favorites.some((item) => PathUtils.isSameFile(item.path, path));
+
+        this.toolbar.setFavorite(favorite, path !== null);
     }
 
     private async saveDocument(): Promise<boolean>
@@ -629,6 +741,7 @@ export class MarklyApp
 
         await this.sidebar.setActiveFile(path);
         await this.sidebar.refresh();
+        await this.updateLibrary(BackendApi.addRecent(path, false));
 
         return true;
     }
@@ -731,6 +844,7 @@ export class MarklyApp
         const title = `${this.document.isDirty ? "● " : ""}${this.document.fileName} - Markly`;
 
         this.statusBar.update(this.document.path, this.document.content, this.document.isDirty);
+        this.updateFavoriteButton();
 
         if (title !== this.lastTitle)
         {

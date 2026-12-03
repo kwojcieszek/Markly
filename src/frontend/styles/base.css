@@ -14,6 +14,7 @@
   --danger-soft: rgba(207, 34, 46, 0.08);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   --scrollbar: rgba(0, 0, 0, 0.18);
+  --star: #e0a800;
   --ui-font: "Segoe UI", system-ui, sans-serif;
   --preview-font: "Segoe UI", system-ui, sans-serif;
   --editor-font: "Cascadia Code", Consolas, monospace;
@@ -37,6 +38,7 @@
   --danger-soft: rgba(255, 123, 114, 0.1);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   --scrollbar: rgba(255, 255, 255, 0.16);
+  --star: #f2c94c;
   color-scheme: dark;
 }
 

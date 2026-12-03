@@ -26,6 +26,7 @@ export class SettingsWindow
     private readonly syncScrollInput: HTMLInputElement;
     private readonly previewEditingInput: HTMLInputElement;
     private readonly showAllFilesInput: HTMLInputElement;
+    private readonly showRecentInput: HTMLInputElement;
     private readonly pluginList: HTMLElement;
     private settings: AppSettings | null = null;
 
@@ -40,6 +41,7 @@ export class SettingsWindow
         this.syncScrollInput = this.field<HTMLInputElement>("syncScroll");
         this.previewEditingInput = this.field<HTMLInputElement>("previewEditing");
         this.showAllFilesInput = this.field<HTMLInputElement>("showAllFiles");
+        this.showRecentInput = this.field<HTMLInputElement>("showRecent");
         this.pluginList = document.querySelector<HTMLElement>("#plugin-list")!;
     }
 
@@ -110,6 +112,7 @@ export class SettingsWindow
         this.syncScrollInput.checked = settings.syncScroll;
         this.previewEditingInput.checked = settings.previewEditing;
         this.showAllFilesInput.checked = settings.showAllFiles;
+        this.showRecentInput.checked = settings.showRecent;
 
         for (const checkbox of Array.from(this.pluginList.querySelectorAll<HTMLInputElement>("[data-plugin]")))
         {
@@ -136,6 +139,7 @@ export class SettingsWindow
             syncScroll: this.syncScrollInput.checked,
             previewEditing: this.previewEditingInput.checked,
             showAllFiles: this.showAllFilesInput.checked,
+            showRecent: this.showRecentInput.checked,
             disabledPlugins
         };
     }
