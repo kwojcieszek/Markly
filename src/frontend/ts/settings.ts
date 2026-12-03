@@ -1,5 +1,5 @@
-import "./styles/base.css";
-import "./styles/settings.css";
+import "../styles/base.css";
+import "../styles/settings.css";
 
 import { SettingsWindow } from "./settings/SettingsWindow";
 

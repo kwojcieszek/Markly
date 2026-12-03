@@ -11,7 +11,7 @@ The application is distributed as a single executable file (`markly.exe`).
   Diagram blocks are edited in the source (double-click a diagram to jump to it);
   Ctrl+click follows links while editing; multi-line plain text pasted into the preview is rendered as Markdown.
 - Mermaid diagrams in ` ```mermaid ` code blocks.
-- Plugin architecture for the preview (`src/frontend/plugins`), ready for further plugins.
+- Plugin architecture for the preview (`src/frontend/ts/plugins`), ready for further plugins.
 - Collapsible sidebar with the folder tree of the current file.
 - Minimal toolbar: file actions, preview font and size, formatting, view mode, theme.
 - Light, dark and automatic (system) theme.
@@ -73,21 +73,24 @@ Markly.slnx                    Visual Studio 2026 solution
 src/
   Markly.vcxproj               Visual Studio project (Makefile project running the Tauri build)
   package.json, tsconfig.json, vite.config.ts
-  frontend/                    TypeScript, HTML and CSS
-    index.html, main.ts        Main window
-    settings.html, settings.ts Settings window
-    app/                       Main window controller, document state, keyboard shortcuts
-    core/                      Backend API, Markdown <-> HTML conversion, theme, paths, fonts
-    models/                    Shared types (settings, library, view mode, theme)
-    plugins/                   Plugin interface, registry and the Mermaid plugin
-    settings/                  Settings window controller
-    styles/                    CSS (theme variables, layout, Markdown)
-    types/                     Type declarations for untyped packages
-    ui/
-      editor/                  Markdown source editor
-      preview/                 Preview, WYSIWYG formatting, table editor, link dialog
-      layout/                  Toolbar, sidebar (file tree), status bar
-      start/                   Start page (favorites, recently opened)
+  frontend/
+    index.html                 Main window page
+    settings.html              Settings window page
+    styles/                    CSS (theme variables, layout, Markdown, settings)
+    ts/                        TypeScript only
+      main.ts                  Main window entry point
+      settings.ts              Settings window entry point
+      app/                     Main window controller, document state, keyboard shortcuts
+      core/                    Backend API, Markdown <-> HTML conversion, theme, paths, fonts
+      models/                  Shared types (settings, library, view mode, theme)
+      plugins/                 Plugin interface, registry and the Mermaid plugin
+      settings/                Settings window controller
+      types/                   Type declarations for untyped packages
+      ui/
+        editor/                Markdown source editor
+        preview/               Preview, WYSIWYG formatting, table editor, link dialog
+        layout/                Toolbar, sidebar (file tree), status bar
+        start/                 Start page (favorites, recently opened)
   backend/                     Rust (Tauri)
     Cargo.toml, tauri.conf.json, capabilities/, icons/
     src/
@@ -99,7 +102,7 @@ src/
 
 ## Adding a plugin
 
-1. Implement `MarkdownPlugin` (`src/frontend/plugins/MarkdownPlugin.ts`):
+1. Implement `MarkdownPlugin` (`src/frontend/ts/plugins/MarkdownPlugin.ts`):
    - `languages` - fenced code block languages the plugin handles,
    - `renderCodeBlock` - placeholder HTML produced during Markdown rendering,
    - `afterRender` - final rendering after the sanitized HTML is in the page,

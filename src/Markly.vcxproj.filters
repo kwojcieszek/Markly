@@ -2,64 +2,67 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="backend">
-      <UniqueIdentifier>{37C89CA0-2A19-4A32-ACD9-68DFF208853D}</UniqueIdentifier>
+      <UniqueIdentifier>{38CDCAC2-C35E-475E-AF50-8EA98E9E55A1}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\capabilities">
-      <UniqueIdentifier>{2B41CDE6-CBC0-4584-B540-FA8FE4FECE7F}</UniqueIdentifier>
+      <UniqueIdentifier>{C24788A0-90CD-4548-B455-83BB2F23DF34}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\icons">
-      <UniqueIdentifier>{7B72C9A0-8BBE-4A35-A7A2-B95BDA647486}</UniqueIdentifier>
+      <UniqueIdentifier>{67AA9280-FFF1-4C8E-9850-C65B2FB6F7DC}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src">
-      <UniqueIdentifier>{1E1212F0-22C3-481D-8F57-CF63019597A7}</UniqueIdentifier>
+      <UniqueIdentifier>{C0615AA2-FC96-48C5-BD29-30A96D6F7879}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\commands">
-      <UniqueIdentifier>{6426B44E-3191-432F-8BD6-2E9A46D8D20C}</UniqueIdentifier>
+      <UniqueIdentifier>{5C986BD4-6646-4E53-8DC7-F2F6901555D4}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\models">
-      <UniqueIdentifier>{EBCE9F88-523D-41E8-A06B-6E3513F6950C}</UniqueIdentifier>
+      <UniqueIdentifier>{30B4AD8F-CAAB-4657-8A49-6549D5ACE8E8}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\services">
-      <UniqueIdentifier>{4406B2B9-4032-4AC1-AD68-CD1A0B28DB49}</UniqueIdentifier>
+      <UniqueIdentifier>{8544D4AD-4687-453C-AFB5-B78BFD710092}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend">
-      <UniqueIdentifier>{3461D513-DD85-4069-977C-5FF0887E3D6E}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="frontend\app">
-      <UniqueIdentifier>{5A07B966-16F8-4065-B9CF-58C2D12B2A3E}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="frontend\core">
-      <UniqueIdentifier>{13BD0803-A5D4-4DC2-947F-F8EC7F5791C1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="frontend\models">
-      <UniqueIdentifier>{F6DBCA30-F321-44EA-A18D-E0BBD48667A2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="frontend\plugins">
-      <UniqueIdentifier>{34E961EA-504D-4436-BB87-5BA8CC0E8B39}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="frontend\settings">
-      <UniqueIdentifier>{0D8EB8F5-9B65-4B0C-B2C2-47DAC4519CAD}</UniqueIdentifier>
+      <UniqueIdentifier>{359DB8E2-2B71-4E86-9F32-67EB819F7EC2}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\styles">
-      <UniqueIdentifier>{370BA6C0-55DB-48B0-945B-D50B374DE4AC}</UniqueIdentifier>
+      <UniqueIdentifier>{06FD0F78-6798-4E73-9616-186EE6DC3F0F}</UniqueIdentifier>
     </Filter>
-    <Filter Include="frontend\types">
-      <UniqueIdentifier>{45E0DF85-4186-4CAB-B682-66398482493B}</UniqueIdentifier>
+    <Filter Include="frontend\ts">
+      <UniqueIdentifier>{8055EF2C-45F3-4D93-939E-534E10ED2EBC}</UniqueIdentifier>
     </Filter>
-    <Filter Include="frontend\ui">
-      <UniqueIdentifier>{6A9F4CCF-EC4C-4CC4-A2C2-D9B39916F14F}</UniqueIdentifier>
+    <Filter Include="frontend\ts\app">
+      <UniqueIdentifier>{5A94B0E9-6B44-47E5-8685-8D0FC7158614}</UniqueIdentifier>
     </Filter>
-    <Filter Include="frontend\ui\editor">
-      <UniqueIdentifier>{D69AC12B-AD12-47C5-82E8-95F734C6D3F8}</UniqueIdentifier>
+    <Filter Include="frontend\ts\core">
+      <UniqueIdentifier>{F149967A-9108-4FFB-AA41-B35D318771B0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="frontend\ui\layout">
-      <UniqueIdentifier>{732EAF28-0E7A-498F-92F3-8E1CCB2CAD48}</UniqueIdentifier>
+    <Filter Include="frontend\ts\models">
+      <UniqueIdentifier>{08EF9864-C300-422F-B0D1-B6166C3B7460}</UniqueIdentifier>
     </Filter>
-    <Filter Include="frontend\ui\preview">
-      <UniqueIdentifier>{776180A7-57B6-4333-9085-90D37A00CDA9}</UniqueIdentifier>
+    <Filter Include="frontend\ts\plugins">
+      <UniqueIdentifier>{C9077C09-C4A4-4594-8E4E-1A05C3DEECA4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="frontend\ui\start">
-      <UniqueIdentifier>{45972DEB-4047-4CEC-B256-06AA97406CB3}</UniqueIdentifier>
+    <Filter Include="frontend\ts\settings">
+      <UniqueIdentifier>{D95FAAF7-D356-4074-A09B-5D20B36C6933}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ts\types">
+      <UniqueIdentifier>{52C387AB-26A6-43E1-985D-E46CD2108F0D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ts\ui">
+      <UniqueIdentifier>{1DE0BA7F-2EA6-4F0E-84D1-FE0B049A8BC1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ts\ui\editor">
+      <UniqueIdentifier>{C4009305-ED32-4C99-9815-661C234E94EF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ts\ui\layout">
+      <UniqueIdentifier>{C0E25203-E029-46D3-A37A-90CD6A58F989}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ts\ui\preview">
+      <UniqueIdentifier>{2E686BB8-7B38-42FC-A67C-DFCC6EE06D8D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ts\ui\start">
+      <UniqueIdentifier>{3D60D066-7151-4D5E-BB26-2B4C007EAC15}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -69,44 +72,44 @@
     <None Include="frontend\*.html">
       <Filter>frontend</Filter>
     </None>
-    <None Include="frontend\*.ts">
-      <Filter>frontend</Filter>
-    </None>
-    <None Include="frontend\app\*.ts">
-      <Filter>frontend\app</Filter>
-    </None>
-    <None Include="frontend\core\*.ts">
-      <Filter>frontend\core</Filter>
-    </None>
-    <None Include="frontend\models\*.ts">
-      <Filter>frontend\models</Filter>
-    </None>
-    <None Include="frontend\plugins\*.ts">
-      <Filter>frontend\plugins</Filter>
-    </None>
-    <None Include="frontend\settings\*.ts">
-      <Filter>frontend\settings</Filter>
-    </None>
     <None Include="frontend\styles\*.css">
       <Filter>frontend\styles</Filter>
     </None>
-    <None Include="frontend\types\*.d.ts">
-      <Filter>frontend\types</Filter>
+    <None Include="frontend\ts\*.ts">
+      <Filter>frontend\ts</Filter>
     </None>
-    <None Include="frontend\ui\*.ts">
-      <Filter>frontend\ui</Filter>
+    <None Include="frontend\ts\app\*.ts">
+      <Filter>frontend\ts\app</Filter>
     </None>
-    <None Include="frontend\ui\editor\*.ts">
-      <Filter>frontend\ui\editor</Filter>
+    <None Include="frontend\ts\core\*.ts">
+      <Filter>frontend\ts\core</Filter>
     </None>
-    <None Include="frontend\ui\layout\*.ts">
-      <Filter>frontend\ui\layout</Filter>
+    <None Include="frontend\ts\models\*.ts">
+      <Filter>frontend\ts\models</Filter>
     </None>
-    <None Include="frontend\ui\preview\*.ts">
-      <Filter>frontend\ui\preview</Filter>
+    <None Include="frontend\ts\plugins\*.ts">
+      <Filter>frontend\ts\plugins</Filter>
     </None>
-    <None Include="frontend\ui\start\*.ts">
-      <Filter>frontend\ui\start</Filter>
+    <None Include="frontend\ts\settings\*.ts">
+      <Filter>frontend\ts\settings</Filter>
+    </None>
+    <None Include="frontend\ts\types\*.ts">
+      <Filter>frontend\ts\types</Filter>
+    </None>
+    <None Include="frontend\ts\ui\*.ts">
+      <Filter>frontend\ts\ui</Filter>
+    </None>
+    <None Include="frontend\ts\ui\editor\*.ts">
+      <Filter>frontend\ts\ui\editor</Filter>
+    </None>
+    <None Include="frontend\ts\ui\layout\*.ts">
+      <Filter>frontend\ts\ui\layout</Filter>
+    </None>
+    <None Include="frontend\ts\ui\preview\*.ts">
+      <Filter>frontend\ts\ui\preview</Filter>
+    </None>
+    <None Include="frontend\ts\ui\start\*.ts">
+      <Filter>frontend\ts\ui\start</Filter>
     </None>
     <None Include="backend\Cargo.toml">
       <Filter>backend</Filter>

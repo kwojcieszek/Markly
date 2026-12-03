@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 
 const host = process.env.TAURI_DEV_HOST;
 
-// The frontend (TypeScript, HTML, CSS) lives in ./frontend, the Rust backend in ./backend.
+// Frontend: ./frontend (HTML), ./frontend/styles (CSS), ./frontend/ts (TypeScript). Rust backend: ./backend.
 export default defineConfig({
   root: resolve(import.meta.dirname, "frontend"),
   clearScreen: false,

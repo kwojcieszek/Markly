@@ -1,6 +1,6 @@
-import "./styles/base.css";
-import "./styles/app.css";
-import "./styles/markdown.css";
+import "../styles/base.css";
+import "../styles/app.css";
+import "../styles/markdown.css";
 
 import { MarklyApp } from "./app/MarklyApp";
 
