@@ -28,7 +28,7 @@ node_modules/
 src/dist/
 
 # Tauri generated schemas
-src/src-tauri/gen/
+src/backend/gen/
 
 # Visual Studio
 .vs/

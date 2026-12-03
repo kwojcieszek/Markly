@@ -1,4 +1,4 @@
-import { HtmlUtils } from "../core/HtmlUtils";
+import { HtmlUtils } from "../../core/HtmlUtils";
 
 /**
  * Formatting commands applied directly to the editable preview (WYSIWYG editing).

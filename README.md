@@ -16,6 +16,12 @@ The application is distributed as a single executable file (`markly.exe`).
 - Minimal toolbar: file actions, preview font and size, formatting, view mode, theme.
 - Light, dark and automatic (system) theme.
 - Separate settings window; settings are stored in `%APPDATA%\app.markly.editor\settings.json`.
+- Start page with favorite and recently opened files and folders (`library.json` next to the settings);
+  showing recent items can be turned off in the settings.
+- Open a folder (toolbar, Ctrl+Shift+O) to browse its Markdown files in the sidebar;
+  star files and folders to keep them as favorites.
+- Table editing in the preview: insert / delete rows and columns, column alignment,
+  Tab / Shift+Tab between cells, Enter moves to the cell below.
 - Drag and drop of files, opening a file passed on the command line (`markly.exe file.md`).
 - Relative links to other Markdown files open in Markly; local images are displayed.
 
@@ -24,6 +30,7 @@ The application is distributed as a single executable file (`markly.exe`).
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Shift+S | New / Open / Save / Save as |
+| Ctrl+Shift+O | Open folder |
 | Ctrl+B / Ctrl+I / Ctrl+K | Bold / Italic / Link |
 | Ctrl+E | Cycle view mode (editor, split, preview) |
 | Ctrl+\\ | Toggle sidebar |
@@ -43,8 +50,8 @@ The application is distributed as a single executable file (`markly.exe`).
 
 Open `Markly.slnx`. The `Markly` project is a Makefile project that runs the Tauri build:
 
-- **Debug** - `npm run app:build:debug`, output `src\src-tauri\target\debug\markly.exe`
-- **Release** - `npm run app:build`, output `src\src-tauri\target\release\markly.exe`
+- **Debug** - `npm run app:build:debug`, output `src\backend\target\debug\markly.exe`
+- **Release** - `npm run app:build`, output `src\backend\target\release\markly.exe`
 
 F5 starts the built executable.
 
@@ -54,28 +61,40 @@ F5 starts the built executable.
 cd src
 npm install
 npm run app:dev     # development with hot reload
-npm run app:build   # single executable: src-tauri\target\release\markly.exe
+npm run app:build   # single executable: backend\target\release\markly.exe
 ```
 
 ## Project structure
 
+TypeScript (frontend) and Rust (backend) live in separate trees:
+
 ```
-Markly.slnx                  Visual Studio 2026 solution
+Markly.slnx                    Visual Studio 2026 solution
 src/
-  Markly.vcxproj             Visual Studio project (Makefile project)
-  index.html, settings.html  Window pages
-  frontend/
-    app/                     Main window controller, document state, shortcuts
-    core/                    Backend API, Markdown renderer, theme, path helpers
-    models/                  Shared types (settings, view mode, theme)
-    plugins/                 Plugin interface, registry and the Mermaid plugin
-    settings/                Settings window controller
-    ui/                      Toolbar, sidebar, editor, preview, status bar
-    styles/                  CSS (theme variables, layout, Markdown)
-  src-tauri/
-    src/commands/            Tauri commands (files, settings, windows)
-    src/models/              Settings and directory entry models
-    src/services/            File, settings and startup services
+  Markly.vcxproj               Visual Studio project (Makefile project running the Tauri build)
+  package.json, tsconfig.json, vite.config.ts
+  frontend/                    TypeScript, HTML and CSS
+    index.html, main.ts        Main window
+    settings.html, settings.ts Settings window
+    app/                       Main window controller, document state, keyboard shortcuts
+    core/                      Backend API, Markdown <-> HTML conversion, theme, paths, fonts
+    models/                    Shared types (settings, library, view mode, theme)
+    plugins/                   Plugin interface, registry and the Mermaid plugin
+    settings/                  Settings window controller
+    styles/                    CSS (theme variables, layout, Markdown)
+    types/                     Type declarations for untyped packages
+    ui/
+      editor/                  Markdown source editor
+      preview/                 Preview, WYSIWYG formatting, table editor, link dialog
+      layout/                  Toolbar, sidebar (file tree), status bar
+      start/                   Start page (favorites, recently opened)
+  backend/                     Rust (Tauri)
+    Cargo.toml, tauri.conf.json, capabilities/, icons/
+    src/
+      main.rs                  Application entry point
+      commands/                Tauri commands (files, settings, library, windows)
+      models/                  Settings, library and directory entry models
+      services/                File, settings, library and startup services
 ```
 
 ## Adding a plugin

@@ -1,8 +1,8 @@
-import { FontCatalog } from "../core/FontCatalog";
-import type { AppSettings } from "../models/AppSettings";
-import type { ThemeMode } from "../models/ThemeMode";
-import type { PluginSnippet } from "../plugins/PluginSnippet";
-import { Icons } from "./Icons";
+import { FontCatalog } from "../../core/FontCatalog";
+import type { AppSettings } from "../../models/AppSettings";
+import type { ThemeMode } from "../../models/ThemeMode";
+import type { PluginSnippet } from "../../plugins/PluginSnippet";
+import { Icons } from "../Icons";
 
 /**
  * Top toolbar: file actions, font controls, formatting, plugin snippets, view mode and theme.

@@ -44,7 +44,7 @@ call npm run app:build:debug</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>cd /d &quot;$(ProjectDir)&quot;
 set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
 if exist dist rmdir /s /q dist
-cd src-tauri
+cd backend
 cargo clean
 cd /d &quot;$(ProjectDir)&quot;
 set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
@@ -53,9 +53,9 @@ call npm run app:build:debug</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>cd /d &quot;$(ProjectDir)&quot;
 set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
 if exist dist rmdir /s /q dist
-cd src-tauri
+cd backend
 cargo clean</NMakeCleanCommandLine>
-    <NMakeOutput>$(ProjectDir)src-tauri\target\debug\markly.exe</NMakeOutput>
+    <NMakeOutput>$(ProjectDir)backend\target\debug\markly.exe</NMakeOutput>
     <LocalDebuggerCommand>$(NMakeOutput)</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
@@ -70,7 +70,7 @@ call npm run app:build</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>cd /d &quot;$(ProjectDir)&quot;
 set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
 if exist dist rmdir /s /q dist
-cd src-tauri
+cd backend
 cargo clean
 cd /d &quot;$(ProjectDir)&quot;
 set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
@@ -79,19 +79,18 @@ call npm run app:build</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>cd /d &quot;$(ProjectDir)&quot;
 set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
 if exist dist rmdir /s /q dist
-cd src-tauri
+cd backend
 cargo clean</NMakeCleanCommandLine>
-    <NMakeOutput>$(ProjectDir)src-tauri\target\release\markly.exe</NMakeOutput>
+    <NMakeOutput>$(ProjectDir)backend\target\release\markly.exe</NMakeOutput>
     <LocalDebuggerCommand>$(NMakeOutput)</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="index.html" />
-    <None Include="settings.html" />
     <None Include="package.json" />
     <None Include="tsconfig.json" />
     <None Include="vite.config.ts" />
+    <None Include="frontend\*.html" />
     <None Include="frontend\*.ts" />
     <None Include="frontend\app\*.ts" />
     <None Include="frontend\core\*.ts" />
@@ -99,16 +98,22 @@ cargo clean</NMakeCleanCommandLine>
     <None Include="frontend\plugins\*.ts" />
     <None Include="frontend\settings\*.ts" />
     <None Include="frontend\styles\*.css" />
-    <None Include="frontend\ui\*.ts" />
     <None Include="frontend\types\*.d.ts" />
-    <None Include="src-tauri\Cargo.toml" />
-    <None Include="src-tauri\build.rs" />
-    <None Include="src-tauri\tauri.conf.json" />
-    <None Include="src-tauri\capabilities\*.json" />
-    <None Include="src-tauri\src\*.rs" />
-    <None Include="src-tauri\src\commands\*.rs" />
-    <None Include="src-tauri\src\models\*.rs" />
-    <None Include="src-tauri\src\services\*.rs" />
+    <None Include="frontend\ui\*.ts" />
+    <None Include="frontend\ui\editor\*.ts" />
+    <None Include="frontend\ui\layout\*.ts" />
+    <None Include="frontend\ui\preview\*.ts" />
+    <None Include="frontend\ui\start\*.ts" />
+    <None Include="backend\Cargo.toml" />
+    <None Include="backend\build.rs" />
+    <None Include="backend\tauri.conf.json" />
+    <None Include="backend\rustfmt.toml" />
+    <None Include="backend\capabilities\*.json" />
+    <None Include="backend\icons\*.svg" />
+    <None Include="backend\src\*.rs" />
+    <None Include="backend\src\commands\*.rs" />
+    <None Include="backend\src\models\*.rs" />
+    <None Include="backend\src\services\*.rs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

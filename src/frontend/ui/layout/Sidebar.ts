@@ -1,7 +1,7 @@
-import { BackendApi } from "../core/BackendApi";
-import { PathUtils } from "../core/PathUtils";
-import type { DirEntry } from "../models/DirEntry";
-import { Icons } from "./Icons";
+import { BackendApi } from "../../core/BackendApi";
+import { PathUtils } from "../../core/PathUtils";
+import type { DirEntry } from "../../models/DirEntry";
+import { Icons } from "../Icons";
 
 /**
  * Collapsible file tree showing the folder of the current file.

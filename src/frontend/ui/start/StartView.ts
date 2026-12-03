@@ -1,7 +1,7 @@
-import { PathUtils } from "../core/PathUtils";
-import type { Library } from "../models/Library";
-import type { LibraryItem } from "../models/LibraryItem";
-import { Icons } from "./Icons";
+import { PathUtils } from "../../core/PathUtils";
+import type { Library } from "../../models/Library";
+import type { LibraryItem } from "../../models/LibraryItem";
+import { Icons } from "../Icons";
 import type { StartViewHandler } from "./StartViewHandler";
 
 /**

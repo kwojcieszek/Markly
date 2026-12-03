@@ -1,4 +1,4 @@
-import type { LibraryItem } from "../models/LibraryItem";
+import type { LibraryItem } from "../../models/LibraryItem";
 
 /**
  * Callbacks of the start screen.

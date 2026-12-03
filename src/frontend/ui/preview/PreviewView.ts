@@ -1,10 +1,10 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
 
-import { HtmlToMarkdown } from "../core/HtmlToMarkdown";
-import { MarkdownRenderer } from "../core/MarkdownRenderer";
-import { PathUtils } from "../core/PathUtils";
-import type { ResolvedTheme } from "../models/ResolvedTheme";
-import type { PluginRegistry } from "../plugins/PluginRegistry";
+import { HtmlToMarkdown } from "../../core/HtmlToMarkdown";
+import { MarkdownRenderer } from "../../core/MarkdownRenderer";
+import { PathUtils } from "../../core/PathUtils";
+import type { ResolvedTheme } from "../../models/ResolvedTheme";
+import type { PluginRegistry } from "../../plugins/PluginRegistry";
 import { TableEditor } from "./TableEditor";
 
 /**

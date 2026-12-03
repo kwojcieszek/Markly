@@ -1,58 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="backend">
+      <UniqueIdentifier>{37C89CA0-2A19-4A32-ACD9-68DFF208853D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="backend\capabilities">
+      <UniqueIdentifier>{2B41CDE6-CBC0-4584-B540-FA8FE4FECE7F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="backend\icons">
+      <UniqueIdentifier>{7B72C9A0-8BBE-4A35-A7A2-B95BDA647486}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="backend\src">
+      <UniqueIdentifier>{1E1212F0-22C3-481D-8F57-CF63019597A7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="backend\src\commands">
+      <UniqueIdentifier>{6426B44E-3191-432F-8BD6-2E9A46D8D20C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="backend\src\models">
+      <UniqueIdentifier>{EBCE9F88-523D-41E8-A06B-6E3513F6950C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="backend\src\services">
+      <UniqueIdentifier>{4406B2B9-4032-4AC1-AD68-CD1A0B28DB49}</UniqueIdentifier>
+    </Filter>
     <Filter Include="frontend">
-      <UniqueIdentifier>{89AFF3D3-4926-43B1-8856-FD701B4BF7B4}</UniqueIdentifier>
+      <UniqueIdentifier>{3461D513-DD85-4069-977C-5FF0887E3D6E}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\app">
-      <UniqueIdentifier>{52C71048-8E93-47C0-BAC7-A3BD821AA549}</UniqueIdentifier>
+      <UniqueIdentifier>{5A07B966-16F8-4065-B9CF-58C2D12B2A3E}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\core">
-      <UniqueIdentifier>{705D0852-F3C3-4C89-A0EC-5645761084B3}</UniqueIdentifier>
+      <UniqueIdentifier>{13BD0803-A5D4-4DC2-947F-F8EC7F5791C1}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\models">
-      <UniqueIdentifier>{85CADB3F-7387-4A79-B02F-C1102F06C73D}</UniqueIdentifier>
+      <UniqueIdentifier>{F6DBCA30-F321-44EA-A18D-E0BBD48667A2}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\plugins">
-      <UniqueIdentifier>{305939FA-6378-47A6-82A6-8CDE323D2966}</UniqueIdentifier>
+      <UniqueIdentifier>{34E961EA-504D-4436-BB87-5BA8CC0E8B39}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\settings">
-      <UniqueIdentifier>{6C672F7E-7C87-46FE-AFD2-F62FB6FD5890}</UniqueIdentifier>
+      <UniqueIdentifier>{0D8EB8F5-9B65-4B0C-B2C2-47DAC4519CAD}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\styles">
-      <UniqueIdentifier>{AD7CE35A-53AB-43C4-9C6A-0E383ED42DBC}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="frontend\ui">
-      <UniqueIdentifier>{D3A246EF-A26B-4711-ADF4-75573746C185}</UniqueIdentifier>
+      <UniqueIdentifier>{370BA6C0-55DB-48B0-945B-D50B374DE4AC}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\types">
-      <UniqueIdentifier>{3E50715D-7B30-4E38-9687-6EBEA436B9A1}</UniqueIdentifier>
+      <UniqueIdentifier>{45E0DF85-4186-4CAB-B682-66398482493B}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src-tauri">
-      <UniqueIdentifier>{E40DF56D-DA16-49C0-875D-585B082396D6}</UniqueIdentifier>
+    <Filter Include="frontend\ui">
+      <UniqueIdentifier>{6A9F4CCF-EC4C-4CC4-A2C2-D9B39916F14F}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src-tauri\capabilities">
-      <UniqueIdentifier>{3828408E-EA7F-4B2F-BF01-920A1EE7FE9E}</UniqueIdentifier>
+    <Filter Include="frontend\ui\editor">
+      <UniqueIdentifier>{D69AC12B-AD12-47C5-82E8-95F734C6D3F8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src-tauri\src">
-      <UniqueIdentifier>{2CC6E90A-39C7-4095-AC47-A7376712B9D8}</UniqueIdentifier>
+    <Filter Include="frontend\ui\layout">
+      <UniqueIdentifier>{732EAF28-0E7A-498F-92F3-8E1CCB2CAD48}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src-tauri\src\commands">
-      <UniqueIdentifier>{9BBF3C39-C10D-4806-982F-D0FC5C26B683}</UniqueIdentifier>
+    <Filter Include="frontend\ui\preview">
+      <UniqueIdentifier>{776180A7-57B6-4333-9085-90D37A00CDA9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src-tauri\src\models">
-      <UniqueIdentifier>{9EC843AE-BA80-4721-AF66-2EB6CB53A558}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src-tauri\src\services">
-      <UniqueIdentifier>{BE92B529-1804-473D-813E-CED488017402}</UniqueIdentifier>
+    <Filter Include="frontend\ui\start">
+      <UniqueIdentifier>{45972DEB-4047-4CEC-B256-06AA97406CB3}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="index.html" />
-    <None Include="settings.html" />
     <None Include="package.json" />
     <None Include="tsconfig.json" />
     <None Include="vite.config.ts" />
+    <None Include="frontend\*.html">
+      <Filter>frontend</Filter>
+    </None>
     <None Include="frontend\*.ts">
       <Filter>frontend</Filter>
     </None>
@@ -74,35 +90,53 @@
     <None Include="frontend\styles\*.css">
       <Filter>frontend\styles</Filter>
     </None>
-    <None Include="frontend\ui\*.ts">
-      <Filter>frontend\ui</Filter>
-    </None>
     <None Include="frontend\types\*.d.ts">
       <Filter>frontend\types</Filter>
     </None>
-    <None Include="src-tauri\Cargo.toml">
-      <Filter>src-tauri</Filter>
+    <None Include="frontend\ui\*.ts">
+      <Filter>frontend\ui</Filter>
     </None>
-    <None Include="src-tauri\build.rs">
-      <Filter>src-tauri</Filter>
+    <None Include="frontend\ui\editor\*.ts">
+      <Filter>frontend\ui\editor</Filter>
     </None>
-    <None Include="src-tauri\tauri.conf.json">
-      <Filter>src-tauri</Filter>
+    <None Include="frontend\ui\layout\*.ts">
+      <Filter>frontend\ui\layout</Filter>
     </None>
-    <None Include="src-tauri\capabilities\*.json">
-      <Filter>src-tauri\capabilities</Filter>
+    <None Include="frontend\ui\preview\*.ts">
+      <Filter>frontend\ui\preview</Filter>
     </None>
-    <None Include="src-tauri\src\*.rs">
-      <Filter>src-tauri\src</Filter>
+    <None Include="frontend\ui\start\*.ts">
+      <Filter>frontend\ui\start</Filter>
     </None>
-    <None Include="src-tauri\src\commands\*.rs">
-      <Filter>src-tauri\src\commands</Filter>
+    <None Include="backend\Cargo.toml">
+      <Filter>backend</Filter>
     </None>
-    <None Include="src-tauri\src\models\*.rs">
-      <Filter>src-tauri\src\models</Filter>
+    <None Include="backend\build.rs">
+      <Filter>backend</Filter>
     </None>
-    <None Include="src-tauri\src\services\*.rs">
-      <Filter>src-tauri\src\services</Filter>
+    <None Include="backend\tauri.conf.json">
+      <Filter>backend</Filter>
+    </None>
+    <None Include="backend\rustfmt.toml">
+      <Filter>backend</Filter>
+    </None>
+    <None Include="backend\capabilities\*.json">
+      <Filter>backend\capabilities</Filter>
+    </None>
+    <None Include="backend\icons\*.svg">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\src\*.rs">
+      <Filter>backend\src</Filter>
+    </None>
+    <None Include="backend\src\commands\*.rs">
+      <Filter>backend\src\commands</Filter>
+    </None>
+    <None Include="backend\src\models\*.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\services\*.rs">
+      <Filter>backend\src\services</Filter>
     </None>
   </ItemGroup>
 </Project>
