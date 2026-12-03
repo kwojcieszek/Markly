@@ -2,148 +2,355 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="backend">
-      <UniqueIdentifier>{82BAF24D-EDBB-4992-A77D-754C0F426D87}</UniqueIdentifier>
+      <UniqueIdentifier>{98DD3FB4-FDB1-5A70-E4C3-A10CF25AAD8A}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\capabilities">
-      <UniqueIdentifier>{2A0DC098-1374-4B28-B898-B30ADE8387E4}</UniqueIdentifier>
+      <UniqueIdentifier>{F09E406B-63EB-F236-0C3C-0885ED234BC7}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\icons">
-      <UniqueIdentifier>{47F5C2A0-4498-4906-A959-B20C045BFFAF}</UniqueIdentifier>
+      <UniqueIdentifier>{5E7B4B9C-9DED-BCE9-0AE7-50F1AE9E7AC7}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src">
-      <UniqueIdentifier>{8D35E67D-ABEB-491E-9C9E-A8CEB3249FAD}</UniqueIdentifier>
+      <UniqueIdentifier>{7C38ED59-43E6-F416-5D63-AFD70681ED5C}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\commands">
-      <UniqueIdentifier>{145E9D04-0A6D-4AF1-9BAC-86CEF505E465}</UniqueIdentifier>
+      <UniqueIdentifier>{FDEFD292-AB88-6D67-6FD7-DEDD6E02B35F}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\models">
-      <UniqueIdentifier>{EB816F8E-6515-49C4-9DB1-32FFD5D0449F}</UniqueIdentifier>
+      <UniqueIdentifier>{ABCBA7B0-4193-7339-D431-E0FFA717C15E}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\services">
-      <UniqueIdentifier>{34090DF8-E0EA-4EE1-8B0A-6602A6C6B495}</UniqueIdentifier>
+      <UniqueIdentifier>{92A3DE8A-E8D3-8104-F9F2-34E84740FAB1}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend">
-      <UniqueIdentifier>{AB2FB42D-9402-4AC3-9444-DADF38DDFE6A}</UniqueIdentifier>
+      <UniqueIdentifier>{9C3BA3AC-6B04-502A-B8C3-C54CC0380DE8}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\styles">
-      <UniqueIdentifier>{BDC9CF60-CFF3-4765-8082-69E2747C65E2}</UniqueIdentifier>
+      <UniqueIdentifier>{C4C0D33E-55E0-BCD3-FC7D-7B5B9BC3628B}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts">
-      <UniqueIdentifier>{E83C2096-1F1D-4851-8CBD-5546E9022A27}</UniqueIdentifier>
+      <UniqueIdentifier>{E7C82014-922E-BB35-6B4B-798750B00E6E}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\app">
-      <UniqueIdentifier>{37D66407-777A-4C6B-B7A1-A85122C8A87D}</UniqueIdentifier>
+      <UniqueIdentifier>{060A48E7-FF8E-5895-A9CE-829E3FD774AA}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\core">
-      <UniqueIdentifier>{A37EB92D-3A3A-4DE1-A6EB-7CB7D41AAD66}</UniqueIdentifier>
+      <UniqueIdentifier>{D640B082-CF0B-8345-0C79-F377D1AA5C45}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\models">
-      <UniqueIdentifier>{063581A2-4DEB-4F6D-8CA7-CBE6BF22A4A5}</UniqueIdentifier>
+      <UniqueIdentifier>{D4DE8534-2324-592E-67E4-DB5A625145F1}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\plugins">
-      <UniqueIdentifier>{2B1D930B-0EB3-42DB-AC1B-21CD7FCECCBB}</UniqueIdentifier>
+      <UniqueIdentifier>{2C5BCBCD-8C33-1D28-9220-AC7D6B9E1A30}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\settings">
-      <UniqueIdentifier>{0E84579E-4A03-410B-B4A3-AA9C582ABE56}</UniqueIdentifier>
+      <UniqueIdentifier>{B8FFB89D-1A0F-3661-2A3F-8B8BBD611CDC}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\types">
-      <UniqueIdentifier>{1D51C121-0916-4323-A3DA-4852E22182D5}</UniqueIdentifier>
+      <UniqueIdentifier>{456A3F54-34A6-6F82-5A3A-B7537BF7F7A5}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui">
-      <UniqueIdentifier>{868D528A-A795-424A-8383-65C8019BBBE7}</UniqueIdentifier>
+      <UniqueIdentifier>{8EACE117-34A8-50E2-D5AF-3B0FCD210A9D}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\editor">
-      <UniqueIdentifier>{329D9C56-D00F-48ED-A996-43CE8D076F83}</UniqueIdentifier>
+      <UniqueIdentifier>{B6CE46EC-8333-45EA-E5F0-9E31020AE1BA}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\layout">
-      <UniqueIdentifier>{963F3170-6A5F-43BA-BDE2-44E69C9A325B}</UniqueIdentifier>
+      <UniqueIdentifier>{DD768D2D-3E61-790E-AE1E-6B1A66B72AB2}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\preview">
-      <UniqueIdentifier>{5004875A-AB7C-482C-9749-DA0E305D617C}</UniqueIdentifier>
+      <UniqueIdentifier>{6D5DBAC1-F81E-9616-DE1F-B9681D38B1F9}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\start">
-      <UniqueIdentifier>{998656AA-6190-47C0-97F4-D75C322DDD94}</UniqueIdentifier>
+      <UniqueIdentifier>{377A35F8-A337-A20A-38AA-3DFB1DFB16BB}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="package.json" />
-    <None Include="frontend\*.html">
-      <Filter>frontend</Filter>
+    <None Include="backend\build.rs">
+      <Filter>backend</Filter>
     </None>
-    <None Include="frontend\*.ts">
-      <Filter>frontend</Filter>
+    <None Include="backend\capabilities\default.json">
+      <Filter>backend\capabilities</Filter>
     </None>
-    <None Include="frontend\*.json">
-      <Filter>frontend</Filter>
-    </None>
-    <None Include="frontend\styles\*.css">
-      <Filter>frontend\styles</Filter>
-    </None>
-    <None Include="frontend\ts\*.ts">
-      <Filter>frontend\ts</Filter>
-    </None>
-    <None Include="frontend\ts\app\*.ts">
-      <Filter>frontend\ts\app</Filter>
-    </None>
-    <None Include="frontend\ts\core\*.ts">
-      <Filter>frontend\ts\core</Filter>
-    </None>
-    <None Include="frontend\ts\models\*.ts">
-      <Filter>frontend\ts\models</Filter>
-    </None>
-    <None Include="frontend\ts\plugins\*.ts">
-      <Filter>frontend\ts\plugins</Filter>
-    </None>
-    <None Include="frontend\ts\settings\*.ts">
-      <Filter>frontend\ts\settings</Filter>
-    </None>
-    <None Include="frontend\ts\types\*.ts">
-      <Filter>frontend\ts\types</Filter>
-    </None>
-    <None Include="frontend\ts\ui\*.ts">
-      <Filter>frontend\ts\ui</Filter>
-    </None>
-    <None Include="frontend\ts\ui\editor\*.ts">
-      <Filter>frontend\ts\ui\editor</Filter>
-    </None>
-    <None Include="frontend\ts\ui\layout\*.ts">
-      <Filter>frontend\ts\ui\layout</Filter>
-    </None>
-    <None Include="frontend\ts\ui\preview\*.ts">
-      <Filter>frontend\ts\ui\preview</Filter>
-    </None>
-    <None Include="frontend\ts\ui\start\*.ts">
-      <Filter>frontend\ts\ui\start</Filter>
+    <None Include="backend\Cargo.lock">
+      <Filter>backend</Filter>
     </None>
     <None Include="backend\Cargo.toml">
       <Filter>backend</Filter>
     </None>
-    <None Include="backend\build.rs">
-      <Filter>backend</Filter>
+    <None Include="backend\icons\128x128.png">
+      <Filter>backend\icons</Filter>
     </None>
-    <None Include="backend\tauri.conf.json">
-      <Filter>backend</Filter>
+    <None Include="backend\icons\128x128@2x.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\32x32.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\64x64.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\app-icon.svg">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\icon.icns">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\icon.ico">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\icon.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square107x107Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square142x142Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square150x150Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square284x284Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square30x30Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square310x310Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square44x44Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square71x71Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\Square89x89Logo.png">
+      <Filter>backend\icons</Filter>
+    </None>
+    <None Include="backend\icons\StoreLogo.png">
+      <Filter>backend\icons</Filter>
     </None>
     <None Include="backend\rustfmt.toml">
       <Filter>backend</Filter>
     </None>
-    <None Include="backend\capabilities\*.json">
-      <Filter>backend\capabilities</Filter>
-    </None>
-    <None Include="backend\icons\*.svg">
-      <Filter>backend\icons</Filter>
-    </None>
-    <None Include="backend\src\*.rs">
-      <Filter>backend\src</Filter>
-    </None>
-    <None Include="backend\src\commands\*.rs">
+    <None Include="backend\src\commands\export_commands.rs">
       <Filter>backend\src\commands</Filter>
     </None>
-    <None Include="backend\src\models\*.rs">
+    <None Include="backend\src\commands\file_commands.rs">
+      <Filter>backend\src\commands</Filter>
+    </None>
+    <None Include="backend\src\commands\library_commands.rs">
+      <Filter>backend\src\commands</Filter>
+    </None>
+    <None Include="backend\src\commands\mod.rs">
+      <Filter>backend\src\commands</Filter>
+    </None>
+    <None Include="backend\src\commands\settings_commands.rs">
+      <Filter>backend\src\commands</Filter>
+    </None>
+    <None Include="backend\src\commands\window_commands.rs">
+      <Filter>backend\src\commands</Filter>
+    </None>
+    <None Include="backend\src\main.rs">
+      <Filter>backend\src</Filter>
+    </None>
+    <None Include="backend\src\models\app_settings.rs">
       <Filter>backend\src\models</Filter>
     </None>
-    <None Include="backend\src\services\*.rs">
+    <None Include="backend\src\models\dir_entry.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\models\library.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\models\library_item.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\models\mod.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\models\theme_mode.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\models\view_mode.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\services\file_service.rs">
       <Filter>backend\src\services</Filter>
     </None>
+    <None Include="backend\src\services\library_service.rs">
+      <Filter>backend\src\services</Filter>
+    </None>
+    <None Include="backend\src\services\mod.rs">
+      <Filter>backend\src\services</Filter>
+    </None>
+    <None Include="backend\src\services\pdf_service.rs">
+      <Filter>backend\src\services</Filter>
+    </None>
+    <None Include="backend\src\services\settings_service.rs">
+      <Filter>backend\src\services</Filter>
+    </None>
+    <None Include="backend\src\services\startup_service.rs">
+      <Filter>backend\src\services</Filter>
+    </None>
+    <None Include="backend\tauri.conf.json">
+      <Filter>backend</Filter>
+    </None>
+    <None Include="frontend\index.html">
+      <Filter>frontend</Filter>
+    </None>
+    <None Include="frontend\settings.html">
+      <Filter>frontend</Filter>
+    </None>
+    <None Include="frontend\styles\app.css">
+      <Filter>frontend\styles</Filter>
+    </None>
+    <None Include="frontend\styles\base.css">
+      <Filter>frontend\styles</Filter>
+    </None>
+    <None Include="frontend\styles\markdown.css">
+      <Filter>frontend\styles</Filter>
+    </None>
+    <None Include="frontend\styles\settings.css">
+      <Filter>frontend\styles</Filter>
+    </None>
+    <None Include="frontend\ts\app\DocumentState.ts">
+      <Filter>frontend\ts\app</Filter>
+    </None>
+    <None Include="frontend\ts\app\KeyboardShortcuts.ts">
+      <Filter>frontend\ts\app</Filter>
+    </None>
+    <None Include="frontend\ts\app\MarklyApp.ts">
+      <Filter>frontend\ts\app</Filter>
+    </None>
+    <None Include="frontend\ts\core\BackendApi.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\core\FontCatalog.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\core\HtmlToMarkdown.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\core\HtmlUtils.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\core\MarkdownRenderer.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\core\PathUtils.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\core\PluginMarkup.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\core\ThemeManager.ts">
+      <Filter>frontend\ts\core</Filter>
+    </None>
+    <None Include="frontend\ts\main.ts">
+      <Filter>frontend\ts</Filter>
+    </None>
+    <None Include="frontend\ts\models\AppSettings.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\models\DirEntry.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\models\Library.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\models\LibraryItem.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\models\ResolvedTheme.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\models\ThemeMode.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\models\ViewMode.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\ChartPlugin.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\KatexPlugin.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\MarkdownPlugin.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\MermaidPlugin.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\PlantUmlPlugin.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\PluginCatalog.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\PluginRegistry.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\PluginRenderContext.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\PluginSnippet.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\plugins\ShikiPlugin.ts">
+      <Filter>frontend\ts\plugins</Filter>
+    </None>
+    <None Include="frontend\ts\settings.ts">
+      <Filter>frontend\ts</Filter>
+    </None>
+    <None Include="frontend\ts\settings\SettingsWindow.ts">
+      <Filter>frontend\ts\settings</Filter>
+    </None>
+    <None Include="frontend\ts\types\turndown-plugin-gfm.d.ts">
+      <Filter>frontend\ts\types</Filter>
+    </None>
+    <None Include="frontend\ts\ui\editor\EditorView.ts">
+      <Filter>frontend\ts\ui\editor</Filter>
+    </None>
+    <None Include="frontend\ts\ui\Icons.ts">
+      <Filter>frontend\ts\ui</Filter>
+    </None>
+    <None Include="frontend\ts\ui\layout\Sidebar.ts">
+      <Filter>frontend\ts\ui\layout</Filter>
+    </None>
+    <None Include="frontend\ts\ui\layout\StatusBar.ts">
+      <Filter>frontend\ts\ui\layout</Filter>
+    </None>
+    <None Include="frontend\ts\ui\layout\Toolbar.ts">
+      <Filter>frontend\ts\ui\layout</Filter>
+    </None>
+    <None Include="frontend\ts\ui\preview\LinkDialog.ts">
+      <Filter>frontend\ts\ui\preview</Filter>
+    </None>
+    <None Include="frontend\ts\ui\preview\PreviewFormatter.ts">
+      <Filter>frontend\ts\ui\preview</Filter>
+    </None>
+    <None Include="frontend\ts\ui\preview\PreviewView.ts">
+      <Filter>frontend\ts\ui\preview</Filter>
+    </None>
+    <None Include="frontend\ts\ui\preview\TableEditor.ts">
+      <Filter>frontend\ts\ui\preview</Filter>
+    </None>
+    <None Include="frontend\ts\ui\start\StartView.ts">
+      <Filter>frontend\ts\ui\start</Filter>
+    </None>
+    <None Include="frontend\ts\ui\start\StartViewHandler.ts">
+      <Filter>frontend\ts\ui\start</Filter>
+    </None>
+    <None Include="frontend\tsconfig.json">
+      <Filter>frontend</Filter>
+    </None>
+    <None Include="frontend\vite.config.ts">
+      <Filter>frontend</Filter>
+    </None>
+    <None Include="package.json" />
   </ItemGroup>
 </Project>

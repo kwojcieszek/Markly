@@ -10,7 +10,8 @@
     "tauri": "tauri",
     "app:dev": "tauri dev",
     "app:build": "tauri build --no-bundle",
-    "app:build:debug": "tauri build --debug --no-bundle"
+    "app:build:debug": "tauri build --debug --no-bundle",
+    "vs:project": "powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/Update-VsProject.ps1"
   },
   "dependencies": {
     "@joplin/turndown-plugin-gfm": "^1.0.71",

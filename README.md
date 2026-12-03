@@ -79,6 +79,8 @@ All TypeScript, CSS and HTML is in `src/frontend`, all Rust in `src/backend`:
 
 ```
 Markly.slnx                    Visual Studio 2026 solution
+tools/
+  Update-VsProject.ps1         Refreshes the file list of the Visual Studio project
 src/
   Markly.vcxproj               Visual Studio project (Makefile project running the Tauri build)
   package.json                 npm dependencies and scripts
@@ -109,6 +111,15 @@ src/
       commands/                Tauri commands (files, settings, library, windows, PDF export)
       models/                  Settings, library and directory entry models
       services/                File, settings, library, PDF and startup services
+```
+
+## Visual Studio project
+
+`src/Markly.vcxproj` lists every file explicitly, so Solution Explorer shows the same folders as the disk
+(`frontend`, `frontend\ts\...`, `backend\src\...`). After adding, moving or deleting files run in `src`:
+
+```
+npm run vs:project
 ```
 
 ## Adding a plugin

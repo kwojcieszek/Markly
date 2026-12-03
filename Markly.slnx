@@ -9,5 +9,8 @@
     <File Path="Projekt.md" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/tools/">
+    <File Path="tools/Update-VsProject.ps1" />
+  </Folder>
   <Project Path="src/Markly.vcxproj" Id="15c09d8f-ec07-4d56-8184-e951034caca7" />
 </Solution>
