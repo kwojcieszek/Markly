@@ -1,0 +1,157 @@
+body
+{
+  background: var(--bg-soft);
+  user-select: none;
+}
+
+.settings
+{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100vh;
+  padding: 18px 20px 0;
+}
+
+.settings section
+{
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.settings h2
+{
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.row
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+
+.row .select
+{
+  width: 220px;
+}
+
+.row .input
+{
+  width: 80px;
+}
+
+.radio-group
+{
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--bg-hover);
+}
+
+.radio-group input
+{
+  display: none;
+}
+
+.radio-group span
+{
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.radio-group input:checked + span
+{
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--accent);
+}
+
+.check,
+.plugin
+{
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.check input,
+.plugin input
+{
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.plugin-name
+{
+  display: block;
+  font-weight: 600;
+}
+
+.plugin-description
+{
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.actions
+{
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px 0 18px;
+  background: var(--bg-soft);
+}
+
+.version
+{
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.button
+{
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.button:hover
+{
+  background: var(--bg-hover);
+}
+
+.button.primary
+{
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.button.primary:hover
+{
+  filter: brightness(1.08);
+}

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{15C09D8F-EC07-4D56-8184-E951034CACA7}</ProjectGuid>
+    <Keyword>MakeFileProj</Keyword>
+    <RootNamespace>Markly</RootNamespace>
+    <ProjectName>Markly</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)build\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\$(Configuration)\</IntDir>
+    <NMakeBuildCommandLine>cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if not exist node_modules call npm install --no-audit --no-fund
+call npm run app:build:debug</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if exist dist rmdir /s /q dist
+cd src-tauri
+cargo clean
+cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if not exist node_modules call npm install --no-audit --no-fund
+call npm run app:build:debug</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if exist dist rmdir /s /q dist
+cd src-tauri
+cargo clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(ProjectDir)src-tauri\target\debug\markly.exe</NMakeOutput>
+    <LocalDebuggerCommand>$(NMakeOutput)</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)build\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\$(Configuration)\</IntDir>
+    <NMakeBuildCommandLine>cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if not exist node_modules call npm install --no-audit --no-fund
+call npm run app:build</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if exist dist rmdir /s /q dist
+cd src-tauri
+cargo clean
+cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if not exist node_modules call npm install --no-audit --no-fund
+call npm run app:build</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>cd /d &quot;$(ProjectDir)&quot;
+set &quot;PATH=%USERPROFILE%\.cargo\bin;%PATH%&quot;
+if exist dist rmdir /s /q dist
+cd src-tauri
+cargo clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(ProjectDir)src-tauri\target\release\markly.exe</NMakeOutput>
+    <LocalDebuggerCommand>$(NMakeOutput)</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="index.html" />
+    <None Include="settings.html" />
+    <None Include="package.json" />
+    <None Include="tsconfig.json" />
+    <None Include="vite.config.ts" />
+    <None Include="frontend\*.ts" />
+    <None Include="frontend\app\*.ts" />
+    <None Include="frontend\core\*.ts" />
+    <None Include="frontend\models\*.ts" />
+    <None Include="frontend\plugins\*.ts" />
+    <None Include="frontend\settings\*.ts" />
+    <None Include="frontend\styles\*.css" />
+    <None Include="frontend\ui\*.ts" />
+    <None Include="src-tauri\Cargo.toml" />
+    <None Include="src-tauri\build.rs" />
+    <None Include="src-tauri\tauri.conf.json" />
+    <None Include="src-tauri\capabilities\*.json" />
+    <None Include="src-tauri\src\*.rs" />
+    <None Include="src-tauri\src\commands\*.rs" />
+    <None Include="src-tauri\src\models\*.rs" />
+    <None Include="src-tauri\src\services\*.rs" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

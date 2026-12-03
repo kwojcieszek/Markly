@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markly - Settings</title>
+</head>
+<body>
+  <form class="settings" id="settings-form" autocomplete="off">
+    <section>
+      <h2>Appearance</h2>
+      <div class="row">
+        <span class="label">Theme</span>
+        <span class="radio-group">
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+          <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+        </span>
+      </div>
+      <div class="row">
+        <label class="label" for="fontFamily">Preview font</label>
+        <select class="select" id="fontFamily" name="fontFamily"></select>
+      </div>
+      <div class="row">
+        <label class="label" for="editorFontFamily">Editor font</label>
+        <select class="select" id="editorFontFamily" name="editorFontFamily"></select>
+      </div>
+      <div class="row">
+        <label class="label" for="fontSize">Font size</label>
+        <input class="input" id="fontSize" name="fontSize" type="number" min="8" max="48" step="1">
+      </div>
+    </section>
+
+    <section>
+      <h2>Editor</h2>
+      <div class="row">
+        <label class="label" for="viewMode">View mode</label>
+        <select class="select" id="viewMode" name="viewMode">
+          <option value="edit">Editor</option>
+          <option value="split">Editor and preview</option>
+          <option value="preview">Preview</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" name="wordWrap"><span>Wrap long lines</span></label>
+      <label class="check"><input type="checkbox" name="syncScroll"><span>Synchronize preview scrolling</span></label>
+    </section>
+
+    <section>
+      <h2>Files</h2>
+      <label class="check"><input type="checkbox" name="showAllFiles"><span>Show all files in the sidebar (not only Markdown)</span></label>
+    </section>
+
+    <section>
+      <h2>Plugins</h2>
+      <div id="plugin-list"></div>
+    </section>
+
+    <footer class="actions">
+      <span class="version" id="version"></span>
+      <button type="button" class="button" id="reset">Reset to defaults</button>
+      <button type="button" class="button primary" id="close">Close</button>
+    </footer>
+  </form>
+  <script type="module" src="/frontend/settings.ts"></script>
+</body>
+</html>

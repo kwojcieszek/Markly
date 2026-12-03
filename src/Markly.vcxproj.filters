@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="frontend">
+      <UniqueIdentifier>{89AFF3D3-4926-43B1-8856-FD701B4BF7B4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\app">
+      <UniqueIdentifier>{52C71048-8E93-47C0-BAC7-A3BD821AA549}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\core">
+      <UniqueIdentifier>{705D0852-F3C3-4C89-A0EC-5645761084B3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\models">
+      <UniqueIdentifier>{85CADB3F-7387-4A79-B02F-C1102F06C73D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\plugins">
+      <UniqueIdentifier>{305939FA-6378-47A6-82A6-8CDE323D2966}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\settings">
+      <UniqueIdentifier>{6C672F7E-7C87-46FE-AFD2-F62FB6FD5890}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\styles">
+      <UniqueIdentifier>{AD7CE35A-53AB-43C4-9C6A-0E383ED42DBC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ui">
+      <UniqueIdentifier>{D3A246EF-A26B-4711-ADF4-75573746C185}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src-tauri">
+      <UniqueIdentifier>{E40DF56D-DA16-49C0-875D-585B082396D6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src-tauri\capabilities">
+      <UniqueIdentifier>{3828408E-EA7F-4B2F-BF01-920A1EE7FE9E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src-tauri\src">
+      <UniqueIdentifier>{2CC6E90A-39C7-4095-AC47-A7376712B9D8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src-tauri\src\commands">
+      <UniqueIdentifier>{9BBF3C39-C10D-4806-982F-D0FC5C26B683}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src-tauri\src\models">
+      <UniqueIdentifier>{9EC843AE-BA80-4721-AF66-2EB6CB53A558}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src-tauri\src\services">
+      <UniqueIdentifier>{BE92B529-1804-473D-813E-CED488017402}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="index.html" />
+    <None Include="settings.html" />
+    <None Include="package.json" />
+    <None Include="tsconfig.json" />
+    <None Include="vite.config.ts" />
+    <None Include="frontend\*.ts">
+      <Filter>frontend</Filter>
+    </None>
+    <None Include="frontend\app\*.ts">
+      <Filter>frontend\app</Filter>
+    </None>
+    <None Include="frontend\core\*.ts">
+      <Filter>frontend\core</Filter>
+    </None>
+    <None Include="frontend\models\*.ts">
+      <Filter>frontend\models</Filter>
+    </None>
+    <None Include="frontend\plugins\*.ts">
+      <Filter>frontend\plugins</Filter>
+    </None>
+    <None Include="frontend\settings\*.ts">
+      <Filter>frontend\settings</Filter>
+    </None>
+    <None Include="frontend\styles\*.css">
+      <Filter>frontend\styles</Filter>
+    </None>
+    <None Include="frontend\ui\*.ts">
+      <Filter>frontend\ui</Filter>
+    </None>
+    <None Include="src-tauri\Cargo.toml">
+      <Filter>src-tauri</Filter>
+    </None>
+    <None Include="src-tauri\build.rs">
+      <Filter>src-tauri</Filter>
+    </None>
+    <None Include="src-tauri\tauri.conf.json">
+      <Filter>src-tauri</Filter>
+    </None>
+    <None Include="src-tauri\capabilities\*.json">
+      <Filter>src-tauri\capabilities</Filter>
+    </None>
+    <None Include="src-tauri\src\*.rs">
+      <Filter>src-tauri\src</Filter>
+    </None>
+    <None Include="src-tauri\src\commands\*.rs">
+      <Filter>src-tauri\src\commands</Filter>
+    </None>
+    <None Include="src-tauri\src\models\*.rs">
+      <Filter>src-tauri\src\models</Filter>
+    </None>
+    <None Include="src-tauri\src\services\*.rs">
+      <Filter>src-tauri\src\services</Filter>
+    </None>
+  </ItemGroup>
+</Project>
