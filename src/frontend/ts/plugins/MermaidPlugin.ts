@@ -1,6 +1,7 @@
 import type { Mermaid } from "mermaid";
 
 import { HtmlUtils } from "../core/HtmlUtils";
+import { I18n } from "../i18n/I18n";
 import type { ResolvedTheme } from "../models/ResolvedTheme";
 import type { MarkdownPlugin } from "./MarkdownPlugin";
 import type { PluginRenderContext } from "./PluginRenderContext";
@@ -154,6 +155,6 @@ export class MermaidPlugin implements MarkdownPlugin
         const message = error instanceof Error ? error.message : String(error);
 
         block.classList.add("error");
-        block.innerHTML = `<div class="mermaid-error"><strong>Mermaid error</strong><pre>${HtmlUtils.escape(message)}</pre></div>`;
+        block.innerHTML = `<div class="mermaid-error"><strong>${HtmlUtils.escape(I18n.t("plugin.mermaidError"))}</strong><pre>${HtmlUtils.escape(message)}</pre></div>`;
     }
 }

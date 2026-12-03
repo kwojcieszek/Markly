@@ -1,3 +1,5 @@
+import { I18n } from "../../i18n/I18n";
+import type { TranslationKey } from "../../i18n/TranslationKey";
 import { Icons } from "../Icons";
 
 type ColumnAlignment = "left" | "center" | "right";
@@ -12,21 +14,21 @@ type ColumnAlignment = "left" | "center" | "right";
  */
 export class TableEditor
 {
-    private static readonly buttons: ReadonlyArray<[string, string, string]> =
+    private static readonly buttons: ReadonlyArray<[string, string, TranslationKey | null]> =
     [
-        ["rowAbove", "tableRowAbove", "Insert row above"],
-        ["rowBelow", "tableRowBelow", "Insert row below"],
-        ["rowDelete", "tableRowDelete", "Delete row"],
-        ["|", "", ""],
-        ["columnLeft", "tableColumnLeft", "Insert column left"],
-        ["columnRight", "tableColumnRight", "Insert column right"],
-        ["columnDelete", "tableColumnDelete", "Delete column"],
-        ["|", "", ""],
-        ["alignLeft", "alignLeft", "Align column left"],
-        ["alignCenter", "alignCenter", "Align column center"],
-        ["alignRight", "alignRight", "Align column right"],
-        ["|", "", ""],
-        ["tableDelete", "trash", "Delete table"]
+        ["rowAbove", "tableRowAbove", "table.rowAbove"],
+        ["rowBelow", "tableRowBelow", "table.rowBelow"],
+        ["rowDelete", "tableRowDelete", "table.rowDelete"],
+        ["|", "", null],
+        ["columnLeft", "tableColumnLeft", "table.columnLeft"],
+        ["columnRight", "tableColumnRight", "table.columnRight"],
+        ["columnDelete", "tableColumnDelete", "table.columnDelete"],
+        ["|", "", null],
+        ["alignLeft", "alignLeft", "table.alignLeft"],
+        ["alignCenter", "alignCenter", "table.alignCenter"],
+        ["alignRight", "alignRight", "table.alignRight"],
+        ["|", "", null],
+        ["tableDelete", "trash", "table.delete"]
     ];
 
     private readonly pane: HTMLElement;
@@ -105,7 +107,7 @@ export class TableEditor
 
         for (const [action, icon, title] of TableEditor.buttons)
         {
-            if (action === "|")
+            if (action === "|" || title === null)
             {
                 const separator = document.createElement("span");
 
@@ -119,7 +121,8 @@ export class TableEditor
 
             button.className = "tb";
             button.dataset.tableAction = action;
-            button.title = title;
+            button.dataset.i18nTitle = title;
+            button.title = I18n.t(title);
             button.innerHTML = Icons.svg(icon);
             toolbar.append(button);
         }

@@ -9,70 +9,70 @@
   <div class="app">
     <header class="toolbar" id="toolbar">
       <div class="toolbar-tools" id="toolbar-tools">
-        <button class="tb" data-action="toggleSidebar" data-icon="sidebar" title="Toggle sidebar (Ctrl+\)"></button>
-        <button class="tb" data-action="home" data-icon="home" title="Start page: favorites and recent files"></button>
+        <button class="tb" data-action="toggleSidebar" data-icon="sidebar" data-i18n-title="toolbar.toggleSidebar" title="Toggle sidebar (Ctrl+\)"></button>
+        <button class="tb" data-action="home" data-icon="home" data-i18n-title="toolbar.home" title="Start page: favorites and recent files"></button>
         <span class="separator"></span>
-        <button class="tb" data-action="new" data-icon="newFile" title="New (Ctrl+N)"></button>
-        <button class="tb" data-action="open" data-icon="file" title="Open file (Ctrl+O)"></button>
-        <button class="tb" data-action="openFolder" data-icon="folder" title="Open folder (Ctrl+Shift+O)"></button>
-        <button class="tb" data-action="save" data-icon="save" title="Save (Ctrl+S)"></button>
-        <button class="tb" data-action="exportPdf" data-icon="pdf" title="Export to PDF (Ctrl+P)"></button>
-        <button class="tb star" data-action="toggleFavorite" data-icon="star" title="Add to favorites"></button>
+        <button class="tb" data-action="new" data-icon="newFile" data-i18n-title="toolbar.new" title="New (Ctrl+N)"></button>
+        <button class="tb" data-action="open" data-icon="file" data-i18n-title="toolbar.open" title="Open file (Ctrl+O)"></button>
+        <button class="tb" data-action="openFolder" data-icon="folder" data-i18n-title="toolbar.openFolder" title="Open folder (Ctrl+Shift+O)"></button>
+        <button class="tb" data-action="save" data-icon="save" data-i18n-title="toolbar.save" title="Save (Ctrl+S)"></button>
+        <button class="tb" data-action="exportPdf" data-icon="pdf" data-i18n-title="toolbar.exportPdf" title="Export to PDF (Ctrl+P)"></button>
+        <button class="tb star" data-action="toggleFavorite" data-icon="star" data-i18n-title="toolbar.addFavorite" title="Add to favorites"></button>
         <span class="separator"></span>
-        <select class="select" id="font-family" title="Preview font"></select>
-        <button class="tb text" data-action="fontDecrease" title="Smaller text (Ctrl+-)">A&minus;</button>
-        <span class="font-size" id="font-size" title="Font size">15</span>
-        <button class="tb text" data-action="fontIncrease" title="Larger text (Ctrl+=)">A+</button>
+        <select class="select" id="font-family" data-i18n-title="toolbar.previewFont" title="Preview font"></select>
+        <button class="tb text" data-action="fontDecrease" data-i18n-title="toolbar.fontDecrease" title="Smaller text (Ctrl+-)">A&minus;</button>
+        <span class="font-size" id="font-size" data-i18n-title="toolbar.fontSize" title="Font size">15</span>
+        <button class="tb text" data-action="fontIncrease" data-i18n-title="toolbar.fontIncrease" title="Larger text (Ctrl+=)">A+</button>
         <span class="separator"></span>
-        <button class="tb" data-action="undo" data-icon="undo" title="Undo (Ctrl+Z)" disabled></button>
-        <button class="tb" data-action="redo" data-icon="redo" title="Redo (Ctrl+Y)" disabled></button>
+        <button class="tb" data-action="undo" data-icon="undo" data-i18n-title="toolbar.undo" title="Undo (Ctrl+Z)" disabled></button>
+        <button class="tb" data-action="redo" data-icon="redo" data-i18n-title="toolbar.redo" title="Redo (Ctrl+Y)" disabled></button>
         <span class="separator"></span>
-        <button class="tb" data-action="bold" data-icon="bold" title="Bold (Ctrl+B)"></button>
-        <button class="tb" data-action="italic" data-icon="italic" title="Italic (Ctrl+I)"></button>
-        <button class="tb" data-action="strike" data-icon="strike" title="Strikethrough"></button>
-        <button class="tb text" data-action="h1" title="Heading 1">H1</button>
-        <button class="tb text" data-action="h2" title="Heading 2">H2</button>
-        <button class="tb text" data-action="h3" title="Heading 3">H3</button>
+        <button class="tb" data-action="bold" data-icon="bold" data-i18n-title="toolbar.bold" title="Bold (Ctrl+B)"></button>
+        <button class="tb" data-action="italic" data-icon="italic" data-i18n-title="toolbar.italic" title="Italic (Ctrl+I)"></button>
+        <button class="tb" data-action="strike" data-icon="strike" data-i18n-title="toolbar.strike" title="Strikethrough"></button>
+        <button class="tb text" data-action="h1" data-i18n-title="toolbar.h1" title="Heading 1">H1</button>
+        <button class="tb text" data-action="h2" data-i18n-title="toolbar.h2" title="Heading 2">H2</button>
+        <button class="tb text" data-action="h3" data-i18n-title="toolbar.h3" title="Heading 3">H3</button>
         <span class="separator"></span>
-        <button class="tb" data-action="list" data-icon="list" title="Bulleted list"></button>
-        <button class="tb" data-action="orderedList" data-icon="orderedList" title="Numbered list"></button>
-        <button class="tb" data-action="task" data-icon="task" title="Task list"></button>
-        <button class="tb" data-action="quote" data-icon="quote" title="Quote"></button>
+        <button class="tb" data-action="list" data-icon="list" data-i18n-title="toolbar.list" title="Bulleted list"></button>
+        <button class="tb" data-action="orderedList" data-icon="orderedList" data-i18n-title="toolbar.orderedList" title="Numbered list"></button>
+        <button class="tb" data-action="task" data-icon="task" data-i18n-title="toolbar.task" title="Task list"></button>
+        <button class="tb" data-action="quote" data-icon="quote" data-i18n-title="toolbar.quote" title="Quote"></button>
         <span class="separator"></span>
-        <button class="tb" data-action="code" data-icon="code" title="Inline code"></button>
-        <button class="tb" data-action="codeBlock" data-icon="codeBlock" title="Code block"></button>
-        <button class="tb" data-action="link" data-icon="link" title="Link (Ctrl+K)"></button>
-        <button class="tb" data-action="image" data-icon="image" title="Image"></button>
-        <button class="tb" data-action="table" data-icon="table" title="Table"></button>
-        <button class="tb" data-action="rule" data-icon="rule" title="Horizontal rule"></button>
+        <button class="tb" data-action="code" data-icon="code" data-i18n-title="toolbar.code" title="Inline code"></button>
+        <button class="tb" data-action="codeBlock" data-icon="codeBlock" data-i18n-title="toolbar.codeBlock" title="Code block"></button>
+        <button class="tb" data-action="link" data-icon="link" data-i18n-title="toolbar.link" title="Link (Ctrl+K)"></button>
+        <button class="tb" data-action="image" data-icon="image" data-i18n-title="toolbar.image" title="Image"></button>
+        <button class="tb" data-action="table" data-icon="table" data-i18n-title="toolbar.table" title="Table"></button>
+        <button class="tb" data-action="rule" data-icon="rule" data-i18n-title="toolbar.rule" title="Horizontal rule"></button>
         <span class="toolbar-group" id="plugin-snippets"></span>
       </div>
       <div class="toolbar-more" id="toolbar-more" hidden>
-        <button class="tb" id="toolbar-more-button" data-icon="more" title="More tools" aria-haspopup="true" aria-expanded="false"></button>
+        <button class="tb" id="toolbar-more-button" data-icon="more" data-i18n-title="toolbar.more" title="More tools" aria-haspopup="true" aria-expanded="false"></button>
         <div class="toolbar-overflow" id="toolbar-overflow" hidden></div>
       </div>
       <span class="spacer"></span>
       <div class="toolbar-fixed">
-        <span class="segmented" title="View mode (Ctrl+E)">
-          <button class="tb" data-action="mode-edit" data-mode="edit" data-icon="edit" title="Markdown source"></button>
-          <button class="tb" data-action="mode-split" data-mode="split" data-icon="split" title="Source and preview"></button>
-          <button class="tb" data-action="mode-preview" data-mode="preview" data-icon="preview" title="Preview"></button>
+        <span class="segmented" data-i18n-title="toolbar.viewMode" title="View mode (Ctrl+E)">
+          <button class="tb" data-action="mode-edit" data-mode="edit" data-icon="edit" data-i18n-title="toolbar.modeEdit" title="Markdown source"></button>
+          <button class="tb" data-action="mode-split" data-mode="split" data-icon="split" data-i18n-title="toolbar.modeSplit" title="Source and preview"></button>
+          <button class="tb" data-action="mode-preview" data-mode="preview" data-icon="preview" data-i18n-title="toolbar.modePreview" title="Preview"></button>
         </span>
-        <button class="tb" data-action="togglePreviewEditing" data-icon="pencil" title="Edit directly in the preview"></button>
+        <button class="tb" data-action="togglePreviewEditing" data-icon="pencil" data-i18n-title="toolbar.previewEditing" title="Edit directly in the preview"></button>
         <button class="tb" data-action="cycleTheme" data-icon="auto" title="Theme"></button>
-        <button class="tb" data-action="openSettings" data-icon="settings" title="Settings (Ctrl+,)"></button>
+        <button class="tb" data-action="openSettings" data-icon="settings" data-i18n-title="toolbar.settings" title="Settings (Ctrl+,)"></button>
       </div>
     </header>
 
     <div class="workspace">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-          <span class="sidebar-title" id="sidebar-title">Files</span>
-          <button class="tb star" data-sidebar="favoriteFolder" data-icon="star" title="Add this folder to favorites"></button>
-          <button class="tb" data-sidebar="up" data-icon="up" title="Parent folder"></button>
-          <button class="tb" data-sidebar="newFile" data-icon="newFile" title="New file in this folder"></button>
-          <button class="tb" data-sidebar="openFolder" data-icon="folder" title="Open folder"></button>
-          <button class="tb" data-sidebar="refresh" data-icon="refresh" title="Refresh"></button>
+          <span class="sidebar-title" id="sidebar-title" data-i18n="sidebar.title">Files</span>
+          <button class="tb star" data-sidebar="favoriteFolder" data-icon="star" data-i18n-title="sidebar.favoriteFolder" title="Add this folder to favorites"></button>
+          <button class="tb" data-sidebar="up" data-icon="up" data-i18n-title="sidebar.up" title="Parent folder"></button>
+          <button class="tb" data-sidebar="newFile" data-icon="newFile" data-i18n-title="sidebar.newFile" title="New file in this folder"></button>
+          <button class="tb" data-sidebar="openFolder" data-icon="folder" data-i18n-title="sidebar.openFolder" title="Open folder"></button>
+          <button class="tb" data-sidebar="refresh" data-icon="refresh" data-i18n-title="sidebar.refresh" title="Refresh"></button>
         </div>
         <div class="sidebar-tree" id="sidebar-tree"></div>
       </aside>
@@ -80,7 +80,7 @@
       <main class="content" id="content" data-mode="preview">
         <div class="start-view" id="start-view" hidden></div>
         <div class="editor-pane">
-          <textarea class="editor" id="editor" spellcheck="false" placeholder="Start writing Markdown..."></textarea>
+          <textarea class="editor" id="editor" spellcheck="false" data-i18n-placeholder="editor.placeholder" placeholder="Start writing Markdown..."></textarea>
         </div>
         <div class="preview-pane" id="preview-pane">
           <article class="markdown-body" id="preview"></article>
@@ -96,11 +96,11 @@
 
   <dialog class="dialog" id="link-dialog">
     <form method="dialog">
-      <label class="dialog-label" for="link-url">Link address</label>
+      <label class="dialog-label" for="link-url" data-i18n="dialog.linkAddress">Link address</label>
       <input class="input" id="link-url" type="text" spellcheck="false">
       <div class="dialog-actions">
-        <button type="button" class="button" data-dialog="cancel">Cancel</button>
-        <button type="submit" class="button primary" value="ok">Insert</button>
+        <button type="button" class="button" data-dialog="cancel" data-i18n="dialog.cancel">Cancel</button>
+        <button type="submit" class="button primary" value="ok" data-i18n="dialog.insert">Insert</button>
       </div>
     </form>
   </dialog>

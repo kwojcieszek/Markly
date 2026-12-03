@@ -1,3 +1,5 @@
+import { I18n } from "../../i18n/I18n";
+import type { TranslationKey } from "../../i18n/TranslationKey";
 import { BackendApi } from "../../core/BackendApi";
 import { PathUtils } from "../../core/PathUtils";
 import type { DirEntry } from "../../models/DirEntry";
@@ -48,7 +50,7 @@ export class Sidebar
             }
         });
 
-        this.renderEmpty("Open a file or folder to browse.");
+        this.renderEmpty("sidebar.nothingOpen");
     }
 
     public setVisible(visible: boolean): void
@@ -125,7 +127,7 @@ export class Sidebar
 
         if (this.treeElement.childElementCount === 0)
         {
-            this.renderEmpty("No Markdown files here.");
+            this.renderEmpty("sidebar.noMarkdown");
         }
 
         this.highlightActive();
@@ -177,7 +179,7 @@ export class Sidebar
         }
         catch (error)
         {
-            container.append(this.createMessage(String(error), depth));
+            container.append(this.createTextMessage(String(error), depth));
 
             return;
         }
@@ -208,7 +210,7 @@ export class Sidebar
         row.dataset.path = entry.path;
         row.title = entry.path;
         row.style.paddingLeft = `${8 + depth * 14}px`;
-        row.innerHTML = `<span class="chevron">${chevron}</span><span class="icon">${Icons.svg(entry.isDirectory ? "folder" : "file")}</span><span class="tree-name"></span><button class="tb star" title="Add to / remove from favorites">${Icons.svg("star")}</button>`;
+        row.innerHTML = `<span class="chevron">${chevron}</span><span class="icon">${Icons.svg(entry.isDirectory ? "folder" : "file")}</span><span class="tree-name"></span><button class="tb star" data-i18n-title="sidebar.toggleFavorite" title="${I18n.t("sidebar.toggleFavorite")}">${Icons.svg("star")}</button>`;
         row.querySelector(".tree-name")!.textContent = entry.name;
 
         if (entry.isDirectory && this.expanded.has(entry.path))
@@ -268,7 +270,7 @@ export class Sidebar
 
         if (children.childElementCount === 0)
         {
-            children.append(this.createMessage("Empty", depth + 1));
+            children.append(this.createMessage("sidebar.empty", depth + 1));
         }
 
         this.highlightActive();
@@ -283,7 +285,16 @@ export class Sidebar
         return children;
     }
 
-    private createMessage(text: string, depth: number): HTMLElement
+    private createMessage(key: TranslationKey, depth: number): HTMLElement
+    {
+        const message = this.createTextMessage(I18n.t(key), depth);
+
+        message.dataset.i18n = key;
+
+        return message;
+    }
+
+    private createTextMessage(text: string, depth: number): HTMLElement
     {
         const message = document.createElement("div");
 
@@ -294,12 +305,13 @@ export class Sidebar
         return message;
     }
 
-    private renderEmpty(text: string): void
+    private renderEmpty(key: TranslationKey): void
     {
         const message = document.createElement("div");
 
         message.className = "tree-empty";
-        message.textContent = text;
+        message.dataset.i18n = key;
+        message.textContent = I18n.t(key);
         this.treeElement.replaceChildren(message);
     }
 

@@ -37,6 +37,12 @@
     <Filter Include="frontend\ts\core">
       <UniqueIdentifier>{D640B082-CF0B-8345-0C79-F377D1AA5C45}</UniqueIdentifier>
     </Filter>
+    <Filter Include="frontend\ts\i18n">
+      <UniqueIdentifier>{B838D533-E1DF-0F67-0DBD-5D93ED8FBE60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="frontend\ts\i18n\locales">
+      <UniqueIdentifier>{93F4B554-0A48-A14C-00F5-DF8D10F0871D}</UniqueIdentifier>
+    </Filter>
     <Filter Include="frontend\ts\models">
       <UniqueIdentifier>{D4DE8534-2324-592E-67E4-DB5A625145F1}</UniqueIdentifier>
     </Filter>
@@ -177,6 +183,12 @@
     <None Include="backend\src\models\view_mode.rs">
       <Filter>backend\src\models</Filter>
     </None>
+    <None Include="backend\src\models\window_startup_mode.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
+    <None Include="backend\src\models\window_state.rs">
+      <Filter>backend\src\models</Filter>
+    </None>
     <None Include="backend\src\services\file_service.rs">
       <Filter>backend\src\services</Filter>
     </None>
@@ -193,6 +205,9 @@
       <Filter>backend\src\services</Filter>
     </None>
     <None Include="backend\src\services\startup_service.rs">
+      <Filter>backend\src\services</Filter>
+    </None>
+    <None Include="backend\src\services\window_state_service.rs">
       <Filter>backend\src\services</Filter>
     </None>
     <None Include="backend\tauri.conf.json">
@@ -255,6 +270,39 @@
     <None Include="frontend\ts\core\ThemeManager.ts">
       <Filter>frontend\ts\core</Filter>
     </None>
+    <None Include="frontend\ts\i18n\I18n.ts">
+      <Filter>frontend\ts\i18n</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\LanguageSetting.ts">
+      <Filter>frontend\ts\i18n</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\Locale.ts">
+      <Filter>frontend\ts\i18n</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\locales\de.ts">
+      <Filter>frontend\ts\i18n\locales</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\locales\en.ts">
+      <Filter>frontend\ts\i18n\locales</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\locales\es.ts">
+      <Filter>frontend\ts\i18n\locales</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\locales\fr.ts">
+      <Filter>frontend\ts\i18n\locales</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\locales\it.ts">
+      <Filter>frontend\ts\i18n\locales</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\locales\pl.ts">
+      <Filter>frontend\ts\i18n\locales</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\TranslationKey.ts">
+      <Filter>frontend\ts\i18n</Filter>
+    </None>
+    <None Include="frontend\ts\i18n\Translations.ts">
+      <Filter>frontend\ts\i18n</Filter>
+    </None>
     <None Include="frontend\ts\main.ts">
       <Filter>frontend\ts</Filter>
     </None>
@@ -277,6 +325,9 @@
       <Filter>frontend\ts\models</Filter>
     </None>
     <None Include="frontend\ts\models\ViewMode.ts">
+      <Filter>frontend\ts\models</Filter>
+    </None>
+    <None Include="frontend\ts\models\WindowStartupMode.ts">
       <Filter>frontend\ts\models</Filter>
     </None>
     <None Include="frontend\ts\plugins\ChartPlugin.ts">

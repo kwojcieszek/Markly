@@ -1,4 +1,6 @@
 import { FontCatalog } from "../../core/FontCatalog";
+import { I18n } from "../../i18n/I18n";
+import type { TranslationKey } from "../../i18n/TranslationKey";
 import type { AppSettings } from "../../models/AppSettings";
 import type { ThemeMode } from "../../models/ThemeMode";
 import type { PluginSnippet } from "../../plugins/PluginSnippet";
@@ -13,11 +15,11 @@ import { Icons } from "../Icons";
  */
 export class Toolbar
 {
-    private static readonly themeTitles: Record<ThemeMode, string> =
+    private static readonly themeTitles: Record<ThemeMode, TranslationKey> =
     {
-        auto: "Theme: auto (follows system)",
-        light: "Theme: light",
-        dark: "Theme: dark"
+        auto: "toolbar.themeAuto",
+        light: "toolbar.themeLight",
+        dark: "toolbar.themeDark"
     };
 
     private readonly element: HTMLElement;
@@ -111,7 +113,7 @@ export class Toolbar
 
         this.fontSizeLabel.textContent = String(settings.fontSize);
         this.themeButton.innerHTML = Icons.svg(settings.theme);
-        this.themeButton.title = Toolbar.themeTitles[settings.theme];
+        this.themeButton.title = I18n.t(Toolbar.themeTitles[settings.theme]);
 
         for (const button of Array.from(this.element.querySelectorAll<HTMLElement>("[data-mode]")))
         {
@@ -150,7 +152,7 @@ export class Toolbar
 
         button.disabled = !enabled;
         button.classList.toggle("favorite", favorite);
-        button.title = favorite ? "Remove from favorites" : "Add to favorites";
+        button.title = I18n.t(favorite ? "toolbar.removeFavorite" : "toolbar.addFavorite");
     }
 
     public renderSnippets(snippets: readonly PluginSnippet[]): void
@@ -162,7 +164,7 @@ export class Toolbar
             const button = document.createElement("button");
 
             button.className = "tb";
-            button.title = snippet.title;
+            button.title = I18n.tryT(`snippet.${snippet.id}`, snippet.title);
             button.dataset.action = `snippet:${snippet.id}`;
             button.innerHTML = Icons.svg(snippet.icon);
             this.snippetGroup.append(button);

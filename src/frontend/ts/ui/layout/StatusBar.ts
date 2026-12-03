@@ -1,3 +1,5 @@
+import { I18n } from "../../i18n/I18n";
+
 export class StatusBar
 {
     private readonly pathElement: HTMLElement;
@@ -15,11 +17,11 @@ export class StatusBar
     {
         const words = content.trim() === "" ? 0 : content.trim().split(/\s+/).length;
         const lines = content === "" ? 1 : content.split("\n").length;
-        const state = dirty ? "Modified" : "Saved";
+        const state = I18n.t(dirty ? "status.modified" : "status.saved");
 
-        this.pathElement.textContent = path ?? "Untitled";
+        this.pathElement.textContent = path ?? I18n.t("status.untitled");
         this.pathElement.title = path ?? "";
-        this.lastInfo = `${words} words · ${lines} lines · ${state}`;
+        this.lastInfo = I18n.t("status.info", { words, lines, state });
 
         if (this.messageTimer === undefined)
         {

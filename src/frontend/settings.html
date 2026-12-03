@@ -8,79 +8,83 @@
 <body>
   <form class="settings" id="settings-form" autocomplete="off">
     <section>
-      <h2>Appearance</h2>
+      <h2 data-i18n="settings.appearance">Appearance</h2>
       <div class="row">
-        <span class="label">Theme</span>
+        <label class="label" for="language" data-i18n="settings.language">Language</label>
+        <select class="select" id="language" name="language"></select>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="settings.theme">Theme</span>
         <span class="radio-group">
-          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
-          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
-          <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span data-i18n="settings.themeLight">Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span data-i18n="settings.themeDark">Dark</span></label>
+          <label><input type="radio" name="theme" value="auto"><span data-i18n="settings.themeAuto">Auto</span></label>
         </span>
       </div>
       <div class="row">
-        <label class="label" for="fontFamily">Preview font</label>
+        <label class="label" for="fontFamily" data-i18n="settings.previewFont">Preview font</label>
         <select class="select" id="fontFamily" name="fontFamily"></select>
       </div>
       <div class="row">
-        <label class="label" for="editorFontFamily">Editor font</label>
+        <label class="label" for="editorFontFamily" data-i18n="settings.editorFont">Editor font</label>
         <select class="select" id="editorFontFamily" name="editorFontFamily"></select>
       </div>
       <div class="row">
-        <label class="label" for="fontSize">Font size</label>
+        <label class="label" for="fontSize" data-i18n="settings.fontSize">Font size</label>
         <input class="input" id="fontSize" name="fontSize" type="number" min="8" max="48" step="1">
       </div>
     </section>
 
     <section>
-      <h2>Window</h2>
+      <h2 data-i18n="settings.window">Window</h2>
       <div class="row">
-        <label class="label" for="windowStartupMode">Window at startup</label>
+        <label class="label" for="windowStartupMode" data-i18n="settings.windowStartup">Window at startup</label>
         <select class="select" id="windowStartupMode" name="windowStartupMode">
-          <option value="last">Last state (size, position, maximized)</option>
-          <option value="maximized">Maximized (full size)</option>
-          <option value="normal">Default window size</option>
+          <option value="last" data-i18n="settings.windowLast">Last state (size, position, maximized)</option>
+          <option value="maximized" data-i18n="settings.windowMaximized">Maximized (full size)</option>
+          <option value="normal" data-i18n="settings.windowNormal">Default window size</option>
         </select>
       </div>
     </section>
 
     <section>
-      <h2>Editor</h2>
+      <h2 data-i18n="settings.editor">Editor</h2>
       <div class="row">
-        <label class="label" for="viewMode">View mode</label>
+        <label class="label" for="viewMode" data-i18n="settings.viewMode">View mode</label>
         <select class="select" id="viewMode" name="viewMode">
-          <option value="edit">Markdown source</option>
-          <option value="split">Source and preview</option>
-          <option value="preview">Preview</option>
+          <option value="edit" data-i18n="toolbar.modeEdit">Markdown source</option>
+          <option value="split" data-i18n="toolbar.modeSplit">Source and preview</option>
+          <option value="preview" data-i18n="toolbar.modePreview">Preview</option>
         </select>
       </div>
       <div class="row">
-        <label class="label" for="undoLimit">Undo history (steps)</label>
+        <label class="label" for="undoLimit" data-i18n="settings.undoLimit">Undo history (steps)</label>
         <input class="input" id="undoLimit" name="undoLimit" type="number" min="1" max="1000" step="1">
       </div>
-      <label class="check"><input type="checkbox" name="previewEditing"><span>Edit directly in the preview</span></label>
-      <label class="check"><input type="checkbox" name="wordWrap"><span>Wrap long lines</span></label>
-      <label class="check"><input type="checkbox" name="syncScroll"><span>Synchronize preview scrolling</span></label>
+      <label class="check"><input type="checkbox" name="previewEditing"><span data-i18n="settings.previewEditing">Edit directly in the preview</span></label>
+      <label class="check"><input type="checkbox" name="wordWrap"><span data-i18n="settings.wordWrap">Wrap long lines</span></label>
+      <label class="check"><input type="checkbox" name="syncScroll"><span data-i18n="settings.syncScroll">Synchronize preview scrolling</span></label>
     </section>
 
     <section>
-      <h2>Files</h2>
-      <label class="check"><input type="checkbox" name="showRecent"><span>Show recently opened files and folders on the start page</span></label>
-      <label class="check"><input type="checkbox" name="showAllFiles"><span>Show all files in the sidebar (not only Markdown)</span></label>
+      <h2 data-i18n="settings.files">Files</h2>
+      <label class="check"><input type="checkbox" name="showRecent"><span data-i18n="settings.showRecent">Show recently opened files and folders on the start page</span></label>
+      <label class="check"><input type="checkbox" name="showAllFiles"><span data-i18n="settings.showAllFiles">Show all files in the sidebar (not only Markdown)</span></label>
     </section>
 
     <section>
-      <h2>Plugins</h2>
+      <h2 data-i18n="settings.plugins">Plugins</h2>
       <div id="plugin-list"></div>
       <div class="row">
-        <label class="label" for="plantUmlServer">PlantUML server</label>
+        <label class="label" for="plantUmlServer" data-i18n="settings.plantUmlServer">PlantUML server</label>
         <input class="input wide" id="plantUmlServer" name="plantUmlServer" type="text" spellcheck="false">
       </div>
     </section>
 
     <footer class="actions">
       <span class="version" id="version"></span>
-      <button type="button" class="button" id="reset">Reset to defaults</button>
-      <button type="button" class="button primary" id="close">Close</button>
+      <button type="button" class="button" id="reset" data-i18n="settings.reset">Reset to defaults</button>
+      <button type="button" class="button primary" id="close" data-i18n="settings.close">Close</button>
     </footer>
   </form>
   <script type="module" src="/ts/settings.ts"></script>

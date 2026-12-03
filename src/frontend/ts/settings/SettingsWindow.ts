@@ -5,6 +5,8 @@ import { BackendApi } from "../core/BackendApi";
 import { FontCatalog } from "../core/FontCatalog";
 import { HtmlUtils } from "../core/HtmlUtils";
 import { ThemeManager } from "../core/ThemeManager";
+import { I18n } from "../i18n/I18n";
+import type { LanguageSetting } from "../i18n/LanguageSetting";
 import type { AppSettings } from "../models/AppSettings";
 import type { ThemeMode } from "../models/ThemeMode";
 import type { ViewMode } from "../models/ViewMode";
@@ -19,6 +21,7 @@ export class SettingsWindow
 {
     private readonly themeManager = new ThemeManager();
     private readonly form: HTMLFormElement;
+    private readonly languageSelect: HTMLSelectElement;
     private readonly fontSelect: HTMLSelectElement;
     private readonly editorFontSelect: HTMLSelectElement;
     private readonly fontSizeInput: HTMLInputElement;
@@ -37,6 +40,7 @@ export class SettingsWindow
     constructor()
     {
         this.form = document.querySelector<HTMLFormElement>("#settings-form")!;
+        this.languageSelect = this.field<HTMLSelectElement>("language");
         this.fontSelect = this.field<HTMLSelectElement>("fontFamily");
         this.editorFontSelect = this.field<HTMLSelectElement>("editorFontFamily");
         this.fontSizeInput = this.field<HTMLInputElement>("fontSize");
@@ -54,8 +58,6 @@ export class SettingsWindow
 
     public async start(): Promise<void>
     {
-        this.renderPlugins();
-
         const settings = await BackendApi.getSettings();
 
         this.populate(settings);
@@ -84,6 +86,25 @@ export class SettingsWindow
         return document.querySelector<T>(`[name="${name}"]`)!;
     }
 
+    /** Translates the window; the plugin list and the language list contain translated texts too. */
+    private translate(): void
+    {
+        I18n.apply(document.body);
+
+        this.renderLanguages();
+        this.renderPlugins();
+
+        void getCurrentWindow().setTitle(I18n.t("settings.title"));
+    }
+
+    private renderLanguages(): void
+    {
+        const options = [{ value: "system", label: I18n.t("settings.systemLanguage") }]
+            .concat(I18n.locales.map((locale) => ({ value: locale, label: I18n.nativeName(locale) })));
+
+        this.languageSelect.replaceChildren(...options.map((option) => new Option(option.label, option.value)));
+    }
+
     private renderPlugins(): void
     {
         const registry = PluginCatalog.createRegistry();
@@ -93,15 +114,23 @@ export class SettingsWindow
                 <input type="checkbox" data-plugin="${HtmlUtils.escape(plugin.id)}">
                 <span>
                     <span class="plugin-name">${HtmlUtils.escape(plugin.name)}</span>
-                    <span class="plugin-description">${HtmlUtils.escape(plugin.description)}</span>
+                    <span class="plugin-description">${HtmlUtils.escape(I18n.tryT(`plugin.${plugin.id}.description`, plugin.description))}</span>
                 </span>
             </label>`).join("");
     }
 
     private populate(settings: AppSettings): void
     {
+        const languageChanged = I18n.setLanguage(settings.language);
+
+        if (languageChanged || this.settings === null)
+        {
+            this.translate();
+        }
+
         this.settings = settings;
         this.themeManager.setMode(settings.theme);
+        this.languageSelect.value = settings.language;
 
         const theme = this.form.querySelector<HTMLInputElement>(`[name="theme"][value="${settings.theme}"]`);
 
@@ -142,6 +171,7 @@ export class SettingsWindow
         return {
             ...this.settings!,
             theme: theme ?? "auto",
+            language: this.languageSelect.value as LanguageSetting,
             fontFamily: this.fontSelect.value,
             editorFontFamily: this.editorFontSelect.value,
             fontSize: Number.isNaN(fontSize) ? this.settings!.fontSize : fontSize,

@@ -10,6 +10,8 @@ const DEFAULT_FONT_SIZE: u32 = 15;
 const MIN_UNDO_LIMIT: u32 = 1;
 const MAX_UNDO_LIMIT: u32 = 1000;
 const DEFAULT_UNDO_LIMIT: u32 = 50;
+const SYSTEM_LANGUAGE: &str = "system";
+const SUPPORTED_LANGUAGES: [&str; 7] = [SYSTEM_LANGUAGE, "en", "pl", "de", "es", "fr", "it"];
 const DEFAULT_PLANT_UML_SERVER: &str = "https://www.plantuml.com/plantuml";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -17,6 +19,7 @@ const DEFAULT_PLANT_UML_SERVER: &str = "https://www.plantuml.com/plantuml";
 pub struct AppSettings
 {
     pub theme: ThemeMode,
+    pub language: String,
     pub font_family: String,
     pub editor_font_family: String,
     pub font_size: u32,
@@ -39,6 +42,12 @@ impl AppSettings
     pub fn normalized(mut self) -> Self
     {
         self.font_size = self.font_size.clamp(MIN_FONT_SIZE, MAX_FONT_SIZE);
+
+        if !SUPPORTED_LANGUAGES.contains(&self.language.as_str())
+        {
+            self.language = SYSTEM_LANGUAGE.to_string();
+        }
+
         self.undo_limit = self.undo_limit.clamp(MIN_UNDO_LIMIT, MAX_UNDO_LIMIT);
 
         if self.font_family.trim().is_empty()
@@ -69,6 +78,7 @@ impl Default for AppSettings
         Self
         {
             theme: ThemeMode::Auto,
+            language: SYSTEM_LANGUAGE.to_string(),
             font_family: "Segoe UI".to_string(),
             editor_font_family: "Cascadia Code".to_string(),
             font_size: DEFAULT_FONT_SIZE,

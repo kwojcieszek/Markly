@@ -47,6 +47,8 @@ Each plugin can be turned off in the settings.
   tools that do not fit into the window width move to the **⋯** drop-down list.
 - Collapsible sidebar, status bar with word and line count.
 - Light, dark and automatic (system) theme.
+- User interface in English, Polish, German, Spanish, French and Italian; by default the language
+  of the operating system (English when it is not one of them), changeable in the settings without a restart.
 - Separate settings window.
 
 ## Keyboard shortcuts
@@ -70,6 +72,7 @@ in `library.json` and the last window size and position in `window-state.json` i
 
 | Setting | Default |
 | --- | --- |
+| Language | System language |
 | Theme | Auto (follows the system) |
 | Preview font / editor font / font size | Segoe UI / Cascadia Code / 15 |
 | Window at startup | Last state (size, position, maximized); or maximized, or default size |
@@ -137,6 +140,7 @@ src/
       main.ts                  Main window entry point
       settings.ts              Settings window entry point
       app/                     Main window controller, document state, undo history, keyboard shortcuts
+      i18n/                    Translations: I18n class, one dictionary per language in locales/
       core/                    Backend API, Markdown <-> HTML conversion, plugin markup, theme, paths, fonts
       models/                  Shared types (settings, library, view mode, theme)
       plugins/                 Plugin interface, registry; Mermaid, PlantUML, KaTeX, Chart.js, Shiki
@@ -185,8 +189,20 @@ and delete the `android` and `ios` folders the command creates (they are not use
      (it may also post-process ordinary content, like Shiki does with code blocks),
    - `snippets` - optional templates shown as toolbar buttons.
 2. Register it in `PluginCatalog.createRegistry()`.
+3. Add its texts to the dictionaries in `src/frontend/ts/i18n/locales`:
+   `plugin.<id>.description` and `snippet.<snippet id>` for each snippet.
 
 The plugin appears automatically in the settings window, where it can be turned off.
+
+## Translations
+
+Texts live in `src/frontend/ts/i18n/locales`, one file per language. `en.ts` defines the keys;
+every other dictionary has the type `Translations`, so a missing or misspelled key is a compile error.
+
+- Static HTML uses attributes: `data-i18n` (text), `data-i18n-title` (tooltip), `data-i18n-placeholder`.
+- Code uses `I18n.t("key", { name: value })`; `{name}` placeholders are replaced.
+- A new language: add a dictionary file, then register it in `I18n` (dictionaries and native names),
+  in the `Locale` type and in `SUPPORTED_LANGUAGES` in `src/backend/src/models/app_settings.rs`.
 
 ## License
 

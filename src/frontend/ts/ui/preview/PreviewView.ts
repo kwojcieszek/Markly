@@ -3,6 +3,7 @@ import { convertFileSrc } from "@tauri-apps/api/core";
 import { HtmlToMarkdown } from "../../core/HtmlToMarkdown";
 import type { MarkdownRenderer } from "../../core/MarkdownRenderer";
 import { PluginMarkup } from "../../core/PluginMarkup";
+import { I18n } from "../../i18n/I18n";
 import type { AppSettings } from "../../models/AppSettings";
 import { PathUtils } from "../../core/PathUtils";
 import type { ResolvedTheme } from "../../models/ResolvedTheme";
@@ -210,7 +211,7 @@ export class PreviewView
         for (const block of Array.from(root.querySelectorAll<HTMLElement>(".plugin-block, .plugin-inline")))
         {
             block.contentEditable = "false";
-            block.title = this.editable ? "Double-click to edit the source" : "";
+            block.title = this.editable ? I18n.t("preview.editSource") : "";
         }
 
         for (const checkbox of Array.from(root.querySelectorAll<HTMLInputElement>("li input[type='checkbox']")))

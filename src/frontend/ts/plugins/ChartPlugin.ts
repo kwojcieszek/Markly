@@ -1,6 +1,7 @@
 import type { Chart, ChartConfiguration } from "chart.js";
 
 import { HtmlUtils } from "../core/HtmlUtils";
+import { I18n } from "../i18n/I18n";
 import { PluginMarkup } from "../core/PluginMarkup";
 import type { MarkdownPlugin } from "./MarkdownPlugin";
 import type { PluginRenderContext } from "./PluginRenderContext";
@@ -104,7 +105,7 @@ export class ChartPlugin implements MarkdownPlugin
             const message = error instanceof Error ? error.message : String(error);
 
             block.classList.add("error");
-            block.innerHTML = `<div class="plugin-error"><strong>Chart error</strong><pre>${HtmlUtils.escape(message)}</pre></div>`;
+            block.innerHTML = `<div class="plugin-error"><strong>${HtmlUtils.escape(I18n.t("plugin.chartError"))}</strong><pre>${HtmlUtils.escape(message)}</pre></div>`;
         }
     }
 

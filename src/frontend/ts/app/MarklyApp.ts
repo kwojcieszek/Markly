@@ -1,6 +1,6 @@
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { ask, message, open, save } from "@tauri-apps/plugin-dialog";
+import { ask, message, open, save, type DialogFilter } from "@tauri-apps/plugin-dialog";
 import { openPath, openUrl } from "@tauri-apps/plugin-opener";
 
 import { BackendApi } from "../core/BackendApi";
@@ -8,6 +8,7 @@ import { FontCatalog } from "../core/FontCatalog";
 import { MarkdownRenderer } from "../core/MarkdownRenderer";
 import { PathUtils } from "../core/PathUtils";
 import { ThemeManager } from "../core/ThemeManager";
+import { I18n } from "../i18n/I18n";
 import type { AppSettings } from "../models/AppSettings";
 import type { Library } from "../models/Library";
 import type { LibraryItem } from "../models/LibraryItem";
@@ -41,21 +42,14 @@ export class MarklyApp
     private static readonly renderDelayMs = 180;
     private static readonly previewSyncDelayMs = 250;
     private static readonly defaultUndoLimit = 50;
-    private static readonly tableTemplate = "| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell | Cell | Cell |\n";
     private static readonly pdfImageTimeoutMs = 8000;
-    private static readonly pdfFilters = [{ name: "PDF", extensions: ["pdf"] }];
-    private static readonly imageFilters = [
-        { name: "Images", extensions: ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"] }
-    ];
+    private static readonly imageExtensions = ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"];
+    private static readonly markdownExtensions = ["md", "markdown", "mdown", "mkd", "mdx"];
     private static readonly minFontSize = 8;
     private static readonly maxFontSize = 48;
     private static readonly defaultFontSize = 15;
     private static readonly viewModes: readonly ViewMode[] = ["edit", "split", "preview"];
     private static readonly themeModes: readonly ThemeMode[] = ["auto", "light", "dark"];
-    private static readonly fileFilters = [
-        { name: "Markdown", extensions: ["md", "markdown", "mdown", "mkd", "mdx"] },
-        { name: "All files", extensions: ["*"] }
-    ];
 
     private readonly document = new DocumentState();
     private readonly themeManager = new ThemeManager();
@@ -155,6 +149,32 @@ export class MarklyApp
         }
     }
 
+    private static tableTemplate(): string
+    {
+        const column = (number: number): string => I18n.t("editor.tableColumn", { number });
+        const cell = I18n.t("editor.tableCell");
+
+        return `| ${column(1)} | ${column(2)} | ${column(3)} |\n| --- | --- | --- |\n| ${cell} | ${cell} | ${cell} |\n`;
+    }
+
+    private static fileFilters(): DialogFilter[]
+    {
+        return [
+            { name: I18n.t("filter.markdown"), extensions: MarklyApp.markdownExtensions },
+            { name: I18n.t("filter.allFiles"), extensions: ["*"] }
+        ];
+    }
+
+    private static imageFilters(): DialogFilter[]
+    {
+        return [{ name: I18n.t("filter.images"), extensions: MarklyApp.imageExtensions }];
+    }
+
+    private static pdfFilters(): DialogFilter[]
+    {
+        return [{ name: I18n.t("filter.pdf"), extensions: ["pdf"] }];
+    }
+
     private static element<T extends HTMLElement = HTMLElement>(id: string): T
     {
         const element = document.getElementById(id);
@@ -194,13 +214,13 @@ export class MarklyApp
             ["cycleMode", () => this.cycleViewMode()],
             ["togglePreviewEditing", () => this.updateSettings({ previewEditing: !this.current.previewEditing })],
             ["bold", () => this.format(
-                () => this.editor.wrapSelection("**", "**", "bold text"),
+                () => this.editor.wrapSelection("**", "**", I18n.t("editor.boldText")),
                 () => this.formatter.bold())],
             ["italic", () => this.format(
-                () => this.editor.wrapSelection("*", "*", "italic text"),
+                () => this.editor.wrapSelection("*", "*", I18n.t("editor.italicText")),
                 () => this.formatter.italic())],
             ["strike", () => this.format(
-                () => this.editor.wrapSelection("~~", "~~", "struck text"),
+                () => this.editor.wrapSelection("~~", "~~", I18n.t("editor.struckText")),
                 () => this.formatter.strike())],
             ["h1", () => this.format(() => this.editor.setHeading(1), () => this.formatter.heading(1))],
             ["h2", () => this.format(() => this.editor.setHeading(2), () => this.formatter.heading(2))],
@@ -218,20 +238,20 @@ export class MarklyApp
                 () => this.editor.toggleLinePrefix("> "),
                 () => this.formatter.quote())],
             ["code", () => this.format(
-                () => this.editor.wrapSelection("`", "`", "code"),
+                () => this.editor.wrapSelection("`", "`", I18n.t("editor.code")),
                 () => this.formatter.inlineCode())],
             ["codeBlock", () => this.format(
-                () => this.editor.wrapSelection("```\n", "\n```", "code"),
-                () => this.insertIntoPreview(`\`\`\`\n${this.formatter.selectedText() || "code"}\n\`\`\`\n`))],
+                () => this.editor.wrapSelection("```\n", "\n```", I18n.t("editor.code")),
+                () => this.insertIntoPreview(`\`\`\`\n${this.formatter.selectedText() || I18n.t("editor.code")}\n\`\`\`\n`))],
             ["link", () => this.format(
-                () => this.editor.wrapSelection("[", "](https://)", "link text"),
+                () => this.editor.wrapSelection("[", "](https://)", I18n.t("editor.linkText")),
                 () => this.insertLinkIntoPreview())],
             ["image", () => this.format(
-                () => this.editor.wrapSelection("![", "](image.png)", "alt text"),
+                () => this.editor.wrapSelection("![", "](image.png)", I18n.t("editor.altText")),
                 () => this.insertImageIntoPreview())],
             ["table", () => this.format(
-                () => this.editor.insertBlock(MarklyApp.tableTemplate),
-                () => this.insertIntoPreview(MarklyApp.tableTemplate))],
+                () => this.editor.insertBlock(MarklyApp.tableTemplate()),
+                () => this.insertIntoPreview(MarklyApp.tableTemplate()))],
             ["rule", () => this.format(
                 () => this.editor.insertBlock("---\n"),
                 () => this.insertIntoPreview("---\n"))]
@@ -383,6 +403,9 @@ export class MarklyApp
     {
         const root = document.documentElement.style;
 
+        const languageChanged = I18n.setLanguage(settings.language);
+        const firstApply = this.settings === null;
+
         this.settings = settings;
         this.themeManager.setMode(settings.theme);
         this.registry.setDisabled(settings.disabledPlugins);
@@ -400,6 +423,12 @@ export class MarklyApp
         this.startView.setShowRecent(settings.showRecent);
         this.toolbar.update(settings);
         this.toolbar.renderSnippets(this.registry.snippets());
+
+        if (languageChanged || firstApply)
+        {
+            I18n.apply(document.body);
+            this.refreshChrome();
+        }
 
         void this.sidebar.setShowAllFiles(settings.showAllFiles);
 
@@ -518,7 +547,7 @@ export class MarklyApp
         const selected = await open({
             multiple: false,
             directory: false,
-            filters: MarklyApp.imageFilters,
+            filters: MarklyApp.imageFilters(),
             defaultPath: this.document.directory ?? undefined
         });
 
@@ -571,7 +600,7 @@ export class MarklyApp
         const selected = await open({
             multiple: false,
             directory: false,
-            filters: MarklyApp.fileFilters,
+            filters: MarklyApp.fileFilters(),
             defaultPath: this.document.directory ?? this.sidebar.root ?? undefined
         });
 
@@ -646,7 +675,7 @@ export class MarklyApp
     {
         if (!item.exists)
         {
-            await message(`"${item.path}" was not found.`, { title: "Markly", kind: "warning" });
+            await message(I18n.t("dialog.notFound", { path: item.path }), { title: "Markly", kind: "warning" });
 
             return;
         }
@@ -743,7 +772,7 @@ export class MarklyApp
 
         const directory = this.document.directory ?? this.sidebar.root;
         const defaultPath = directory === null ? this.document.fileName : PathUtils.join(directory, this.document.fileName);
-        const selected = await save({ defaultPath, filters: MarklyApp.fileFilters });
+        const selected = await save({ defaultPath, filters: MarklyApp.fileFilters() });
 
         if (selected === null)
         {
@@ -776,7 +805,7 @@ export class MarklyApp
         const name = `${this.document.fileName.replace(/\.[^.]+$/, "")}.pdf`;
         const selected = await save({
             defaultPath: directory === null ? name : PathUtils.join(directory, name),
-            filters: MarklyApp.pdfFilters
+            filters: MarklyApp.pdfFilters()
         });
 
         if (selected === null)
@@ -786,7 +815,7 @@ export class MarklyApp
 
         const path = PathUtils.extension(selected) === "pdf" ? selected : `${selected}.pdf`;
 
-        this.statusBar.showMessage("Exporting PDF...");
+        this.statusBar.showMessage(I18n.t("status.exporting"));
         this.themeManager.setMode("light");
         window.clearTimeout(this.renderTimer);
 
@@ -796,7 +825,7 @@ export class MarklyApp
             await this.preview.waitForImages(MarklyApp.pdfImageTimeoutMs);
             await BackendApi.exportPdf(path);
 
-            this.statusBar.showMessage(`Exported to ${path}`);
+            this.statusBar.showMessage(I18n.t("status.exported", { path }));
         }
         finally
         {
@@ -809,7 +838,7 @@ export class MarklyApp
     {
         const directory = this.sidebar.root ?? this.document.directory;
         const defaultPath = directory === null ? "untitled.md" : PathUtils.join(directory, "untitled.md");
-        const selected = await save({ defaultPath, filters: MarklyApp.fileFilters });
+        const selected = await save({ defaultPath, filters: MarklyApp.fileFilters() });
 
         if (selected === null)
         {
@@ -872,11 +901,11 @@ export class MarklyApp
             return true;
         }
 
-        return ask(`"${this.document.fileName}" has unsaved changes. Discard them?`, {
+        return ask(I18n.t("dialog.unsavedChanges", { name: this.document.fileName }), {
             title: "Markly",
             kind: "warning",
-            okLabel: "Discard",
-            cancelLabel: "Cancel"
+            okLabel: I18n.t("dialog.discard"),
+            cancelLabel: I18n.t("dialog.cancel")
         });
     }
 

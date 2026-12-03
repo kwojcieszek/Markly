@@ -1,4 +1,5 @@
 import { HtmlUtils } from "../core/HtmlUtils";
+import { I18n } from "../i18n/I18n";
 import { PluginMarkup } from "../core/PluginMarkup";
 import type { MarkdownPlugin } from "./MarkdownPlugin";
 import type { PluginRenderContext } from "./PluginRenderContext";
@@ -51,12 +52,12 @@ export class PlantUmlPlugin implements MarkdownPlugin
             const encoded = await this.encode(PluginMarkup.sourceOf(block));
             const image = document.createElement("img");
 
-            image.alt = "PlantUML diagram";
+            image.alt = I18n.t("plugin.plantUmlAlt");
             image.src = `${server}/svg/${encoded}`;
             image.addEventListener("error", () =>
             {
                 block.classList.add("error");
-                block.innerHTML = `<div class="plugin-error"><strong>PlantUML error</strong><pre>The diagram could not be loaded from ${HtmlUtils.escape(server)}.</pre></div>`;
+                block.innerHTML = `<div class="plugin-error"><strong>${HtmlUtils.escape(I18n.t("plugin.plantUmlError"))}</strong><pre>${HtmlUtils.escape(I18n.t("plugin.plantUmlLoadError", { server }))}</pre></div>`;
             }, { once: true });
 
             block.replaceChildren(image);

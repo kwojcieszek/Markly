@@ -1,3 +1,4 @@
+import { I18n } from "../../i18n/I18n";
 import { PathUtils } from "../../core/PathUtils";
 import type { Library } from "../../models/Library";
 import type { LibraryItem } from "../../models/LibraryItem";
@@ -74,21 +75,21 @@ export class StartView
         container.innerHTML = `
             <header class="start-header">
                 <h1>Markly</h1>
-                <p>Markdown viewer and editor</p>
+                <p>${I18n.t("app.tagline")}</p>
             </header>
             <div class="start-actions">
-                <button class="start-action" data-start-action="new">${Icons.svg("newFile")}<span>New file</span></button>
-                <button class="start-action" data-start-action="open">${Icons.svg("file")}<span>Open file</span></button>
-                <button class="start-action" data-start-action="openFolder">${Icons.svg("folder")}<span>Open folder</span></button>
+                <button class="start-action" data-start-action="new">${Icons.svg("newFile")}<span>${I18n.t("start.newFile")}</span></button>
+                <button class="start-action" data-start-action="open">${Icons.svg("file")}<span>${I18n.t("start.openFile")}</span></button>
+                <button class="start-action" data-start-action="openFolder">${Icons.svg("folder")}<span>${I18n.t("start.openFolder")}</span></button>
             </div>`;
 
-        container.append(this.createSection("Favorites", "favorites", this.library.favorites, false,
-            "Mark files and folders with the star to keep them here."));
+        container.append(this.createSection(I18n.t("start.favorites"), "favorites", this.library.favorites, false,
+            I18n.t("start.favoritesEmpty")));
 
         if (this.showRecent)
         {
-            container.append(this.createSection("Recently opened", "recent", this.library.recent, true,
-                "Files and folders you open will appear here."));
+            container.append(this.createSection(I18n.t("start.recent"), "recent", this.library.recent, true,
+                I18n.t("start.recentEmpty")));
         }
 
         this.element.replaceChildren(container);
@@ -111,7 +112,7 @@ export class StartView
 
             clear.className = "link-button";
             clear.dataset.startAction = "clearRecent";
-            clear.textContent = "Clear";
+            clear.textContent = I18n.t("start.clear");
             heading.append(clear);
         }
 
@@ -143,20 +144,20 @@ export class StartView
         const name = PathUtils.basename(item.path.replace(/[\\/]+$/, "")) || item.path;
         const location = PathUtils.dirname(item.path);
         const removeButton = kind === "recent"
-            ? `<button class="tb" data-item-action="remove" title="Remove from the list">${Icons.svg("close")}</button>`
+            ? `<button class="tb" data-item-action="remove" title="${I18n.t("start.removeFromList")}">${Icons.svg("close")}</button>`
             : "";
 
         row.className = item.exists ? "start-item" : "start-item missing";
         row.dataset.kind = kind;
         row.dataset.index = String(index);
-        row.title = item.exists ? item.path : `${item.path} (not found)`;
+        row.title = item.exists ? item.path : I18n.t("start.notFound", { path: item.path });
         row.innerHTML = `
             <span class="start-item-icon">${Icons.svg(item.isDirectory ? "folder" : "file")}</span>
             <span class="start-item-text">
                 <span class="start-item-name"></span>
                 <span class="start-item-path"></span>
             </span>
-            <button class="tb star${favorite ? " favorite" : ""}" data-item-action="favorite" title="${favorite ? "Remove from favorites" : "Add to favorites"}">${Icons.svg("star")}</button>
+            <button class="tb star${favorite ? " favorite" : ""}" data-item-action="favorite" title="${I18n.t(favorite ? "toolbar.removeFavorite" : "toolbar.addFavorite")}">${Icons.svg("star")}</button>
             ${removeButton}`;
         row.querySelector(".start-item-name")!.textContent = name;
         row.querySelector(".start-item-path")!.textContent = location;
