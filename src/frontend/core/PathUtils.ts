@@ -106,6 +106,21 @@ export class PathUtils
         return parts.join(separator);
     }
 
+    /** Builds a Markdown link target: relative to the directory when possible, URL-encoded, with forward slashes. */
+    public static toReference(directory: string | null, path: string): string
+    {
+        let target = path;
+
+        if (directory !== null && PathUtils.isInside(directory, path))
+        {
+            target = path.slice(directory.replace(/[\\/]+$/, "").length + 1);
+        }
+
+        return encodeURI(target.replace(/\\/g, "/"))
+            .replace(/\(/g, "%28")
+            .replace(/\)/g, "%29");
+    }
+
     /** Splits "file.md#section" into the path and the fragment. */
     public static splitFragment(href: string): [string, string]
     {

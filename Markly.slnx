@@ -9,5 +9,5 @@
     <File Path="Projekt.md" />
     <File Path="README.md" />
   </Folder>
-  <Project Path="src/Markly.vcxproj" />
+  <Project Path="src/Markly.vcxproj" Id="15c09d8f-ec07-4d56-8184-e951034caca7" />
 </Solution>

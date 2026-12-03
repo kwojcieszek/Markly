@@ -70,6 +70,14 @@ export class Toolbar
         }
 
         this.element.querySelector("[data-action='toggleSidebar']")?.classList.toggle("active", settings.sidebarVisible);
+
+        const previewEditing = this.element.querySelector<HTMLElement>("[data-action='togglePreviewEditing']");
+
+        if (previewEditing !== null)
+        {
+            previewEditing.classList.toggle("active", settings.previewEditing);
+            previewEditing.hidden = settings.viewMode === "edit";
+        }
     }
 
     public renderSnippets(snippets: readonly PluginSnippet[]): void

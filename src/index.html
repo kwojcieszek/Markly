@@ -40,10 +40,11 @@
       <span class="toolbar-group" id="plugin-snippets"></span>
       <span class="spacer"></span>
       <span class="segmented" title="View mode (Ctrl+E)">
-        <button class="tb" data-action="mode-edit" data-mode="edit" data-icon="edit" title="Editor"></button>
-        <button class="tb" data-action="mode-split" data-mode="split" data-icon="split" title="Editor and preview"></button>
+        <button class="tb" data-action="mode-edit" data-mode="edit" data-icon="edit" title="Markdown source"></button>
+        <button class="tb" data-action="mode-split" data-mode="split" data-icon="split" title="Source and preview"></button>
         <button class="tb" data-action="mode-preview" data-mode="preview" data-icon="preview" title="Preview"></button>
       </span>
+      <button class="tb" data-action="togglePreviewEditing" data-icon="pencil" title="Edit directly in the preview"></button>
       <button class="tb" data-action="cycleTheme" data-icon="auto" title="Theme"></button>
       <button class="tb" data-action="openSettings" data-icon="settings" title="Settings (Ctrl+,)"></button>
     </header>
@@ -75,6 +76,18 @@
       <span class="status-info" id="status-info"></span>
     </footer>
   </div>
+
+  <dialog class="dialog" id="link-dialog">
+    <form method="dialog">
+      <label class="dialog-label" for="link-url">Link address</label>
+      <input class="input" id="link-url" type="text" spellcheck="false">
+      <div class="dialog-actions">
+        <button type="button" class="button" data-dialog="cancel">Cancel</button>
+        <button type="submit" class="button primary" value="ok">Insert</button>
+      </div>
+    </form>
+  </dialog>
+
   <script type="module" src="/frontend/main.ts"></script>
 </body>
 </html>

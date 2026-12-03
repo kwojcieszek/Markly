@@ -1,12 +1,14 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
 
-import type { MarkdownRenderer } from "../core/MarkdownRenderer";
+import { HtmlToMarkdown } from "../core/HtmlToMarkdown";
+import { MarkdownRenderer } from "../core/MarkdownRenderer";
 import { PathUtils } from "../core/PathUtils";
 import type { ResolvedTheme } from "../models/ResolvedTheme";
 import type { PluginRegistry } from "../plugins/PluginRegistry";
 
 /**
  * Renders the Markdown preview, resolves local images and hands link clicks to the application.
+ * When editing is enabled the preview is contenteditable and can be converted back to Markdown.
  */
 export class PreviewView
 {
@@ -14,8 +16,23 @@ export class PreviewView
     private readonly article: HTMLElement;
     private readonly renderer: MarkdownRenderer;
     private readonly registry: PluginRegistry;
+    private readonly converter = new HtmlToMarkdown();
     private renderVersion = 0;
+    private editable = false;
+    private baseDirectory: string | null = null;
+    private theme: ResolvedTheme = "light";
     private linkHandler: ((href: string) => void) | null = null;
+    private sourceRequestHandler: ((source: string) => void) | null = null;
+
+    public get element(): HTMLElement
+    {
+        return this.article;
+    }
+
+    public get isEditable(): boolean
+    {
+        return this.editable;
+    }
 
     constructor(pane: HTMLElement, article: HTMLElement, renderer: MarkdownRenderer, registry: PluginRegistry)
     {
@@ -28,6 +45,16 @@ export class PreviewView
         {
             this.handleClick(event);
         });
+
+        article.addEventListener("dblclick", (event) =>
+        {
+            this.handleDoubleClick(event);
+        });
+
+        article.addEventListener("paste", (event) =>
+        {
+            this.handlePaste(event);
+        });
     }
 
     public onLinkClick(handler: (href: string) => void): void
@@ -35,18 +62,86 @@ export class PreviewView
         this.linkHandler = handler;
     }
 
+    /** Called with the source of a plugin block that the user wants to edit (double click). */
+    public onSourceRequest(handler: (source: string) => void): void
+    {
+        this.sourceRequestHandler = handler;
+    }
+
+    public onEdit(handler: () => void): void
+    {
+        this.article.addEventListener("input", () =>
+        {
+            if (this.editable)
+            {
+                handler();
+            }
+        });
+    }
+
+    public onFocus(handler: () => void): void
+    {
+        this.article.addEventListener("focusin", handler);
+    }
+
+    public setEditable(editable: boolean): void
+    {
+        this.editable = editable;
+        this.article.contentEditable = editable ? "true" : "false";
+        this.article.spellcheck = false;
+        this.article.classList.toggle("editable", editable);
+        this.prepareContent(this.article);
+    }
+
+    public hasFocus(): boolean
+    {
+        return this.article.contains(document.activeElement);
+    }
+
     public async render(markdown: string, baseDirectory: string | null, theme: ResolvedTheme): Promise<void>
     {
         this.renderVersion++;
+        this.baseDirectory = baseDirectory;
+        this.theme = theme;
 
         const version = this.renderVersion;
         const html = this.renderer.toHtml(markdown);
 
         this.article.innerHTML = html;
-        this.resolveImages(baseDirectory);
+        this.prepareContent(this.article);
 
         await this.registry.afterRender(this.article, {
             theme,
+            isCurrent: () => version === this.renderVersion
+        });
+    }
+
+    /** Converts the (edited) preview back into Markdown. */
+    public toMarkdown(): string
+    {
+        return this.converter.convert(this.article);
+    }
+
+    /** Renders a Markdown fragment and inserts it at the caret (tables, code blocks, diagrams...). */
+    public async insertMarkdown(markdown: string, insertHtml: (html: string) => void): Promise<void>
+    {
+        const template = document.createElement("template");
+
+        template.innerHTML = this.renderer.toHtml(markdown);
+        this.prepareContent(template.content);
+
+        const html = Array.from(template.content.childNodes)
+            .map((node) => node instanceof Element ? node.outerHTML : node.textContent ?? "")
+            .join("");
+
+        insertHtml(html);
+
+        this.prepareContent(this.article);
+
+        const version = this.renderVersion;
+
+        await this.registry.afterRender(this.article, {
+            theme: this.theme,
             isCurrent: () => version === this.renderVersion
         });
     }
@@ -76,16 +171,33 @@ export class PreviewView
             .replace(/\s/g, "-");
     }
 
-    private resolveImages(baseDirectory: string | null): void
+    /** Resolves local images and sets editing attributes on plugin blocks and task checkboxes. */
+    private prepareContent(root: ParentNode): void
     {
-        if (baseDirectory === null)
+        this.resolveImages(root);
+
+        for (const block of Array.from(root.querySelectorAll<HTMLElement>(".plugin-block")))
+        {
+            block.contentEditable = "false";
+            block.title = this.editable ? "Double-click to edit the source" : "";
+        }
+
+        for (const checkbox of Array.from(root.querySelectorAll<HTMLInputElement>("li input[type='checkbox']")))
+        {
+            checkbox.disabled = !this.editable;
+        }
+    }
+
+    private resolveImages(root: ParentNode): void
+    {
+        if (this.baseDirectory === null)
         {
             return;
         }
 
-        for (const image of Array.from(this.article.querySelectorAll<HTMLImageElement>("img[src]")))
+        for (const image of Array.from(root.querySelectorAll<HTMLImageElement>("img[src]")))
         {
-            const source = image.getAttribute("src") ?? "";
+            const source = image.dataset.originalSrc ?? image.getAttribute("src") ?? "";
 
             if (source === "" || PathUtils.isExternalUrl(source) || source.startsWith("//"))
             {
@@ -94,15 +206,33 @@ export class PreviewView
 
             const [path] = PathUtils.splitFragment(source);
 
-            image.src = convertFileSrc(PathUtils.resolve(baseDirectory, path));
+            image.dataset.originalSrc = source;
+            image.src = convertFileSrc(PathUtils.resolve(this.baseDirectory, path));
         }
     }
 
     private handleClick(event: MouseEvent): void
     {
-        const anchor = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[href]");
+        const target = event.target as HTMLElement;
+
+        if (target instanceof HTMLInputElement && target.type === "checkbox")
+        {
+            // Keep the attribute in sync so the checked state survives cloning during conversion.
+            target.toggleAttribute("checked", target.checked);
+            this.article.dispatchEvent(new Event("input", { bubbles: true }));
+
+            return;
+        }
+
+        const anchor = target.closest<HTMLAnchorElement>("a[href]");
 
         if (anchor === null)
+        {
+            return;
+        }
+
+        // While editing, a plain click places the caret; Ctrl+click follows the link.
+        if (this.editable && !event.ctrlKey)
         {
             return;
         }
@@ -119,5 +249,41 @@ export class PreviewView
         }
 
         this.linkHandler?.(href);
+    }
+
+    /** Multi-line plain text pasted into the preview is treated as Markdown and rendered. */
+    private handlePaste(event: ClipboardEvent): void
+    {
+        const data = event.clipboardData;
+
+        if (!this.editable || data === null || data.types.includes("text/html"))
+        {
+            return;
+        }
+
+        const text = data.getData("text/plain");
+
+        if (!text.includes("\n"))
+        {
+            return;
+        }
+
+        event.preventDefault();
+
+        void this.insertMarkdown(text, (html) => document.execCommand("insertHTML", false, html));
+    }
+
+    private handleDoubleClick(event: MouseEvent): void
+    {
+        const block = (event.target as HTMLElement).closest<HTMLElement>(".plugin-block");
+
+        if (block === null || !this.editable)
+        {
+            return;
+        }
+
+        event.preventDefault();
+
+        this.sourceRequestHandler?.(MarkdownRenderer.pluginSource(block));
     }
 }

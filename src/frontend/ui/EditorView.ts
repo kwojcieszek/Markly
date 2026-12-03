@@ -42,6 +42,44 @@ export class EditorView
         this.textarea.scrollTop = 0;
     }
 
+    /** Replaces the text without moving the scroll position (used when syncing from the preview). */
+    public replaceValue(text: string): void
+    {
+        if (this.textarea.value === text)
+        {
+            return;
+        }
+
+        const scrollTop = this.textarea.scrollTop;
+
+        this.textarea.value = text;
+        this.textarea.scrollTop = scrollTop;
+    }
+
+    /** Selects the first occurrence of the text and scrolls it into view. */
+    public reveal(text: string): void
+    {
+        const start = text === "" ? -1 : this.textarea.value.indexOf(text);
+
+        this.textarea.focus();
+
+        if (start < 0)
+        {
+            return;
+        }
+
+        const lineIndex = this.textarea.value.slice(0, start).split("\n").length - 1;
+        const lineHeight = Number.parseFloat(getComputedStyle(this.textarea).lineHeight) || 20;
+
+        this.textarea.setSelectionRange(start, start + text.length);
+        this.textarea.scrollTop = Math.max(0, lineIndex * lineHeight - this.textarea.clientHeight / 3);
+    }
+
+    public onFocus(handler: () => void): void
+    {
+        this.textarea.addEventListener("focus", handler);
+    }
+
     public onInput(handler: () => void): void
     {
         this.textarea.addEventListener("input", handler);

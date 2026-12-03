@@ -12,5 +12,6 @@ export interface AppSettings
     wordWrap: boolean;
     showAllFiles: boolean;
     syncScroll: boolean;
+    previewEditing: boolean;
     disabledPlugins: string[];
 }

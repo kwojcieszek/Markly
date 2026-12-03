@@ -100,6 +100,7 @@ cargo clean</NMakeCleanCommandLine>
     <None Include="frontend\settings\*.ts" />
     <None Include="frontend\styles\*.css" />
     <None Include="frontend\ui\*.ts" />
+    <None Include="frontend\types\*.d.ts" />
     <None Include="src-tauri\Cargo.toml" />
     <None Include="src-tauri\build.rs" />
     <None Include="src-tauri\tauri.conf.json" />

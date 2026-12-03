@@ -24,6 +24,7 @@ export class SettingsWindow
     private readonly viewModeSelect: HTMLSelectElement;
     private readonly wordWrapInput: HTMLInputElement;
     private readonly syncScrollInput: HTMLInputElement;
+    private readonly previewEditingInput: HTMLInputElement;
     private readonly showAllFilesInput: HTMLInputElement;
     private readonly pluginList: HTMLElement;
     private settings: AppSettings | null = null;
@@ -37,6 +38,7 @@ export class SettingsWindow
         this.viewModeSelect = this.field<HTMLSelectElement>("viewMode");
         this.wordWrapInput = this.field<HTMLInputElement>("wordWrap");
         this.syncScrollInput = this.field<HTMLInputElement>("syncScroll");
+        this.previewEditingInput = this.field<HTMLInputElement>("previewEditing");
         this.showAllFilesInput = this.field<HTMLInputElement>("showAllFiles");
         this.pluginList = document.querySelector<HTMLElement>("#plugin-list")!;
     }
@@ -106,6 +108,7 @@ export class SettingsWindow
         this.viewModeSelect.value = settings.viewMode;
         this.wordWrapInput.checked = settings.wordWrap;
         this.syncScrollInput.checked = settings.syncScroll;
+        this.previewEditingInput.checked = settings.previewEditing;
         this.showAllFilesInput.checked = settings.showAllFiles;
 
         for (const checkbox of Array.from(this.pluginList.querySelectorAll<HTMLInputElement>("[data-plugin]")))
@@ -131,6 +134,7 @@ export class SettingsWindow
             viewMode: this.viewModeSelect.value as ViewMode,
             wordWrap: this.wordWrapInput.checked,
             syncScroll: this.syncScrollInput.checked,
+            previewEditing: this.previewEditingInput.checked,
             showAllFiles: this.showAllFilesInput.checked,
             disabledPlugins
         };

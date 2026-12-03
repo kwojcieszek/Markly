@@ -9,6 +9,17 @@
   overflow-wrap: break-word;
 }
 
+.markdown-body.editable
+{
+  outline: none;
+  caret-color: var(--accent);
+}
+
+.markdown-body.editable a
+{
+  cursor: text;
+}
+
 .markdown-body > :first-child
 {
   margin-top: 0;
@@ -231,4 +242,17 @@
   padding: 0;
   font-size: 0.85em;
   white-space: pre-wrap;
+}
+
+/* Plugin blocks are not editable in the preview; double-click opens their source */
+
+.markdown-body.editable .plugin-block
+{
+  cursor: pointer;
+  user-select: none;
+}
+
+.markdown-body.editable .plugin-block:hover .mermaid-block
+{
+  border-color: var(--accent);
 }

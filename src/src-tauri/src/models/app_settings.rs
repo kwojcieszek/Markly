@@ -20,6 +20,7 @@ pub struct AppSettings
     pub word_wrap: bool,
     pub show_all_files: bool,
     pub sync_scroll: bool,
+    pub preview_editing: bool,
     pub disabled_plugins: Vec<String>,
 }
 
@@ -59,6 +60,7 @@ impl Default for AppSettings
             word_wrap: true,
             show_all_files: false,
             sync_scroll: true,
+            preview_editing: true,
             disabled_plugins: Vec::new(),
         }
     }

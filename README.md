@@ -5,7 +5,11 @@ The application is distributed as a single executable file (`markly.exe`).
 
 ## Features
 
-- Preview, edit and create Markdown files (editor, split view, preview).
+- Preview, edit and create Markdown files (source, split view, preview).
+- Direct (WYSIWYG) editing in the preview - toolbar formatting applies to the preview
+  or the source, whichever you are working in. Preview edits are converted back to Markdown.
+  Diagram blocks are edited in the source (double-click a diagram to jump to it);
+  Ctrl+click follows links while editing; multi-line plain text pasted into the preview is rendered as Markdown.
 - Mermaid diagrams in ` ```mermaid ` code blocks.
 - Plugin architecture for the preview (`src/frontend/plugins`), ready for further plugins.
 - Collapsible sidebar with the folder tree of the current file.

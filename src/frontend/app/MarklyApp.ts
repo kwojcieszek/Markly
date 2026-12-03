@@ -15,6 +15,8 @@ import { PluginCatalog } from "../plugins/PluginCatalog";
 import type { PluginRegistry } from "../plugins/PluginRegistry";
 import { EditorView } from "../ui/EditorView";
 import { Icons } from "../ui/Icons";
+import { LinkDialog } from "../ui/LinkDialog";
+import { PreviewFormatter } from "../ui/PreviewFormatter";
 import { PreviewView } from "../ui/PreviewView";
 import { Sidebar } from "../ui/Sidebar";
 import { StatusBar } from "../ui/StatusBar";
@@ -23,6 +25,7 @@ import { DocumentState } from "./DocumentState";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
 
 type Action = () => unknown;
+type EditSurface = "editor" | "preview";
 
 /**
  * Main window controller: wires the toolbar, sidebar, editor and preview together
@@ -31,6 +34,11 @@ type Action = () => unknown;
 export class MarklyApp
 {
     private static readonly renderDelayMs = 180;
+    private static readonly previewSyncDelayMs = 250;
+    private static readonly tableTemplate = "| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell | Cell | Cell |\n";
+    private static readonly imageFilters = [
+        { name: "Images", extensions: ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"] }
+    ];
     private static readonly minFontSize = 8;
     private static readonly maxFontSize = 48;
     private static readonly defaultFontSize = 15;
@@ -46,6 +54,8 @@ export class MarklyApp
     private readonly registry: PluginRegistry;
     private readonly editor: EditorView;
     private readonly preview: PreviewView;
+    private readonly formatter: PreviewFormatter;
+    private readonly linkDialog: LinkDialog;
     private readonly sidebar: Sidebar;
     private readonly toolbar: Toolbar;
     private readonly statusBar: StatusBar;
@@ -54,6 +64,9 @@ export class MarklyApp
     private readonly actions: Map<string, Action>;
     private settings: AppSettings | null = null;
     private renderTimer: number | undefined;
+    private previewSyncTimer: number | undefined;
+    private previewChanged = false;
+    private lastSurface: EditSurface = "editor";
     private lastTitle = "";
 
     private get current(): AppSettings
@@ -76,6 +89,8 @@ export class MarklyApp
             MarklyApp.element("preview"),
             new MarkdownRenderer(this.registry),
             this.registry);
+        this.formatter = new PreviewFormatter(this.preview.element);
+        this.linkDialog = new LinkDialog(MarklyApp.element<HTMLDialogElement>("link-dialog"));
         this.sidebar = new Sidebar(
             MarklyApp.element("sidebar"),
             (path) => void this.openFile(path),
@@ -95,7 +110,7 @@ export class MarklyApp
 
         this.bindShortcuts();
         this.bindEditor();
-        this.preview.onLinkClick((href) => void this.followLink(href));
+        this.bindPreview();
         this.themeManager.onChange(() => this.scheduleRender(0));
 
         const settings = await BackendApi.getSettings();
@@ -148,22 +163,49 @@ export class MarklyApp
             ["mode-split", () => this.setViewMode("split")],
             ["mode-preview", () => this.setViewMode("preview")],
             ["cycleMode", () => this.cycleViewMode()],
-            ["bold", () => this.format(() => this.editor.wrapSelection("**", "**", "bold text"))],
-            ["italic", () => this.format(() => this.editor.wrapSelection("*", "*", "italic text"))],
-            ["strike", () => this.format(() => this.editor.wrapSelection("~~", "~~", "struck text"))],
-            ["h1", () => this.format(() => this.editor.setHeading(1))],
-            ["h2", () => this.format(() => this.editor.setHeading(2))],
-            ["h3", () => this.format(() => this.editor.setHeading(3))],
-            ["list", () => this.format(() => this.editor.toggleLinePrefix("- "))],
-            ["orderedList", () => this.format(() => this.editor.toggleLinePrefix("1. "))],
-            ["task", () => this.format(() => this.editor.toggleLinePrefix("- [ ] "))],
-            ["quote", () => this.format(() => this.editor.toggleLinePrefix("> "))],
-            ["code", () => this.format(() => this.editor.wrapSelection("`", "`", "code"))],
-            ["codeBlock", () => this.format(() => this.editor.wrapSelection("```\n", "\n```", "code"))],
-            ["link", () => this.format(() => this.editor.wrapSelection("[", "](https://)", "link text"))],
-            ["image", () => this.format(() => this.editor.wrapSelection("![", "](image.png)", "alt text"))],
-            ["table", () => this.format(() => this.editor.insertBlock("| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell | Cell | Cell |\n"))],
-            ["rule", () => this.format(() => this.editor.insertBlock("---\n"))]
+            ["togglePreviewEditing", () => this.updateSettings({ previewEditing: !this.current.previewEditing })],
+            ["bold", () => this.format(
+                () => this.editor.wrapSelection("**", "**", "bold text"),
+                () => this.formatter.bold())],
+            ["italic", () => this.format(
+                () => this.editor.wrapSelection("*", "*", "italic text"),
+                () => this.formatter.italic())],
+            ["strike", () => this.format(
+                () => this.editor.wrapSelection("~~", "~~", "struck text"),
+                () => this.formatter.strike())],
+            ["h1", () => this.format(() => this.editor.setHeading(1), () => this.formatter.heading(1))],
+            ["h2", () => this.format(() => this.editor.setHeading(2), () => this.formatter.heading(2))],
+            ["h3", () => this.format(() => this.editor.setHeading(3), () => this.formatter.heading(3))],
+            ["list", () => this.format(
+                () => this.editor.toggleLinePrefix("- "),
+                () => this.formatter.bulletList())],
+            ["orderedList", () => this.format(
+                () => this.editor.toggleLinePrefix("1. "),
+                () => this.formatter.orderedList())],
+            ["task", () => this.format(
+                () => this.editor.toggleLinePrefix("- [ ] "),
+                () => this.formatter.taskList())],
+            ["quote", () => this.format(
+                () => this.editor.toggleLinePrefix("> "),
+                () => this.formatter.quote())],
+            ["code", () => this.format(
+                () => this.editor.wrapSelection("`", "`", "code"),
+                () => this.formatter.inlineCode())],
+            ["codeBlock", () => this.format(
+                () => this.editor.wrapSelection("```\n", "\n```", "code"),
+                () => this.insertIntoPreview(`\`\`\`\n${this.formatter.selectedText() || "code"}\n\`\`\`\n`))],
+            ["link", () => this.format(
+                () => this.editor.wrapSelection("[", "](https://)", "link text"),
+                () => this.insertLinkIntoPreview())],
+            ["image", () => this.format(
+                () => this.editor.wrapSelection("![", "](image.png)", "alt text"),
+                () => this.insertImageIntoPreview())],
+            ["table", () => this.format(
+                () => this.editor.insertBlock(MarklyApp.tableTemplate),
+                () => this.insertIntoPreview(MarklyApp.tableTemplate))],
+            ["rule", () => this.format(
+                () => this.editor.insertBlock("---\n"),
+                () => this.insertIntoPreview("---\n"))]
         ]);
     }
 
@@ -211,6 +253,51 @@ export class MarklyApp
                 this.preview.setScrollRatio(this.editor.scrollRatio);
             }
         });
+
+        this.editor.onFocus(() =>
+        {
+            this.syncFromPreview();
+            this.lastSurface = "editor";
+        });
+    }
+
+    private bindPreview(): void
+    {
+        this.preview.onLinkClick((href) => void this.followLink(href));
+        this.preview.onSourceRequest((source) => void this.revealSource(source));
+
+        this.preview.onFocus(() =>
+        {
+            this.lastSurface = "preview";
+        });
+
+        this.preview.onEdit(() =>
+        {
+            this.previewChanged = true;
+
+            window.clearTimeout(this.previewSyncTimer);
+
+            this.previewSyncTimer = window.setTimeout(() => this.syncFromPreview(), MarklyApp.previewSyncDelayMs);
+        });
+    }
+
+    /** Converts pending preview edits into Markdown and updates the document and the source editor. */
+    private syncFromPreview(): void
+    {
+        window.clearTimeout(this.previewSyncTimer);
+
+        if (!this.previewChanged)
+        {
+            return;
+        }
+
+        this.previewChanged = false;
+
+        const markdown = this.preview.toMarkdown();
+
+        this.document.update(markdown);
+        this.editor.replaceValue(markdown);
+        this.refreshChrome();
     }
 
     private async bindWindowEvents(): Promise<void>
@@ -269,6 +356,7 @@ export class MarklyApp
         root.setProperty("--font-size", `${settings.fontSize}px`);
 
         this.content.dataset.mode = settings.viewMode;
+        this.preview.setEditable(settings.previewEditing && settings.viewMode !== "edit");
         this.editor.setWordWrap(settings.wordWrap);
         this.sidebar.setVisible(settings.sidebarVisible);
         this.toolbar.update(settings);
@@ -320,14 +408,37 @@ export class MarklyApp
         await this.setViewMode(MarklyApp.viewModes[(index + 1) % MarklyApp.viewModes.length]);
     }
 
-    private async format(edit: () => void): Promise<void>
+    /**
+     * Applies a formatting command to the surface the user is working in: the editable preview
+     * or the source editor (switching from preview-only mode to split view when needed).
+     */
+    private async format(editorEdit: () => void, previewEdit: () => unknown): Promise<void>
     {
+        if (this.isPreviewEditTarget())
+        {
+            await previewEdit();
+
+            return;
+        }
+
         if (this.current.viewMode === "preview")
         {
             await this.setViewMode("split");
         }
 
-        edit();
+        editorEdit();
+    }
+
+    private isPreviewEditTarget(): boolean
+    {
+        const settings = this.current;
+
+        if (!settings.previewEditing || settings.viewMode === "edit")
+        {
+            return false;
+        }
+
+        return settings.viewMode === "preview" || this.lastSurface === "preview";
     }
 
     private async insertSnippet(id: string): Promise<void>
@@ -336,8 +447,63 @@ export class MarklyApp
 
         if (snippet !== undefined)
         {
-            await this.format(() => this.editor.insertBlock(snippet.text));
+            await this.format(
+                () => this.editor.insertBlock(snippet.text),
+                () => this.insertIntoPreview(snippet.text));
         }
+    }
+
+    private async insertIntoPreview(markdown: string): Promise<void>
+    {
+        await this.preview.insertMarkdown(markdown, (html) => this.formatter.insertHtml(html));
+    }
+
+    private async insertLinkIntoPreview(): Promise<void>
+    {
+        const selection = this.formatter.saveSelection();
+        const url = await this.linkDialog.ask("https://");
+
+        this.formatter.restoreSelection(selection);
+
+        if (url !== null)
+        {
+            this.formatter.link(url);
+        }
+    }
+
+    private async insertImageIntoPreview(): Promise<void>
+    {
+        const selection = this.formatter.saveSelection();
+        const selected = await open({
+            multiple: false,
+            directory: false,
+            filters: MarklyApp.imageFilters,
+            defaultPath: this.document.directory ?? undefined
+        });
+
+        this.formatter.restoreSelection(selection);
+
+        if (typeof selected !== "string")
+        {
+            return;
+        }
+
+        const reference = PathUtils.toReference(this.document.directory, selected);
+        const alt = PathUtils.basename(selected).replace(/\.[^.]+$/, "");
+
+        await this.insertIntoPreview(`![${alt}](${reference})`);
+    }
+
+    /** Shows the source of a plugin block (e.g. a Mermaid diagram) in the source editor. */
+    private async revealSource(source: string): Promise<void>
+    {
+        if (this.current.viewMode === "preview")
+        {
+            await this.setViewMode("split");
+        }
+
+        this.syncFromPreview();
+        this.editor.reveal(source.replace(/\n+$/, ""));
     }
 
     private async newDocument(): Promise<void>
@@ -424,6 +590,8 @@ export class MarklyApp
 
     private async saveDocument(): Promise<boolean>
     {
+        this.syncFromPreview();
+
         const path = this.document.path;
 
         if (path === null)
@@ -441,6 +609,8 @@ export class MarklyApp
 
     private async saveDocumentAs(): Promise<boolean>
     {
+        this.syncFromPreview();
+
         const directory = this.document.directory ?? this.sidebar.root;
         const defaultPath = directory === null ? this.document.fileName : PathUtils.join(directory, this.document.fileName);
         const selected = await save({ defaultPath, filters: MarklyApp.fileFilters });
@@ -523,6 +693,8 @@ export class MarklyApp
 
     private async confirmDiscard(): Promise<boolean>
     {
+        this.syncFromPreview();
+
         if (!this.document.isDirty)
         {
             return true;
@@ -574,6 +746,9 @@ export class MarklyApp
 
         this.renderTimer = window.setTimeout(() =>
         {
+            // Never lose edits made in the preview: convert them before the preview is rebuilt.
+            this.syncFromPreview();
+
             if (this.settings?.viewMode === "edit")
             {
                 return;

@@ -25,6 +25,9 @@
     <Filter Include="frontend\ui">
       <UniqueIdentifier>{D3A246EF-A26B-4711-ADF4-75573746C185}</UniqueIdentifier>
     </Filter>
+    <Filter Include="frontend\types">
+      <UniqueIdentifier>{3E50715D-7B30-4E38-9687-6EBEA436B9A1}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src-tauri">
       <UniqueIdentifier>{E40DF56D-DA16-49C0-875D-585B082396D6}</UniqueIdentifier>
     </Filter>
@@ -73,6 +76,9 @@
     </None>
     <None Include="frontend\ui\*.ts">
       <Filter>frontend\ui</Filter>
+    </None>
+    <None Include="frontend\types\*.d.ts">
+      <Filter>frontend\types</Filter>
     </None>
     <None Include="src-tauri\Cargo.toml">
       <Filter>src-tauri</Filter>
