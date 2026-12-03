@@ -8,6 +8,7 @@ import { ThemeManager } from "../core/ThemeManager";
 import type { AppSettings } from "../models/AppSettings";
 import type { ThemeMode } from "../models/ThemeMode";
 import type { ViewMode } from "../models/ViewMode";
+import type { WindowStartupMode } from "../models/WindowStartupMode";
 import { PluginCatalog } from "../plugins/PluginCatalog";
 
 /**
@@ -23,6 +24,7 @@ export class SettingsWindow
     private readonly fontSizeInput: HTMLInputElement;
     private readonly undoLimitInput: HTMLInputElement;
     private readonly viewModeSelect: HTMLSelectElement;
+    private readonly windowStartupModeSelect: HTMLSelectElement;
     private readonly wordWrapInput: HTMLInputElement;
     private readonly syncScrollInput: HTMLInputElement;
     private readonly previewEditingInput: HTMLInputElement;
@@ -40,6 +42,7 @@ export class SettingsWindow
         this.fontSizeInput = this.field<HTMLInputElement>("fontSize");
         this.undoLimitInput = this.field<HTMLInputElement>("undoLimit");
         this.viewModeSelect = this.field<HTMLSelectElement>("viewMode");
+        this.windowStartupModeSelect = this.field<HTMLSelectElement>("windowStartupMode");
         this.wordWrapInput = this.field<HTMLInputElement>("wordWrap");
         this.syncScrollInput = this.field<HTMLInputElement>("syncScroll");
         this.previewEditingInput = this.field<HTMLInputElement>("previewEditing");
@@ -113,6 +116,7 @@ export class SettingsWindow
         this.fontSizeInput.value = String(settings.fontSize);
         this.undoLimitInput.value = String(settings.undoLimit);
         this.viewModeSelect.value = settings.viewMode;
+        this.windowStartupModeSelect.value = settings.windowStartupMode;
         this.wordWrapInput.checked = settings.wordWrap;
         this.syncScrollInput.checked = settings.syncScroll;
         this.previewEditingInput.checked = settings.previewEditing;
@@ -143,6 +147,7 @@ export class SettingsWindow
             fontSize: Number.isNaN(fontSize) ? this.settings!.fontSize : fontSize,
             undoLimit: Number.isNaN(undoLimit) ? this.settings!.undoLimit : undoLimit,
             viewMode: this.viewModeSelect.value as ViewMode,
+            windowStartupMode: this.windowStartupModeSelect.value as WindowStartupMode,
             wordWrap: this.wordWrapInput.checked,
             syncScroll: this.syncScrollInput.checked,
             previewEditing: this.previewEditingInput.checked,

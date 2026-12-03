@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use super::theme_mode::ThemeMode;
 use super::view_mode::ViewMode;
+use super::window_startup_mode::WindowStartupMode;
 
 const MIN_FONT_SIZE: u32 = 8;
 const MAX_FONT_SIZE: u32 = 48;
@@ -20,6 +21,7 @@ pub struct AppSettings
     pub editor_font_family: String,
     pub font_size: u32,
     pub view_mode: ViewMode,
+    pub window_startup_mode: WindowStartupMode,
     pub sidebar_visible: bool,
     pub word_wrap: bool,
     pub show_all_files: bool,
@@ -71,6 +73,7 @@ impl Default for AppSettings
             editor_font_family: "Cascadia Code".to_string(),
             font_size: DEFAULT_FONT_SIZE,
             view_mode: ViewMode::Preview,
+            window_startup_mode: WindowStartupMode::Last,
             sidebar_visible: true,
             word_wrap: true,
             show_all_files: false,

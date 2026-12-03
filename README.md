@@ -66,12 +66,13 @@ Each plugin can be turned off in the settings.
 ## Settings
 
 Settings are stored in `%APPDATA%\app.markly.editor\settings.json`, favorites and recent items
-in `library.json` in the same folder.
+in `library.json` and the last window size and position in `window-state.json` in the same folder.
 
 | Setting | Default |
 | --- | --- |
 | Theme | Auto (follows the system) |
 | Preview font / editor font / font size | Segoe UI / Cascadia Code / 15 |
+| Window at startup | Last state (size, position, maximized); or maximized, or default size |
 | View mode | Preview |
 | Undo history (steps) | 50 (1 - 1000) |
 | Edit directly in the preview | On |

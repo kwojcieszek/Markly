@@ -1,5 +1,6 @@
 import type { ThemeMode } from "./ThemeMode";
 import type { ViewMode } from "./ViewMode";
+import type { WindowStartupMode } from "./WindowStartupMode";
 
 export interface AppSettings
 {
@@ -8,6 +9,7 @@ export interface AppSettings
     editorFontFamily: string;
     fontSize: number;
     viewMode: ViewMode;
+    windowStartupMode: WindowStartupMode;
     sidebarVisible: boolean;
     wordWrap: boolean;
     showAllFiles: boolean;
