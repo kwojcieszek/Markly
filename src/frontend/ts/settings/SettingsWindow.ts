@@ -21,6 +21,7 @@ export class SettingsWindow
     private readonly fontSelect: HTMLSelectElement;
     private readonly editorFontSelect: HTMLSelectElement;
     private readonly fontSizeInput: HTMLInputElement;
+    private readonly undoLimitInput: HTMLInputElement;
     private readonly viewModeSelect: HTMLSelectElement;
     private readonly wordWrapInput: HTMLInputElement;
     private readonly syncScrollInput: HTMLInputElement;
@@ -37,6 +38,7 @@ export class SettingsWindow
         this.fontSelect = this.field<HTMLSelectElement>("fontFamily");
         this.editorFontSelect = this.field<HTMLSelectElement>("editorFontFamily");
         this.fontSizeInput = this.field<HTMLInputElement>("fontSize");
+        this.undoLimitInput = this.field<HTMLInputElement>("undoLimit");
         this.viewModeSelect = this.field<HTMLSelectElement>("viewMode");
         this.wordWrapInput = this.field<HTMLInputElement>("wordWrap");
         this.syncScrollInput = this.field<HTMLInputElement>("syncScroll");
@@ -109,6 +111,7 @@ export class SettingsWindow
         FontCatalog.fillSelect(this.editorFontSelect, FontCatalog.monospaceFonts, settings.editorFontFamily);
 
         this.fontSizeInput.value = String(settings.fontSize);
+        this.undoLimitInput.value = String(settings.undoLimit);
         this.viewModeSelect.value = settings.viewMode;
         this.wordWrapInput.checked = settings.wordWrap;
         this.syncScrollInput.checked = settings.syncScroll;
@@ -127,6 +130,7 @@ export class SettingsWindow
     {
         const theme = this.form.querySelector<HTMLInputElement>(`[name="theme"]:checked`)?.value as ThemeMode | undefined;
         const fontSize = Number.parseInt(this.fontSizeInput.value, 10);
+        const undoLimit = Number.parseInt(this.undoLimitInput.value, 10);
         const disabledPlugins = Array.from(this.pluginList.querySelectorAll<HTMLInputElement>("[data-plugin]"))
             .filter((checkbox) => !checkbox.checked)
             .map((checkbox) => checkbox.dataset.plugin ?? "");
@@ -137,6 +141,7 @@ export class SettingsWindow
             fontFamily: this.fontSelect.value,
             editorFontFamily: this.editorFontSelect.value,
             fontSize: Number.isNaN(fontSize) ? this.settings!.fontSize : fontSize,
+            undoLimit: Number.isNaN(undoLimit) ? this.settings!.undoLimit : undoLimit,
             viewMode: this.viewModeSelect.value as ViewMode,
             wordWrap: this.wordWrapInput.checked,
             syncScroll: this.syncScrollInput.checked,

@@ -26,6 +26,8 @@ import { StatusBar } from "../ui/layout/StatusBar";
 import { Toolbar } from "../ui/layout/Toolbar";
 import { DocumentState } from "./DocumentState";
 import { KeyboardShortcuts } from "./KeyboardShortcuts";
+import { UndoHistory } from "./UndoHistory";
+import type { UndoState } from "./UndoState";
 
 type Action = () => unknown;
 type EditSurface = "editor" | "preview";
@@ -38,6 +40,7 @@ export class MarklyApp
 {
     private static readonly renderDelayMs = 180;
     private static readonly previewSyncDelayMs = 250;
+    private static readonly defaultUndoLimit = 50;
     private static readonly tableTemplate = "| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell | Cell | Cell |\n";
     private static readonly pdfImageTimeoutMs = 8000;
     private static readonly pdfFilters = [{ name: "PDF", extensions: ["pdf"] }];
@@ -66,6 +69,7 @@ export class MarklyApp
     private readonly toolbar: Toolbar;
     private readonly statusBar: StatusBar;
     private readonly shortcuts: KeyboardShortcuts;
+    private readonly history: UndoHistory;
     private readonly content: HTMLElement;
     private readonly actions: Map<string, Action>;
     private settings: AppSettings | null = null;
@@ -116,6 +120,7 @@ export class MarklyApp
             (font) => void this.updateSettings({ fontFamily: font }));
         this.statusBar = new StatusBar(MarklyApp.element("statusbar"));
         this.shortcuts = new KeyboardShortcuts((action) => this.runAction(action));
+        this.history = new UndoHistory(MarklyApp.defaultUndoLimit);
         this.actions = this.createActions();
     }
 
@@ -166,6 +171,8 @@ export class MarklyApp
     {
         return new Map<string, Action>([
             ["new", () => this.newDocument()],
+            ["undo", () => this.undo()],
+            ["redo", () => this.redo()],
             ["open", () => this.openWithDialog()],
             ["save", () => this.saveDocument()],
             ["saveAs", () => this.saveDocumentAs()],
@@ -235,6 +242,9 @@ export class MarklyApp
     {
         const bindings: Array<[string, string]> = [
             ["ctrl+n", "new"],
+            ["ctrl+z", "undo"],
+            ["ctrl+y", "redo"],
+            ["ctrl+shift+z", "redo"],
             ["ctrl+o", "open"],
             ["ctrl+shift+o", "openFolder"],
             ["ctrl+s", "save"],
@@ -266,6 +276,7 @@ export class MarklyApp
         this.editor.onInput(() =>
         {
             this.document.update(this.editor.value);
+            this.history.record(this.editorState());
             this.refreshChrome();
             this.scheduleRender(MarklyApp.renderDelayMs);
         });
@@ -321,6 +332,7 @@ export class MarklyApp
 
         this.document.update(markdown);
         this.editor.replaceValue(markdown);
+        this.history.record(this.editorState());
         this.refreshChrome();
     }
 
@@ -381,6 +393,7 @@ export class MarklyApp
 
         this.content.dataset.mode = settings.viewMode;
         this.preview.setSettings(settings);
+        this.history.setLimit(settings.undoLimit);
         this.preview.setEditable(settings.previewEditing && settings.viewMode !== "edit");
         this.editor.setWordWrap(settings.wordWrap);
         this.sidebar.setVisible(settings.sidebarVisible);
@@ -876,9 +889,46 @@ export class MarklyApp
         await message(text, { title: "Markly", kind: "error" });
     }
 
+    private undo(): void
+    {
+        // Pending preview edits become the newest step first, so they can be undone too.
+        this.syncFromPreview();
+        this.restore(this.history.undo());
+    }
+
+    private redo(): void
+    {
+        this.syncFromPreview();
+        this.restore(this.history.redo());
+    }
+
+    private restore(state: UndoState | null): void
+    {
+        if (state === null)
+        {
+            return;
+        }
+
+        this.document.update(state.content);
+        this.editor.replaceValue(state.content);
+        this.editor.select(state.selectionStart, state.selectionEnd);
+        this.refreshChrome();
+        this.scheduleRender(0);
+    }
+
+    private editorState(): UndoState
+    {
+        return {
+            content: this.editor.value,
+            selectionStart: this.editor.selectionStart,
+            selectionEnd: this.editor.selectionEnd
+        };
+    }
+
     private showDocument(): void
     {
         this.editor.setValue(this.document.content);
+        this.history.reset(this.editorState());
         this.refreshChrome();
         this.scheduleRender(0);
 
@@ -890,6 +940,7 @@ export class MarklyApp
         const title = `${this.document.isDirty ? "● " : ""}${this.document.fileName} - Markly`;
 
         this.statusBar.update(this.document.path, this.document.content, this.document.isDirty);
+        this.toolbar.setHistory(this.history.canUndo, this.history.canRedo);
         this.updateFavoriteButton();
 
         if (title !== this.lastTitle)

@@ -20,6 +20,8 @@ The application is distributed as a single executable file (`markly.exe`).
   - **Shiki** - syntax highlighting of code blocks (VS Code grammars, light and dark colors).
 - Plugin architecture for the preview (`src/frontend/ts/plugins`), ready for further plugins.
 - Export to PDF (Ctrl+P) - the rendered document in light colors, A4, written directly by WebView2.
+- Undo / redo shared by the source editor and the preview; fast typing is merged into one step,
+  the number of steps is set in the settings (default 50).
 - Collapsible sidebar with the folder tree of the current file.
 - Minimal toolbar: file actions, preview font and size, formatting, view mode, theme.
 - Light, dark and automatic (system) theme.
@@ -40,6 +42,7 @@ The application is distributed as a single executable file (`markly.exe`).
 | Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Shift+S | New / Open / Save / Save as |
 | Ctrl+Shift+O | Open folder |
 | Ctrl+P | Export to PDF |
+| Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z) | Undo / Redo |
 | Ctrl+B / Ctrl+I / Ctrl+K | Bold / Italic / Link |
 | Ctrl+E | Cycle view mode (editor, split, preview) |
 | Ctrl+\\ | Toggle sidebar |

@@ -41,6 +41,10 @@
           <option value="preview">Preview</option>
         </select>
       </div>
+      <div class="row">
+        <label class="label" for="undoLimit">Undo history (steps)</label>
+        <input class="input" id="undoLimit" name="undoLimit" type="number" min="1" max="1000" step="1">
+      </div>
       <label class="check"><input type="checkbox" name="previewEditing"><span>Edit directly in the preview</span></label>
       <label class="check"><input type="checkbox" name="wordWrap"><span>Wrap long lines</span></label>
       <label class="check"><input type="checkbox" name="syncScroll"><span>Synchronize preview scrolling</span></label>

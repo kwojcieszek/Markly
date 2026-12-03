@@ -1,6 +1,6 @@
 /**
- * Plain-text Markdown editor built on a textarea. Edits go through insertText so that
- * the native undo / redo history keeps working.
+ * Plain-text Markdown editor built on a textarea.
+ * Undo / redo is handled by the application (UndoHistory), shared with the preview.
  */
 export class EditorView
 {
@@ -11,6 +11,16 @@ export class EditorView
     public get value(): string
     {
         return this.textarea.value;
+    }
+
+    public get selectionStart(): number
+    {
+        return this.textarea.selectionStart;
+    }
+
+    public get selectionEnd(): number
+    {
+        return this.textarea.selectionEnd;
     }
 
     public get scrollRatio(): number
@@ -54,6 +64,14 @@ export class EditorView
 
         this.textarea.value = text;
         this.textarea.scrollTop = scrollTop;
+    }
+
+    /** Sets the selection without scrolling the editor. */
+    public select(start: number, end: number): void
+    {
+        const length = this.textarea.value.length;
+
+        this.textarea.setSelectionRange(Math.min(start, length), Math.min(end, length));
     }
 
     /** Selects the first occurrence of the text and scrolls it into view. */

@@ -6,6 +6,9 @@ use super::view_mode::ViewMode;
 const MIN_FONT_SIZE: u32 = 8;
 const MAX_FONT_SIZE: u32 = 48;
 const DEFAULT_FONT_SIZE: u32 = 15;
+const MIN_UNDO_LIMIT: u32 = 1;
+const MAX_UNDO_LIMIT: u32 = 1000;
+const DEFAULT_UNDO_LIMIT: u32 = 50;
 const DEFAULT_PLANT_UML_SERVER: &str = "https://www.plantuml.com/plantuml";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -24,6 +27,7 @@ pub struct AppSettings
     pub preview_editing: bool,
     pub show_recent: bool,
     pub plant_uml_server: String,
+    pub undo_limit: u32,
     pub disabled_plugins: Vec<String>,
 }
 
@@ -33,6 +37,7 @@ impl AppSettings
     pub fn normalized(mut self) -> Self
     {
         self.font_size = self.font_size.clamp(MIN_FONT_SIZE, MAX_FONT_SIZE);
+        self.undo_limit = self.undo_limit.clamp(MIN_UNDO_LIMIT, MAX_UNDO_LIMIT);
 
         if self.font_family.trim().is_empty()
         {
@@ -73,6 +78,7 @@ impl Default for AppSettings
             preview_editing: true,
             show_recent: true,
             plant_uml_server: DEFAULT_PLANT_UML_SERVER.to_string(),
+            undo_limit: DEFAULT_UNDO_LIMIT,
             disabled_plugins: Vec::new(),
         }
     }

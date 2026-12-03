@@ -20,6 +20,12 @@ export class KeyboardShortcuts
     {
         target.addEventListener("keydown", (event) =>
         {
+            // Single-line fields (dialogs, settings) keep their own shortcuts, e.g. Ctrl+Z.
+            if (event.target instanceof HTMLInputElement)
+            {
+                return;
+            }
+
             const action = this.bindings.get(KeyboardShortcuts.describe(event));
 
             if (action === undefined)

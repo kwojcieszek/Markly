@@ -15,5 +15,6 @@ export interface AppSettings
     previewEditing: boolean;
     showRecent: boolean;
     plantUmlServer: string;
+    undoLimit: number;
     disabledPlugins: string[];
 }

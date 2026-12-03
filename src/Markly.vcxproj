@@ -140,6 +140,8 @@ cargo clean</NMakeCleanCommandLine>
     <None Include="frontend\ts\app\DocumentState.ts" />
     <None Include="frontend\ts\app\KeyboardShortcuts.ts" />
     <None Include="frontend\ts\app\MarklyApp.ts" />
+    <None Include="frontend\ts\app\UndoHistory.ts" />
+    <None Include="frontend\ts\app\UndoState.ts" />
     <None Include="frontend\ts\core\BackendApi.ts" />
     <None Include="frontend\ts\core\FontCatalog.ts" />
     <None Include="frontend\ts\core\HtmlToMarkdown.ts" />

@@ -225,6 +225,12 @@
     <None Include="frontend\ts\app\MarklyApp.ts">
       <Filter>frontend\ts\app</Filter>
     </None>
+    <None Include="frontend\ts\app\UndoHistory.ts">
+      <Filter>frontend\ts\app</Filter>
+    </None>
+    <None Include="frontend\ts\app\UndoState.ts">
+      <Filter>frontend\ts\app</Filter>
+    </None>
     <None Include="frontend\ts\core\BackendApi.ts">
       <Filter>frontend\ts\core</Filter>
     </None>

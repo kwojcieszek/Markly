@@ -131,6 +131,13 @@ export class Toolbar
         this.scheduleLayout();
     }
 
+    /** Enables the undo / redo buttons according to the history. */
+    public setHistory(canUndo: boolean, canRedo: boolean): void
+    {
+        this.setEnabled("undo", canUndo);
+        this.setEnabled("redo", canRedo);
+    }
+
     /** Shows whether the current document is a favorite; disabled for unsaved documents. */
     public setFavorite(favorite: boolean, enabled: boolean): void
     {
@@ -163,6 +170,16 @@ export class Toolbar
 
         this.snippetGroup.hidden = snippets.length === 0;
         this.scheduleLayout();
+    }
+
+    private setEnabled(action: string, enabled: boolean): void
+    {
+        const button = this.element.querySelector<HTMLButtonElement>(`[data-action='${action}']`);
+
+        if (button !== null)
+        {
+            button.disabled = !enabled;
+        }
     }
 
     private scheduleLayout(): void
