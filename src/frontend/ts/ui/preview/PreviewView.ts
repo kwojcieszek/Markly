@@ -1,7 +1,9 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
 
 import { HtmlToMarkdown } from "../../core/HtmlToMarkdown";
-import { MarkdownRenderer } from "../../core/MarkdownRenderer";
+import type { MarkdownRenderer } from "../../core/MarkdownRenderer";
+import { PluginMarkup } from "../../core/PluginMarkup";
+import type { AppSettings } from "../../models/AppSettings";
 import { PathUtils } from "../../core/PathUtils";
 import type { ResolvedTheme } from "../../models/ResolvedTheme";
 import type { PluginRegistry } from "../../plugins/PluginRegistry";
@@ -23,6 +25,7 @@ export class PreviewView
     private editable = false;
     private baseDirectory: string | null = null;
     private theme: ResolvedTheme = "light";
+    private settings: AppSettings | null = null;
     private linkHandler: ((href: string) => void) | null = null;
     private sourceRequestHandler: ((source: string) => void) | null = null;
 
@@ -97,6 +100,27 @@ export class PreviewView
         this.tableEditor.update();
     }
 
+    /** Settings handed to plugins (e.g. the PlantUML server). */
+    public setSettings(settings: AppSettings): void
+    {
+        this.settings = settings;
+    }
+
+    /** Waits until images in the preview are loaded (or failed), at most the given time. */
+    public async waitForImages(timeoutMs: number): Promise<void>
+    {
+        const pending = Array.from(this.article.querySelectorAll("img"))
+            .filter((image) => !image.complete)
+            .map((image) => new Promise<void>((resolve) =>
+            {
+                image.addEventListener("load", () => resolve(), { once: true });
+                image.addEventListener("error", () => resolve(), { once: true });
+            }));
+        const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, timeoutMs));
+
+        await Promise.race([Promise.all(pending).then(() => undefined), timeout]);
+    }
+
     public hasFocus(): boolean
     {
         return this.article.contains(document.activeElement);
@@ -117,6 +141,7 @@ export class PreviewView
 
         await this.registry.afterRender(this.article, {
             theme,
+            settings: this.requireSettings(),
             isCurrent: () => version === this.renderVersion
         });
     }
@@ -147,6 +172,7 @@ export class PreviewView
 
         await this.registry.afterRender(this.article, {
             theme: this.theme,
+            settings: this.requireSettings(),
             isCurrent: () => version === this.renderVersion
         });
     }
@@ -181,7 +207,7 @@ export class PreviewView
     {
         this.resolveImages(root);
 
-        for (const block of Array.from(root.querySelectorAll<HTMLElement>(".plugin-block")))
+        for (const block of Array.from(root.querySelectorAll<HTMLElement>(".plugin-block, .plugin-inline")))
         {
             block.contentEditable = "false";
             block.title = this.editable ? "Double-click to edit the source" : "";
@@ -191,6 +217,16 @@ export class PreviewView
         {
             checkbox.disabled = !this.editable;
         }
+    }
+
+    private requireSettings(): AppSettings
+    {
+        if (this.settings === null)
+        {
+            throw new Error("Preview settings are not set.");
+        }
+
+        return this.settings;
     }
 
     private resolveImages(root: ParentNode): void
@@ -280,7 +316,7 @@ export class PreviewView
 
     private handleDoubleClick(event: MouseEvent): void
     {
-        const block = (event.target as HTMLElement).closest<HTMLElement>(".plugin-block");
+        const block = (event.target as HTMLElement).closest<HTMLElement>(".plugin-block, .plugin-inline");
 
         if (block === null || !this.editable)
         {
@@ -289,6 +325,6 @@ export class PreviewView
 
         event.preventDefault();
 
-        this.sourceRequestHandler?.(MarkdownRenderer.pluginSource(block));
+        this.sourceRequestHandler?.(PluginMarkup.source(block));
     }
 }

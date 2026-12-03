@@ -1,8 +1,9 @@
 import DOMPurify from "dompurify";
-import { Marked, type Tokens } from "marked";
+import { Marked, type RendererExtension, type TokenizerExtension, type TokenizerThis, type Tokens } from "marked";
 
+import type { MarkdownPlugin } from "../plugins/MarkdownPlugin";
 import type { PluginRegistry } from "../plugins/PluginRegistry";
-import { HtmlUtils } from "./HtmlUtils";
+import { PluginMarkup } from "./PluginMarkup";
 
 /**
  * Converts Markdown into sanitized HTML, delegating claimed code blocks to plugins.
@@ -26,19 +27,10 @@ export class MarkdownRenderer
                 }
             }
         });
-    }
 
-    /** Returns the original source of a plugin block produced by this renderer. */
-    public static pluginSource(block: HTMLElement): string
-    {
-        try
-        {
-            return decodeURIComponent(block.dataset.source ?? "");
-        }
-        catch
-        {
-            return block.dataset.source ?? "";
-        }
+        this.marked.use({
+            extensions: registry.all().flatMap((plugin) => this.pluginExtensions(plugin))
+        });
     }
 
     public toHtml(markdown: string): string
@@ -48,6 +40,25 @@ export class MarkdownRenderer
         return DOMPurify.sanitize(html, {
             FORBID_TAGS: ["style"],
             ADD_ATTR: ["target"]
+        });
+    }
+
+    /** Plugin syntax extensions that are active only while the plugin is enabled. */
+    private pluginExtensions(plugin: MarkdownPlugin): (TokenizerExtension & RendererExtension)[]
+    {
+        const registry = this.registry;
+
+        return (plugin.markdownExtensions ?? []).map((extension) =>
+        {
+            const tokenizer = extension.tokenizer;
+
+            return {
+                ...extension,
+                tokenizer(this: TokenizerThis, source: string, tokens: Tokens.Generic[])
+                {
+                    return registry.isEnabled(plugin.id) ? tokenizer?.call(this, source, tokens) : undefined;
+                }
+            } as TokenizerExtension & RendererExtension;
         });
     }
 
@@ -67,12 +78,8 @@ export class MarkdownRenderer
             return false;
         }
 
-        // The wrapper keeps the original source, so edits made in the preview can be converted
-        // back to Markdown without losing the block. The source is URI-encoded because the
-        // sanitizer drops attributes containing sequences such as "-->" (common in diagrams).
-        const source = encodeURIComponent(token.text);
         const content = plugin.renderCodeBlock(token.text, language);
 
-        return `<div class="plugin-block" data-language="${HtmlUtils.escape(language)}" data-source="${source}">${content}</div>`;
+        return PluginMarkup.block(token.raw.trimEnd(), token.text, language, content);
     }
 }

@@ -27,6 +27,11 @@ export class PluginRegistry
         return this.all().filter((plugin) => !this.disabled.has(plugin.id));
     }
 
+    public isEnabled(id: string): boolean
+    {
+        return this.plugins.has(id) && !this.disabled.has(id);
+    }
+
     public setDisabled(ids: readonly string[]): void
     {
         this.disabled.clear();

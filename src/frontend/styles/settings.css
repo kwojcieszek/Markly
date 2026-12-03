@@ -50,6 +50,11 @@ body
   width: 80px;
 }
 
+.row .input.wide
+{
+  width: 280px;
+}
+
 .radio-group
 {
   display: inline-flex;

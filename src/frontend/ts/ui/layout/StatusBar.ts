@@ -2,6 +2,8 @@ export class StatusBar
 {
     private readonly pathElement: HTMLElement;
     private readonly infoElement: HTMLElement;
+    private messageTimer: number | undefined;
+    private lastInfo = "";
 
     constructor(element: HTMLElement)
     {
@@ -17,6 +19,24 @@ export class StatusBar
 
         this.pathElement.textContent = path ?? "Untitled";
         this.pathElement.title = path ?? "";
-        this.infoElement.textContent = `${words} words · ${lines} lines · ${state}`;
+        this.lastInfo = `${words} words · ${lines} lines · ${state}`;
+
+        if (this.messageTimer === undefined)
+        {
+            this.infoElement.textContent = this.lastInfo;
+        }
+    }
+
+    /** Shows a short message in place of the document info for a few seconds. */
+    public showMessage(text: string, durationMs = 5000): void
+    {
+        window.clearTimeout(this.messageTimer);
+
+        this.infoElement.textContent = text;
+        this.messageTimer = window.setTimeout(() =>
+        {
+            this.messageTimer = undefined;
+            this.infoElement.textContent = this.lastInfo;
+        }, durationMs);
     }
 }

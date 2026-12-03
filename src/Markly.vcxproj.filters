@@ -2,74 +2,78 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="backend">
-      <UniqueIdentifier>{38CDCAC2-C35E-475E-AF50-8EA98E9E55A1}</UniqueIdentifier>
+      <UniqueIdentifier>{82BAF24D-EDBB-4992-A77D-754C0F426D87}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\capabilities">
-      <UniqueIdentifier>{C24788A0-90CD-4548-B455-83BB2F23DF34}</UniqueIdentifier>
+      <UniqueIdentifier>{2A0DC098-1374-4B28-B898-B30ADE8387E4}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\icons">
-      <UniqueIdentifier>{67AA9280-FFF1-4C8E-9850-C65B2FB6F7DC}</UniqueIdentifier>
+      <UniqueIdentifier>{47F5C2A0-4498-4906-A959-B20C045BFFAF}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src">
-      <UniqueIdentifier>{C0615AA2-FC96-48C5-BD29-30A96D6F7879}</UniqueIdentifier>
+      <UniqueIdentifier>{8D35E67D-ABEB-491E-9C9E-A8CEB3249FAD}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\commands">
-      <UniqueIdentifier>{5C986BD4-6646-4E53-8DC7-F2F6901555D4}</UniqueIdentifier>
+      <UniqueIdentifier>{145E9D04-0A6D-4AF1-9BAC-86CEF505E465}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\models">
-      <UniqueIdentifier>{30B4AD8F-CAAB-4657-8A49-6549D5ACE8E8}</UniqueIdentifier>
+      <UniqueIdentifier>{EB816F8E-6515-49C4-9DB1-32FFD5D0449F}</UniqueIdentifier>
     </Filter>
     <Filter Include="backend\src\services">
-      <UniqueIdentifier>{8544D4AD-4687-453C-AFB5-B78BFD710092}</UniqueIdentifier>
+      <UniqueIdentifier>{34090DF8-E0EA-4EE1-8B0A-6602A6C6B495}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend">
-      <UniqueIdentifier>{359DB8E2-2B71-4E86-9F32-67EB819F7EC2}</UniqueIdentifier>
+      <UniqueIdentifier>{AB2FB42D-9402-4AC3-9444-DADF38DDFE6A}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\styles">
-      <UniqueIdentifier>{06FD0F78-6798-4E73-9616-186EE6DC3F0F}</UniqueIdentifier>
+      <UniqueIdentifier>{BDC9CF60-CFF3-4765-8082-69E2747C65E2}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts">
-      <UniqueIdentifier>{8055EF2C-45F3-4D93-939E-534E10ED2EBC}</UniqueIdentifier>
+      <UniqueIdentifier>{E83C2096-1F1D-4851-8CBD-5546E9022A27}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\app">
-      <UniqueIdentifier>{5A94B0E9-6B44-47E5-8685-8D0FC7158614}</UniqueIdentifier>
+      <UniqueIdentifier>{37D66407-777A-4C6B-B7A1-A85122C8A87D}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\core">
-      <UniqueIdentifier>{F149967A-9108-4FFB-AA41-B35D318771B0}</UniqueIdentifier>
+      <UniqueIdentifier>{A37EB92D-3A3A-4DE1-A6EB-7CB7D41AAD66}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\models">
-      <UniqueIdentifier>{08EF9864-C300-422F-B0D1-B6166C3B7460}</UniqueIdentifier>
+      <UniqueIdentifier>{063581A2-4DEB-4F6D-8CA7-CBE6BF22A4A5}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\plugins">
-      <UniqueIdentifier>{C9077C09-C4A4-4594-8E4E-1A05C3DEECA4}</UniqueIdentifier>
+      <UniqueIdentifier>{2B1D930B-0EB3-42DB-AC1B-21CD7FCECCBB}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\settings">
-      <UniqueIdentifier>{D95FAAF7-D356-4074-A09B-5D20B36C6933}</UniqueIdentifier>
+      <UniqueIdentifier>{0E84579E-4A03-410B-B4A3-AA9C582ABE56}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\types">
-      <UniqueIdentifier>{52C387AB-26A6-43E1-985D-E46CD2108F0D}</UniqueIdentifier>
+      <UniqueIdentifier>{1D51C121-0916-4323-A3DA-4852E22182D5}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui">
-      <UniqueIdentifier>{1DE0BA7F-2EA6-4F0E-84D1-FE0B049A8BC1}</UniqueIdentifier>
+      <UniqueIdentifier>{868D528A-A795-424A-8383-65C8019BBBE7}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\editor">
-      <UniqueIdentifier>{C4009305-ED32-4C99-9815-661C234E94EF}</UniqueIdentifier>
+      <UniqueIdentifier>{329D9C56-D00F-48ED-A996-43CE8D076F83}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\layout">
-      <UniqueIdentifier>{C0E25203-E029-46D3-A37A-90CD6A58F989}</UniqueIdentifier>
+      <UniqueIdentifier>{963F3170-6A5F-43BA-BDE2-44E69C9A325B}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\preview">
-      <UniqueIdentifier>{2E686BB8-7B38-42FC-A67C-DFCC6EE06D8D}</UniqueIdentifier>
+      <UniqueIdentifier>{5004875A-AB7C-482C-9749-DA0E305D617C}</UniqueIdentifier>
     </Filter>
     <Filter Include="frontend\ts\ui\start">
-      <UniqueIdentifier>{3D60D066-7151-4D5E-BB26-2B4C007EAC15}</UniqueIdentifier>
+      <UniqueIdentifier>{998656AA-6190-47C0-97F4-D75C322DDD94}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="package.json" />
-    <None Include="tsconfig.json" />
-    <None Include="vite.config.ts" />
     <None Include="frontend\*.html">
+      <Filter>frontend</Filter>
+    </None>
+    <None Include="frontend\*.ts">
+      <Filter>frontend</Filter>
+    </None>
+    <None Include="frontend\*.json">
       <Filter>frontend</Filter>
     </None>
     <None Include="frontend\styles\*.css">

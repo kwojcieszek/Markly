@@ -3,9 +3,10 @@ import { defineConfig } from "vite";
 
 const host = process.env.TAURI_DEV_HOST;
 
-// Frontend: ./frontend (HTML), ./frontend/styles (CSS), ./frontend/ts (TypeScript). Rust backend: ./backend.
+// This folder holds the whole frontend: HTML here, CSS in ./styles, TypeScript in ./ts.
+// The Rust backend lives in ../backend; the build output goes to ../dist.
 export default defineConfig({
-  root: resolve(import.meta.dirname, "frontend"),
+  root: import.meta.dirname,
   clearScreen: false,
   server: {
     port: 1420,
@@ -16,14 +17,14 @@ export default defineConfig({
     }
   },
   build: {
-    outDir: resolve(import.meta.dirname, "dist"),
+    outDir: resolve(import.meta.dirname, "../dist"),
     emptyOutDir: true,
     target: "es2022",
     chunkSizeWarningLimit: 4096,
     rollupOptions: {
       input: {
-        main: resolve(import.meta.dirname, "frontend/index.html"),
-        settings: resolve(import.meta.dirname, "frontend/settings.html")
+        main: resolve(import.meta.dirname, "index.html"),
+        settings: resolve(import.meta.dirname, "settings.html")
       }
     }
   }

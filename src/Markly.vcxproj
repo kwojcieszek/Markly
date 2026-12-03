@@ -88,9 +88,9 @@ cargo clean</NMakeCleanCommandLine>
   </PropertyGroup>
   <ItemGroup>
     <None Include="package.json" />
-    <None Include="tsconfig.json" />
-    <None Include="vite.config.ts" />
     <None Include="frontend\*.html" />
+    <None Include="frontend\*.ts" />
+    <None Include="frontend\*.json" />
     <None Include="frontend\styles\*.css" />
     <None Include="frontend\ts\*.ts" />
     <None Include="frontend\ts\app\*.ts" />

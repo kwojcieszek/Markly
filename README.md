@@ -10,8 +10,16 @@ The application is distributed as a single executable file (`markly.exe`).
   or the source, whichever you are working in. Preview edits are converted back to Markdown.
   Diagram blocks are edited in the source (double-click a diagram to jump to it);
   Ctrl+click follows links while editing; multi-line plain text pasted into the preview is rendered as Markdown.
-- Mermaid diagrams in ` ```mermaid ` code blocks.
+- Preview plugins (each can be turned off in the settings):
+  - **Mermaid** - diagrams in ` ```mermaid ` blocks,
+  - **PlantUML** - diagrams in ` ```plantuml ` blocks, rendered as SVG by a PlantUML server
+    (default `https://www.plantuml.com/plantuml`; the diagram text is sent to that server -
+    set a local server in the settings for private documents),
+  - **KaTeX** - math: `$inline$`, `$$display$$` and ` ```math ` blocks,
+  - **Chart.js** - charts from ` ```chart ` blocks with a Chart.js JSON configuration,
+  - **Shiki** - syntax highlighting of code blocks (VS Code grammars, light and dark colors).
 - Plugin architecture for the preview (`src/frontend/ts/plugins`), ready for further plugins.
+- Export to PDF (Ctrl+P) - the rendered document in light colors, A4, written directly by WebView2.
 - Collapsible sidebar with the folder tree of the current file.
 - Minimal toolbar: file actions, preview font and size, formatting, view mode, theme.
 - Light, dark and automatic (system) theme.
@@ -31,6 +39,7 @@ The application is distributed as a single executable file (`markly.exe`).
 | --- | --- |
 | Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Shift+S | New / Open / Save / Save as |
 | Ctrl+Shift+O | Open folder |
+| Ctrl+P | Export to PDF |
 | Ctrl+B / Ctrl+I / Ctrl+K | Bold / Italic / Link |
 | Ctrl+E | Cycle view mode (editor, split, preview) |
 | Ctrl+\\ | Toggle sidebar |
@@ -66,14 +75,16 @@ npm run app:build   # single executable: backend\target\release\markly.exe
 
 ## Project structure
 
-TypeScript (frontend) and Rust (backend) live in separate trees:
+All TypeScript, CSS and HTML is in `src/frontend`, all Rust in `src/backend`:
 
 ```
 Markly.slnx                    Visual Studio 2026 solution
 src/
   Markly.vcxproj               Visual Studio project (Makefile project running the Tauri build)
-  package.json, tsconfig.json, vite.config.ts
+  package.json                 npm dependencies and scripts
   frontend/
+    vite.config.ts             Vite build configuration
+    tsconfig.json              TypeScript configuration
     index.html                 Main window page
     settings.html              Settings window page
     styles/                    CSS (theme variables, layout, Markdown, settings)
@@ -83,7 +94,7 @@ src/
       app/                     Main window controller, document state, keyboard shortcuts
       core/                    Backend API, Markdown <-> HTML conversion, theme, paths, fonts
       models/                  Shared types (settings, library, view mode, theme)
-      plugins/                 Plugin interface, registry and the Mermaid plugin
+      plugins/                 Plugin interface, registry; Mermaid, PlantUML, KaTeX, Chart.js, Shiki
       settings/                Settings window controller
       types/                   Type declarations for untyped packages
       ui/
@@ -95,9 +106,9 @@ src/
     Cargo.toml, tauri.conf.json, capabilities/, icons/
     src/
       main.rs                  Application entry point
-      commands/                Tauri commands (files, settings, library, windows)
+      commands/                Tauri commands (files, settings, library, windows, PDF export)
       models/                  Settings, library and directory entry models
-      services/                File, settings, library and startup services
+      services/                File, settings, library, PDF and startup services
 ```
 
 ## Adding a plugin
@@ -105,7 +116,10 @@ src/
 1. Implement `MarkdownPlugin` (`src/frontend/ts/plugins/MarkdownPlugin.ts`):
    - `languages` - fenced code block languages the plugin handles,
    - `renderCodeBlock` - placeholder HTML produced during Markdown rendering,
-   - `afterRender` - final rendering after the sanitized HTML is in the page,
+   - `markdownExtensions` - optional own Markdown syntax (marked extensions); renderers wrap
+     their output with `PluginMarkup` so the original Markdown survives editing in the preview,
+   - `afterRender` - final rendering after the sanitized HTML is in the page
+     (it may also post-process ordinary content, like Shiki does with code blocks),
    - `snippets` - optional templates shown as toolbar buttons.
 2. Register it in `PluginCatalog.createRegistry()`.
 

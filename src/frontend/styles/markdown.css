@@ -270,3 +270,142 @@
   outline: 2px solid var(--accent-soft);
   outline-offset: 2px;
 }
+
+/* Plugin errors (Chart.js, PlantUML) */
+
+.markdown-body .plugin-block.error .chart-block,
+.markdown-body .chart-block.error,
+.markdown-body .plantuml-block.error
+{
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.markdown-body .plugin-error
+{
+  width: 100%;
+  color: var(--danger);
+}
+
+.markdown-body .plugin-error pre
+{
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}
+
+/* KaTeX */
+
+.markdown-body .math-render[data-display="block"]
+{
+  margin: 0 0 1em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.markdown-body .math-render code
+{
+  background: transparent;
+}
+
+/* Chart.js */
+
+.markdown-body .chart-block
+{
+  position: relative;
+  width: 100%;
+  margin: 0 0 1em;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* PlantUML */
+
+.markdown-body .plantuml-block
+{
+  display: flex;
+  justify-content: center;
+  margin: 0 0 1em;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.markdown-body .plantuml-block img
+{
+  max-width: 100%;
+}
+
+/* Shiki: every token has the light color inline and the dark one in --shiki-dark */
+
+:root[data-theme="dark"] .markdown-body .shiki-code span
+{
+  color: var(--shiki-dark) !important;
+}
+
+/* PDF export / print: only the rendered document, light colors, sensible page breaks */
+
+@media print
+{
+  @page
+  {
+    size: A4;
+  }
+
+  .toolbar,
+  .sidebar,
+  .statusbar,
+  .editor-pane,
+  .start-view,
+  .table-toolbar,
+  dialog
+  {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .app,
+  .workspace,
+  .content,
+  .preview-pane
+  {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .markdown-body
+  {
+    max-width: none;
+    padding: 0;
+  }
+
+  .markdown-body table.table-active
+  {
+    outline: none;
+  }
+
+  .markdown-body pre,
+  .markdown-body table,
+  .markdown-body blockquote,
+  .markdown-body img,
+  .markdown-body .plugin-block
+  {
+    break-inside: avoid;
+  }
+
+  .markdown-body h1,
+  .markdown-body h2,
+  .markdown-body h3,
+  .markdown-body h4
+  {
+    break-after: avoid;
+  }
+}

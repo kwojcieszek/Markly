@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
+    "dev": "vite --config frontend/vite.config.ts",
+    "build": "tsc -p frontend && vite build --config frontend/vite.config.ts",
+    "preview": "vite preview --config frontend/vite.config.ts",
     "tauri": "tauri",
     "app:dev": "tauri dev",
     "app:build": "tauri build --no-bundle",
@@ -17,9 +17,12 @@
     "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
+    "chart.js": "^4.6.2",
     "dompurify": "^3.5.1",
+    "katex": "^0.19.1",
     "marked": "^18.4.0",
     "mermaid": "^12.4.1",
+    "shiki": "^4.6.0",
     "turndown": "^7.2.5"
   },
   "devDependencies": {

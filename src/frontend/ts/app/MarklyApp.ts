@@ -39,6 +39,8 @@ export class MarklyApp
     private static readonly renderDelayMs = 180;
     private static readonly previewSyncDelayMs = 250;
     private static readonly tableTemplate = "| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Cell | Cell | Cell |\n";
+    private static readonly pdfImageTimeoutMs = 8000;
+    private static readonly pdfFilters = [{ name: "PDF", extensions: ["pdf"] }];
     private static readonly imageFilters = [
         { name: "Images", extensions: ["png", "jpg", "jpeg", "gif", "svg", "webp", "bmp"] }
     ];
@@ -170,6 +172,7 @@ export class MarklyApp
             ["newFile", () => this.createFileInFolder()],
             ["openFolder", () => this.openFolder()],
             ["home", () => this.toggleStartView()],
+            ["exportPdf", () => this.exportPdf()],
             ["toggleFavorite", () => this.toggleCurrentFavorite()],
             ["favoriteFolder", () => this.toggleRootFavorite()],
             ["toggleSidebar", () => this.updateSettings({ sidebarVisible: !this.current.sidebarVisible })],
@@ -236,6 +239,7 @@ export class MarklyApp
             ["ctrl+shift+o", "openFolder"],
             ["ctrl+s", "save"],
             ["ctrl+shift+s", "saveAs"],
+            ["ctrl+p", "exportPdf"],
             ["ctrl+b", "bold"],
             ["ctrl+i", "italic"],
             ["ctrl+k", "link"],
@@ -376,6 +380,7 @@ export class MarklyApp
         root.setProperty("--font-size", `${settings.fontSize}px`);
 
         this.content.dataset.mode = settings.viewMode;
+        this.preview.setSettings(settings);
         this.preview.setEditable(settings.previewEditing && settings.viewMode !== "edit");
         this.editor.setWordWrap(settings.wordWrap);
         this.sidebar.setVisible(settings.sidebarVisible);
@@ -744,6 +749,47 @@ export class MarklyApp
         await this.updateLibrary(BackendApi.addRecent(path, false));
 
         return true;
+    }
+
+    /**
+     * Exports the rendered document to PDF: the preview is rendered in the light theme,
+     * the print layout hides everything else, and WebView2 writes the PDF file.
+     */
+    private async exportPdf(): Promise<void>
+    {
+        this.syncFromPreview();
+
+        const directory = this.document.directory ?? this.sidebar.root;
+        const name = `${this.document.fileName.replace(/\.[^.]+$/, "")}.pdf`;
+        const selected = await save({
+            defaultPath: directory === null ? name : PathUtils.join(directory, name),
+            filters: MarklyApp.pdfFilters
+        });
+
+        if (selected === null)
+        {
+            return;
+        }
+
+        const path = PathUtils.extension(selected) === "pdf" ? selected : `${selected}.pdf`;
+
+        this.statusBar.showMessage("Exporting PDF...");
+        this.themeManager.setMode("light");
+        window.clearTimeout(this.renderTimer);
+
+        try
+        {
+            await this.preview.render(this.document.content, this.document.directory, "light");
+            await this.preview.waitForImages(MarklyApp.pdfImageTimeoutMs);
+            await BackendApi.exportPdf(path);
+
+            this.statusBar.showMessage(`Exported to ${path}`);
+        }
+        finally
+        {
+            this.themeManager.setMode(this.current.theme);
+            this.scheduleRender(0);
+        }
     }
 
     private async createFileInFolder(): Promise<void>

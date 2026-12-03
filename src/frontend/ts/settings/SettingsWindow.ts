@@ -27,6 +27,7 @@ export class SettingsWindow
     private readonly previewEditingInput: HTMLInputElement;
     private readonly showAllFilesInput: HTMLInputElement;
     private readonly showRecentInput: HTMLInputElement;
+    private readonly plantUmlServerInput: HTMLInputElement;
     private readonly pluginList: HTMLElement;
     private settings: AppSettings | null = null;
 
@@ -42,6 +43,7 @@ export class SettingsWindow
         this.previewEditingInput = this.field<HTMLInputElement>("previewEditing");
         this.showAllFilesInput = this.field<HTMLInputElement>("showAllFiles");
         this.showRecentInput = this.field<HTMLInputElement>("showRecent");
+        this.plantUmlServerInput = this.field<HTMLInputElement>("plantUmlServer");
         this.pluginList = document.querySelector<HTMLElement>("#plugin-list")!;
     }
 
@@ -113,6 +115,7 @@ export class SettingsWindow
         this.previewEditingInput.checked = settings.previewEditing;
         this.showAllFilesInput.checked = settings.showAllFiles;
         this.showRecentInput.checked = settings.showRecent;
+        this.plantUmlServerInput.value = settings.plantUmlServer;
 
         for (const checkbox of Array.from(this.pluginList.querySelectorAll<HTMLInputElement>("[data-plugin]")))
         {
@@ -140,6 +143,7 @@ export class SettingsWindow
             previewEditing: this.previewEditingInput.checked,
             showAllFiles: this.showAllFilesInput.checked,
             showRecent: this.showRecentInput.checked,
+            plantUmlServer: this.plantUmlServerInput.value.trim(),
             disabledPlugins
         };
     }

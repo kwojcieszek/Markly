@@ -1,7 +1,7 @@
 import { gfm } from "@joplin/turndown-plugin-gfm";
 import TurndownService from "turndown";
 
-import { MarkdownRenderer } from "./MarkdownRenderer";
+import { PluginMarkup } from "./PluginMarkup";
 
 /**
  * Converts the edited preview HTML back into Markdown.
@@ -23,7 +23,25 @@ export class HtmlToMarkdown
             fence: "```",
             emDelimiter: "*",
             strongDelimiter: "**",
-            linkStyle: "inlined"
+            linkStyle: "inlined",
+            // Turndown skips rules for elements without text (e.g. a chart canvas or a diagram
+            // image); plugin wrappers must still be restored from their original Markdown.
+            blankReplacement: (_content, node) =>
+            {
+                const element = node as HTMLElement;
+
+                if (element.classList?.contains("plugin-block"))
+                {
+                    return `\n\n${PluginMarkup.markdown(element)}\n\n`;
+                }
+
+                if (element.classList?.contains("plugin-inline"))
+                {
+                    return PluginMarkup.markdown(element);
+                }
+
+                return (node as { isBlock?: boolean }).isBlock === true ? "\n\n" : "";
+            }
         });
 
         this.service.use(gfm);
@@ -109,11 +127,15 @@ export class HtmlToMarkdown
             filter: (node) => node.nodeName === "DIV" && node.classList.contains("plugin-block"),
             replacement: (_content, node) =>
             {
-                const element = node as HTMLElement;
-                const language = element.dataset.language ?? "";
-                const source = MarkdownRenderer.pluginSource(element).replace(/\n+$/, "");
+                return `\n\n${PluginMarkup.markdown(node as HTMLElement)}\n\n`;
+            }
+        });
 
-                return `\n\n\`\`\`${language}\n${source}\n\`\`\`\n\n`;
+        this.service.addRule("pluginInline", {
+            filter: (node) => node.nodeName === "SPAN" && node.classList.contains("plugin-inline"),
+            replacement: (_content, node) =>
+            {
+                return PluginMarkup.markdown(node as HTMLElement);
             }
         });
     }

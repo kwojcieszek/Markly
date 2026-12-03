@@ -31,6 +31,7 @@ fn main()
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            commands::export_commands::export_pdf,
             commands::file_commands::read_text_file,
             commands::file_commands::write_text_file,
             commands::file_commands::list_directory,
