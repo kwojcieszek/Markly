@@ -3,6 +3,8 @@
 Lightweight Markdown viewer and editor for Windows built with **Tauri 2** (Rust + TypeScript).
 The application is distributed as a single executable file (`markly.exe`).
 
+![Markly](docs/screenshot.png)
+
 ## Features
 
 ### Viewing and editing
