@@ -20,17 +20,84 @@ body
   gap: 2px;
   height: 42px;
   padding: 0 8px;
-  overflow-x: auto;
-  overflow-y: hidden;
+  position: relative;
+  z-index: 20;
   border-bottom: 1px solid var(--border);
   background: var(--bg-soft);
-  scrollbar-width: none;
   user-select: none;
 }
 
-.toolbar::-webkit-scrollbar
+/* Tools that do not fit are moved by Toolbar into the "more" drop-down. */
+.toolbar-tools
+{
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.toolbar-tools > *
+{
+  flex-shrink: 0;
+}
+
+/* View mode, preview editing, theme and settings are always visible. */
+.toolbar-fixed
+{
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+}
+
+.toolbar-more
+{
+  position: relative;
+  flex-shrink: 0;
+}
+
+.toolbar-more .tb[aria-expanded="true"]
+{
+  background: var(--bg-hover);
+}
+
+.toolbar-overflow
+{
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: 300px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.toolbar-overflow > .separator
+{
+  flex-basis: 100%;
+  width: auto;
+  height: 1px;
+  margin: 4px 0;
+}
+
+.toolbar-overflow > .separator:first-child,
+.toolbar-overflow > .separator + .separator
 {
   display: none;
+}
+
+.toolbar-overflow > .toolbar-group
+{
+  flex-wrap: wrap;
 }
 
 .toolbar .select

@@ -6,7 +6,6 @@
     <File Path=".editorconfig" />
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
-    <File Path="Projekt.md" />
     <File Path="README.md" />
   </Folder>
   <Folder Name="/tools/">
