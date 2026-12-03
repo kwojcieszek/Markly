@@ -4,6 +4,10 @@
 # src/backend    Rust (Cargo / Tauri)
 # src/*.vcxproj  Visual Studio 2026 project
 
+# ----- Local project notes (kept out of the repository) -----
+
+Projekt.md
+
 # ----- Frontend (npm / Vite) -----
 
 node_modules/
