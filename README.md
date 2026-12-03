@@ -116,7 +116,6 @@ npm run app:build   # single executable: backend\target\release\markly.exe
 | `app:build` | Release build of the single executable |
 | `app:build:debug` | Debug build of the executable |
 | `build` | Type check and build of the frontend only (`dist`) |
-| `vs:project` | Refreshes the file list of the Visual Studio project |
 
 ## Project structure
 
@@ -124,8 +123,6 @@ All TypeScript, CSS and HTML is in `src/frontend`, all Rust in `src/backend`:
 
 ```
 Markly.slnx                    Visual Studio 2026 solution
-tools/
-  Update-VsProject.ps1         Refreshes the file list of the Visual Studio project
 src/
   Markly.vcxproj               Visual Studio project (Makefile project running the Tauri build)
   package.json                 npm dependencies and scripts
@@ -162,11 +159,8 @@ src/
 ## Visual Studio project
 
 `src/Markly.vcxproj` lists every file explicitly, so Solution Explorer shows the same folders as the disk
-(`frontend`, `frontend\ts\...`, `backend\src\...`). After adding, moving or deleting files run in `src`:
-
-```
-npm run vs:project
-```
+(`frontend`, `frontend\ts\...`, `backend\src\...`). When files are added, moved or deleted, update the file
+list in `Markly.vcxproj` and the folders in `Markly.vcxproj.filters` accordingly.
 
 ## Application icon
 
